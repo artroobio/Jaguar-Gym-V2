@@ -1,0 +1,233 @@
+---
+---
+
+<section class="hero-section">
+  <div class="background-media">
+    <img src="/jaguar_athletic_trainer.png" alt="Jaguar Athletic Performance" class="hero-img" />
+    <div class="overlay"></div>
+  </div>
+
+  <div class="container hero-container">
+
+
+    <div class="hero-content">
+      <h1 class="hero-title">ELEGANTLY DESIGNED.<br />FUELED BY TECHNOLOGY.</h1>
+      <p class="hero-subtitle">
+        Experience the ultimate home gym with equipment that combines cutting-edge performance with Italian elegance.
+      </p>
+      <a href="/shop" class="btn-shop">
+        <span>SHOP ONLINE</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="progress-container">
+        <div class="progress-bar"></div>
+      </div>
+      <div class="scroll-mouse">
+        <div class="mouse-icon"></div>
+      </div>
+      <button class="play-pause" aria-label="Pause video">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" class="pause-icon"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--white);
+    background-color: var(--dark);
+  }
+
+  .background-media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.2) 0%,
+      rgba(0,0,0,0.1) 50%,
+      rgba(0,0,0,0.4) 100%
+    );
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+
+
+
+  .hero-content {
+    max-width: 90%;
+  }
+
+  .hero-title {
+    font-size: 2rem; /* Mobile */
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+  }
+
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: 3.5rem;
+    }
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2.5rem;
+    max-width: 450px;
+    opacity: 0;
+  }
+
+  .btn-shop {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--white);
+    border-radius: 30px;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    width: fit-content;
+    opacity: 0;
+  }
+
+  .btn-shop:hover {
+    background-color: var(--white);
+    color: var(--dark);
+  }
+
+  .hero-bottom {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    width: 100%;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .hero-bottom {
+      padding: 0 40px;
+    }
+  }
+
+  .progress-container {
+    width: 100px;
+    height: 2px;
+    background-color: rgba(255,255,255,0.2);
+  }
+
+  .progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: var(--primary);
+  }
+
+  .scroll-mouse {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .scroll-mouse {
+      display: block;
+    }
+  }
+
+  .mouse-icon {
+    width: 20px;
+    height: 35px;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 10px;
+    position: relative;
+  }
+
+  .mouse-icon::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 8px;
+    background-color: var(--white);
+    border-radius: 2px;
+    animation: scroll 2s infinite;
+  }
+
+  @keyframes scroll {
+    0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(15px); }
+  }
+
+  .play-pause {
+    background: none;
+    border: none;
+    color: var(--white);
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // Entry Animations
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1.5 } });
+
+  tl.fromTo('.hero-title', { opacity: 0, y: 50 }, { opacity: 1, y: 0 })
+    .fromTo('.hero-subtitle', { opacity: 0, y: 30 }, { opacity: 1, y: 0 }, '-=1')
+    .fromTo('.btn-shop', { opacity: 0, y: 20 }, { opacity: 1, y: 0 }, '-=1');
+
+  // Progress Bar Animation
+  gsap.to('.progress-bar', {
+    width: '100%',
+    duration: 6,
+    repeat: -1,
+    ease: 'none'
+  });
+</script>

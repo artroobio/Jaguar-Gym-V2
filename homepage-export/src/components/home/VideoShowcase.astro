@@ -1,0 +1,120 @@
+---
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+---
+
+<div id="j-video-showcase">
+    <video class="j-showcase-video" autoplay loop muted playsinline>
+        <source src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/293079_small-bKnSPT3kXqqYg68C.mp4"
+            type="video/mp4">
+    </video>
+    <div class="j-showcase-overlay"></div>
+
+    <div class="j-showcase-content">
+        <h2 class="j-showcase-title" id="j-anim-title">JAGUAR FITNESS</h2>
+        <div class="j-subtitle-wrap">
+            <p class="j-showcase-subtitle">Let's Begin Your Journey</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const title = document.getElementById('j-anim-title');
+        const video = document.querySelector('.j-showcase-video');
+
+        if(!title || !video) return;
+
+        // 1. SPLIT TEXT MANUALLY (No SplitText plugin needed)
+        const text = title.innerText;
+        title.innerHTML = text.split("").map(char =>
+            `<span class="j-char">${char === " " ? "&nbsp;" : char}</span>`
+        ).join("");
+
+        const chars = document.querySelectorAll('.j-char');
+
+        // 2. PARALLAX VIDEO
+        gsap.to(video, {
+            yPercent: 20,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#j-video-showcase",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+
+        // 3. MAIN ANIMATION TIMELINE
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: "#j-video-showcase",
+                start: "top 60%", // Starts when top of section hits 60% of viewport
+                toggleActions: "play none none reverse"
+            }
+        });
+
+        // Elastic Text Entrance
+        tl.from(chars, {
+            duration: 1.2,
+            opacity: 0,
+            scale: 0,
+            y: 100,
+            rotationX: 180,
+            transformOrigin: "0% 50% -50",
+            ease: "back.out(2)",
+            stagger: 0.05
+        })
+            // Glow Pulse Effect after entrance
+            .to(chars, {
+                textShadow: "0 0 80px rgba(255,224,30,0.8), 0 0 20px rgba(255,255,255,0.8)",
+                color: "#FFF", // Flash white briefly
+                duration: 0.1,
+                stagger: {
+                    each: 0.02,
+                    from: "center",
+                    yoyo: true,
+                    repeat: 1
+                }
+            })
+            .to(chars, {
+                color: "#e56735", // Back to yellow
+                duration: 0.1
+            })
+            // Subtitle Slide Up
+            .to(".j-showcase-subtitle", {
+                opacity: 1,
+                y: 0,
+                padding: "10px 40px", // Expand padding animation
+                duration: 1,
+                ease: "power2.out"
+            }, "-=0.5");
+
+        // 4. MOUSE MOVE EFFECT (3D Tilt on Text)
+        const container = document.getElementById('j-video-showcase');
+        container.addEventListener('mousemove', (e) => {
+            const { width, height, left, top } = container.getBoundingClientRect();
+            const x = (e.clientX - left) / width - 0.5;
+            const y = (e.clientY - top) / height - 0.5;
+
+            gsap.to(chars, {
+                duration: 1,
+                x: (i) => x * 50, // Slight movement
+                y: (i) => y * 50,
+                rotationY: x * 20,
+                rotationX: -y * 20,
+                ease: "power2.out",
+                stagger: 0.01 // Wave effect on mouse move
+            });
+        });
+
+        container.addEventListener('mouseleave', () => {
+            gsap.to(chars, { x: 0, y: 0, rotationY: 0, rotationX: 0, duration: 1, ease: "power2.out" });
+        });
+    });
+</script>

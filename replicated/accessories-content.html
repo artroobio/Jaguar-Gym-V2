@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaguar Fitness | Tactical Accessories</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-light: #ffffff;
+            --accent-orange: #f27f3d;
+            --accent-glow: rgba(242, 127, 61, 0.4);
+            --text-white: #ffffff;
+            --text-dark: #111111;
+            --text-muted-light: #888888;
+            --text-muted-dark: #555555;
+            --font-heading: 'Oswald', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+            --container-width: 1400px; /* Expanded for larger imagery */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- UTILITIES --- */
+        .orange { color: var(--accent-orange); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, #151515 0%, #050505 100%);
+            border-bottom: 1px solid #222;
+        }
+
+        .hero-content {
+            z-index: 10;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-tag {
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--accent-orange);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            color: var(--text-white);
+            font-family: var(--font-heading);
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .hero-line {
+            width: 80px;
+            height: 4px;
+            background: var(--accent-orange);
+            margin: 0 auto;
+        }
+
+        /* --- Z-PATTERN SECTIONS --- */
+        .z-section {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .z-section.dark {
+            background-color: var(--bg-deep);
+            color: var(--text-white);
+        }
+
+        .z-section.light {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .z-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 100px 40px;
+            gap: 100px;
+            position: relative;
+        }
+
+        .z-section:nth-child(even) .z-row {
+            flex-direction: row-reverse;
+        }
+
+        /* --- LARGER IMAGE CONTAINER --- */
+        .z-image-container {
+            flex: 1.4;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .z-image-container.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .z-image-container img {
+            width: 100%;
+            max-width: 750px;
+            height: auto;
+            filter: drop-shadow(0 15px 45px rgba(0,0,0,0.25));
+            z-index: 2;
+            transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .dark .z-image-container img {
+            filter: drop-shadow(0 0 60px rgba(242, 127, 61, 0.1));
+        }
+
+        .z-image-container:hover img {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .image-bg-shape {
+            position: absolute;
+            width: 95%;
+            height: 90%;
+            border-radius: 30px;
+            z-index: 1;
+            transform: rotate(-2deg);
+        }
+
+        .dark .image-bg-shape {
+            background: linear-gradient(45deg, #111, transparent);
+            border: 1px solid rgba(242, 127, 61, 0.1);
+        }
+
+        .light .image-bg-shape {
+            background: linear-gradient(45deg, #f5f5f5, transparent);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* --- CONTENT ADJUSTMENT --- */
+        .z-content {
+            flex: 1;
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 1s cubic-bezier(0.165, 0.84, 0.44, 1) 0.3s;
+            position: relative;
+        }
+
+        .z-section:nth-child(even) .z-content {
+            transform: translateX(-40px);
+        }
+
+        .z-content.reveal {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .product-num {
+            font-family: var(--font-heading);
+            font-size: 10rem;
+            line-height: 1;
+            position: absolute;
+            top: -80px;
+            left: -40px;
+            z-index: -1;
+            font-weight: 700;
+            letter-spacing: -5px;
+        }
+
+        .dark .product-num { color: rgba(255,255,255,0.03); }
+        .light .product-num { color: rgba(0,0,0,0.04); }
+
+        .z-content h2 {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            line-height: 1;
+        }
+
+        .z-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 550px;
+            font-weight: 300;
+        }
+
+        .dark .z-content p { color: var(--text-muted-light); }
+        .light .z-content p { color: var(--text-muted-dark); }
+
+        .spec-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+
+        .spec-icon {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent-orange);
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .spec-icon::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-orange);
+        }
+
+        /* --- CTA BUTTON --- */
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: transparent;
+            border: 2px solid var(--accent-orange);
+            color: inherit;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background: var(--accent-orange);
+            color: #000 !important;
+            box-shadow: 0 8px 25px var(--accent-glow);
+            transform: translateY(-3px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000;
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid #111;
+            color: white;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .footer-copy {
+            color: #444;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .z-row { gap: 50px; padding: 80px 30px; }
+            .z-content h2 { font-size: 3rem; }
+            .z-image-container img { max-width: 100%; }
+        }
+
+        @media (max-width: 900px) {
+            .z-row, .z-section:nth-child(even) .z-row {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 20px;
+                gap: 50px;
+            }
+
+            .z-content p { margin: 0 auto 40px; }
+            .spec-item { justify-content: center; }
+            .product-num {
+                left: 50%;
+                transform: translateX(-50%);
+                top: -50px;
+                font-size: 7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Precision Attachments</span>
+            <h1>Accessory <span class="orange">Series</span></h1>
+            <div class="hero-line"></div>
+        </div>
+    </section>
+
+    <!-- ACCESSORIES Z-PATTERN -->
+    <div id="product-feed">
+        <!-- 01: Cable Handles (Dark) -->
+        <section class="z-section dark">
+            <div class="z-row">
+                <div class="z-image-container">
+                    <div class="image-bg-shape"></div>
+                    <img src="https://ik.imagekit.io/artroobeo/Accessories/073.png" alt="Pro-Grip Cable Handles">
+                </div>
+                <div class="z-content">
+                    <span class="product-num">01</span>
+                    <h2>Pro-Grip <span class="orange">Cable</span> Handles</h2>
+                    <p>Engineered for perfect isolation on pin-loaded machines. Whether performing heavy lat pulldowns or high-volume tricep pushdowns, these handles provide superior ergonomic grip and rotating swivel bearings for perfect joint alignment.</p>
+                    <ul class="spec-list">
+                        <li class="spec-item"><div class="spec-icon"></div>Diamond-Pattern Knurling</li>
+                        <li class="spec-item"><div class="spec-icon"></div>360° Rotating Swivel Bearings</li>
+                        <li class="spec-item"><div class="spec-icon"></div>1000LB+ Tensile Strength</li>
+                    </ul>
+                    <a href="#" class="btn">View Attachments</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02: Leather Belt (Light) -->
+        <section class="z-section light">
+            <div class="z-row">
+                <div class="z-image-container">
+                    <div class="image-bg-shape"></div>
+                    <img src="https://ik.imagekit.io/artroobeo/Accessories/074.png" alt="Classic Prong Belt">
+                </div>
+                <div class="z-content">
+                    <span class="product-num">02</span>
+                    <h2>Elite <span class="orange">Prong</span> Belt</h2>
+                    <p>A classic reimagined. Dual-prong solid brass buckle meets premium tanned leather for a belt that offers legendary durability and a lifetime of performance.</p>
+                    <ul class="spec-list">
+                        <li class="spec-item"><div class="spec-icon"></div>Double-Prong Buckle</li>
+                        <li class="spec-item"><div class="spec-icon"></div>Reinforced Core</li>
+                        <li class="spec-item"><div class="spec-icon"></div>4" Uniform Width</li>
+                    </ul>
+                    <a href="#" class="btn">View Product</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03: Knee Sleeves (Dark) -->
+        <section class="z-section dark">
+            <div class="z-row">
+                <div class="z-image-container">
+                    <div class="image-bg-shape"></div>
+                    <img src="https://ik.imagekit.io/artroobeo/Accessories/070.png" alt="Knee Wraps">
+                </div>
+                <div class="z-content">
+                    <span class="product-num">03</span>
+                    <h2>Apex <span class="orange">Knee</span> Wraps</h2>
+                    <p>Unlock your squat potential. These wraps provide intense joint compression and energy return to help you drive through the hardest sticking points.</p>
+                    <ul class="spec-list">
+                        <li class="spec-item"><div class="spec-icon"></div>2.5M Tournament Length</li>
+                        <li class="spec-item"><div class="spec-icon"></div>Max-Tension Elastic</li>
+                        <li class="spec-item"><div class="spec-icon"></div>Industrial Grip Tape</li>
+                    </ul>
+                    <a href="#" class="btn">Buy Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04: Mats & Aerobic Steps (Light) -->
+        <section class="z-section light">
+            <div class="z-row">
+                <div class="z-image-container">
+                    <div class="image-bg-shape"></div>
+                    <img src="https://ik.imagekit.io/artroobeo/Accessories/068.png" alt="Zenith Mats and Aerobic Steps">
+                </div>
+                <div class="z-content">
+                    <span class="product-num">04</span>
+                    <h2>Zenith <span class="orange">Mats</span> & Steps</h2>
+                    <p>Elevate your floor work and conditioning. Our high-density shock-absorbent mats provide a stable foundation for stretching and core work, while our adjustable aerobic steps are built for high-impact plyometrics.</p>
+                    <ul class="spec-list">
+                        <li class="spec-item"><div class="spec-icon"></div>High-Density Non-Slip Surface</li>
+                        <li class="spec-item"><div class="spec-icon"></div>Shock-Absorbing TPE Material</li>
+                        <li class="spec-item"><div class="spec-icon"></div>Multi-Level Height Adjust</li>
+                    </ul>
+                    <a href="#" class="btn">Explore Conditioning</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">Jaguar <span class="orange">Fitness</span></div>
+        <p class="footer-copy">&copy; 2025 Jaguar Fitness Equipment. Engineering the Elite.</p>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll-reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -100px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.z-image-container, .z-content').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax for background shapes
+        window.addEventListener('scroll', () => {
+            const shapes = document.querySelectorAll('.image-bg-shape');
+            const scrolled = window.pageYOffset;
+            
+            shapes.forEach((shape, index) => {
+                const speed = 0.02;
+                shape.style.transform = `translateY(${scrolled * speed * 0.1}px) rotate(${index % 2 === 0 ? -2 : 2}deg)`;
+            });
+        });
+    </script>
+</body>
+</html>

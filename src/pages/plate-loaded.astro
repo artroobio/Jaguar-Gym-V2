@@ -1,0 +1,245 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const products = [
+  { name: 'Pure Strength Chest', image: '/plate_loaded_chest.png', tag: 'Maximum muscle activation for the upper body.' },
+  { name: 'Pure Strength Leg Press', image: '/plate_loaded_leg.png', tag: 'Engineered for extreme lower body power.' },
+  { name: 'Pure Strength Row', image: '/plate_loaded_row.png', tag: 'Perfect biomechanics for back development.' },
+  { name: 'Pure Strength Shoulder', image: '/plate_loaded_chest.png', tag: 'Precision overhead pressing experience.' },
+  { name: 'Pure Strength Leg Ext', image: '/plate_loaded_leg.png', tag: 'Isolated quad development with zero joint stress.' },
+  { name: 'Pure Strength Low Row', image: '/plate_loaded_row.png', tag: 'Unmatched lat engagement and comfort.' },
+  { name: 'Pure Strength Incline', image: '/plate_loaded_chest.png', tag: 'Targeted upper chest development.' },
+  { name: 'Pure Strength Hack Squat', image: '/plate_loaded_leg.png', tag: 'The ultimate squatting alternative for heavy loads.' },
+  { name: 'Pure Strength Lat Pull', image: '/plate_loaded_row.png', tag: 'Fluid movement for wide back aesthetics.' }
+];
+---
+
+<Layout title="Plate Loaded Strength Equipment | Jaguar Fitness">
+  <Navbar />
+  <main class="plate-loaded-page">
+    
+    <!-- HERO -->
+    <section class="hero">
+      <img src="/plate_loaded_hero.png" alt="Jaguar Strength" class="hero-img">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Jaguar Strength</span>
+        <h1 class="hero-title">PRECISION<br>STRENGTH</h1>
+        <p class="hero-desc">The Jaguar Plate Loaded series combines pure biomechanics with ultimate comfort. Designed for precision, built for performance.</p>
+        <div class="hero-cta">
+          <a href="#" class="btn btn-primary">Discover the Collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE GRID -->
+    <section class="experience-sec">
+      <div class="sec-header">
+        <h2 class="sec-title">TRAINING EXPERIENCES</h2>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-card">
+          <img src="/jaguar_industry_gym.png" class="exp-img" alt="Commercial Gym">
+          <div class="exp-label">COMMERCIAL GYM</div>
+          <a href="#" class="exp-btn">></a>
+        </div>
+        <div class="exp-card">
+          <img src="/jaguar_industry_hotel.png" class="exp-img" alt="Hospitality">
+          <div class="exp-label">HOSPITALITY</div>
+          <a href="#" class="exp-btn">></a>
+        </div>
+        <div class="exp-card">
+          <img src="/jaguar_industry_medical.png" class="exp-img" alt="Medical">
+          <div class="exp-label">HEALTH & REHAB</div>
+          <a href="#" class="exp-btn">></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT GRID -->
+    <section class="lines-sec">
+      <div class="sec-header">
+        <h2 class="sec-title">PRODUCT LINES</h2>
+      </div>
+      <div class="line-grid">
+        {products.map(product => (
+          <div class="line-card">
+            <div class="line-img-wrap">
+              <img src={product.image} class="line-img" alt={product.name}>
+            </div>
+            <h3 class="line-name">{product.name}</h3>
+            <p class="line-tag">{product.tag}</p>
+            <a href="#" class="line-link">EXPLORE PRODUCTS</a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-sec">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-num">40+</span>
+          <span class="stat-label">Years of Innovation</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100+</span>
+          <span class="stat-label">Products in Range</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">135</span>
+          <span class="stat-label">Countries Served</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">30K+</span>
+          <span class="stat-label">Gyms Equipped</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIOMECHANICS SPLIT -->
+    <section class="split-sec">
+      <img src="/plate_loaded_hero.png" alt="Biomechanics" class="split-img">
+      <div class="split-content">
+        <span class="split-eyebrow">Engineering Excellence</span>
+        <h2 class="split-h2">PERFECT<br>BIOMECHANICS</h2>
+        <p class="split-p">Every Jaguar machine follows the natural physiological arc of human movement. Designed with sports scientists, engineered for maximum muscle activation.</p>
+        <a href="#" class="split-link">Our Technology</a>
+      </div>
+    </section>
+
+    <!-- AESTHETICS SPLIT -->
+    <section class="split-sec reverse">
+      <img src="/plate_loaded_detail.png" alt="Design" class="split-img">
+      <div class="split-content light">
+        <span class="split-eyebrow">Premium Design</span>
+        <h2 class="split-h2">BUILT FOR<br>YOUR SPACE</h2>
+        <p class="split-p">Choose from 12 frame colors and premium upholstery. Jaguar machines are designed to elevate any premium facility.</p>
+        <a href="#" class="split-link">View Configurations</a>
+      </div>
+    </section>
+
+    <!-- TECH SECTION -->
+    <section class="tech-sec">
+      <div class="tech-inner">
+        <img src="/plate_loaded_chest.png" alt="Technology" class="tech-img">
+        <div class="tech-content">
+          <span class="split-eyebrow" style="color:#f8d748">Connected Ecosystem</span>
+          <h2 class="split-h2">SMART<br>STRENGTH</h2>
+          <p class="split-p" style="opacity:.7">Integrate the Jaguar digital platform to unlock real-time performance analytics and rep counting.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-sec">
+      <img src="/plate_loaded_hero.png" alt="CTA" class="cta-bg">
+      <div class="cta-inner">
+        <h2 class="cta-title">READY TO<br>ELEVATE YOUR GYM?</h2>
+        <a href="#" class="btn btn-primary">Request a Consultation</a>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // HERO ENTRANCE
+    const tl = gsap.timeline();
+    tl.from('.hero-img', { scale: 1.2, duration: 2.5, ease: 'power4.out' })
+      .from('.hero-content > *', { y: 40, opacity: 0, duration: 1.2, stagger: 0.2, ease: 'power3.out' }, "-=1.8");
+  });
+</script>
+
+<style>
+  .plate-loaded-page { --page-bg: #fff; }
+
+  .hero { position: relative; height: 90vh; background: #000; display: flex; align-items: center; overflow: hidden; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+  .hero-content { position: relative; z-index: 5; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 40px; }
+  .hero-eyebrow { font-size: 14px; font-weight: 700; color: #f8d748; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 20px; display: block; }
+  .hero-title { font-size: clamp(3rem, 10vw, 5.5rem); color: #fff; line-height: 0.9; margin-bottom: 30px; font-weight: 800; }
+  .hero-desc { font-size: 18px; color: #fff; max-width: 550px; line-height: 1.5; margin-bottom: 40px; }
+  
+  .btn { padding: 18px 40px; font-size: 14px; font-weight: 700; text-transform: uppercase; transition: .3s; display: inline-block; text-decoration: none; }
+  .btn-primary { background: #f8d748; color: #000; }
+  .btn-primary:hover { background: #fff; }
+
+  .experience-sec { padding: 100px 0; background: #000; color: #fff; }
+  .sec-header { max-width: 1440px; margin: 0 auto 60px; padding: 0 40px; }
+  .sec-title { font-size: 3rem; font-weight: 800; text-transform: uppercase; }
+
+  .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1440px; margin: 0 auto; }
+  .exp-card { position: relative; height: 550px; overflow: hidden; }
+  .exp-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .exp-card:hover .exp-img { transform: scale(1.05); }
+  .exp-label { position: absolute; bottom: 30px; left: 30px; font-size: 24px; font-weight: 700; color: #f8d748; text-transform: uppercase; }
+  .exp-btn { position: absolute; bottom: 30px; right: 30px; width: 40px; height: 40px; border: 1px solid #f8d748; display: flex; align-items: center; justify-content: center; color: #f8d748; }
+
+  .lines-sec { background: #f9f9f9; padding: 120px 0; }
+  .line-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1440px; margin: 0 auto; padding: 0 40px; }
+  .line-card { background: #fff; padding: 20px; border: 1px solid #eee; transition: .4s; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .line-card:hover { border-color: #000; box-shadow: 0 15px 50px rgba(0,0,0,0.1); transform: translateY(-10px); }
+  .line-img-wrap { width: 100%; height: 600px; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; }
+  .line-img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.5s ease; }
+  .line-card:hover .line-img { transform: scale(1.05); }
+  .line-name { font-size: 2rem; font-weight: 800; margin-bottom: 12px; text-transform: uppercase; color: #111; }
+  .line-tag { font-size: 15px; color: #666; margin-bottom: 30px; line-height: 1.6; }
+  .line-link { 
+    background: #f8d748; 
+    color: #000; 
+    padding: 12px 30px; 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    font-size: 13px; 
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+  .line-link:hover {
+    background: #000;
+    color: #f8d748;
+    transform: translateY(-2px);
+  }
+
+  .stats-sec { background: #f8d748; padding: 80px 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1440px; margin: 0 auto; text-align: center; }
+  .stat-num { font-size: 4rem; font-weight: 800; display: block; color: #000; line-height: 1; }
+  .stat-label { font-size: 14px; font-weight: 700; text-transform: uppercase; margin-top: 10px; color: #000; }
+
+  .split-sec { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
+  .split-sec.reverse { direction: rtl; }
+  .split-sec.reverse > * { direction: ltr; }
+  .split-img { width: 100%; height: 100%; object-fit: cover; }
+  .split-content { background: #000; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 80px; }
+  .split-content.light { background: #f9f9f9; color: #000; }
+  .split-h2 { font-size: 3.5rem; font-weight: 800; margin-bottom: 24px; line-height: 0.9; text-transform: uppercase; }
+  .split-p { font-size: 1.1rem; line-height: 1.7; margin-bottom: 40px; opacity: 0.8; }
+  .split-link { color: #f8d748; border-bottom: 1px solid #f8d748; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 5px; }
+  .split-content.light .split-link { color: #000; border-color: #000; }
+
+  .tech-sec { background: #111; color: #fff; padding: 100px 40px; }
+  .tech-inner { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .tech-img { width: 100%; height: 500px; object-fit: contain; }
+
+  .cta-sec { position: relative; height: 500px; display: flex; align-items: center; background: #000; text-align: center; }
+  .cta-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
+  .cta-inner { position: relative; z-index: 2; width: 100%; color: #fff; }
+  .cta-title { font-size: 5rem; font-weight: 800; margin-bottom: 30px; text-transform: uppercase; }
+
+  @media (max-width: 1024px) {
+    .exp-grid, .line-grid, .stats-grid, .split-sec, .tech-inner { grid-template-columns: 1fr; }
+    .exp-card { height: 400px; }
+    .line-img-wrap { height: 350px; }
+    .split-content { padding: 40px; }
+  }
+</style>

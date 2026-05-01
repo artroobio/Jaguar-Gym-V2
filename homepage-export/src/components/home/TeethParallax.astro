@@ -1,0 +1,62 @@
+---
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+---
+
+<div id="jaguar-section-5">
+
+    <div class="j-bg-layer"></div>
+    <h2 class="j-teeth-text">JAGUAR<br>FITNESS</h2>
+    <div id="j-teeth-container"></div>
+
+</div>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const container = document.getElementById('j-teeth-container');
+        const section = document.getElementById('jaguar-section-5');
+
+        if (!container || !section) return;
+
+        // 1. Generate 10 Bars
+        const slicesCount = 10;
+        for (let i = 0; i < slicesCount; i++) {
+            const div = document.createElement('div');
+            div.classList.add('j-tooth-slice');
+            div.style.width = (100 / slicesCount) + '%';
+            container.appendChild(div);
+        }
+
+        // 2. The Animation (Teeth Reveal)
+        gsap.to(".j-tooth-slice", {
+            scrollTrigger: {
+                trigger: section,
+                start: "top top",
+                end: "+=200%", // Scroll distance required to complete animation
+                scrub: 1,
+                pin: true,     // Locks section in place while animating
+            },
+            // Even UP (-100%), Odd DOWN (100%)
+            yPercent: (i) => (i % 2 === 0 ? -100 : 100),
+
+            // STAGGER: Left to Right opening
+            stagger: 0.05,
+
+            ease: "power2.inOut"
+        });
+
+        // 3. Ken Burns Effect
+        gsap.to(".j-bg-layer", {
+            scale: 1.15,
+            duration: 20,
+            ease: "none",
+            repeat: -1,
+            yoyo: true
+        });
+    });
+</script>

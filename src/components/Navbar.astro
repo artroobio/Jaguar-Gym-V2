@@ -1,0 +1,311 @@
+---
+---
+
+<header class="navbar">
+  <div class="container nav-container">
+    <div class="nav-left">
+      <a href="/" class="logo">JAGUAR FITNESS</a>
+    </div>
+
+    <nav class="nav-center">
+      <ul class="nav-links">
+        <li><a href="/">HOME</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">PRODUCTS ▾</a>
+          <div class="dropdown-content">
+            <div class="nested-dropdown">
+              <a href="#" class="nested-dropbtn">CARDIO <span>▸</span></a>
+              <div class="nested-dropdown-content">
+                <a href="/treadmills">TREADMILLS</a>
+                <a href="/jaguar-bikes">BIKES</a>
+                <a href="/jaguar-ellipticals">ELLIPTICALS</a>
+                <a href="/jaguar-steppers">STEPPERS</a>
+                <a href="/jaguar-rowers">ROWERS</a>
+                <a href="/products/jaguar-run">JAGUAR RUN</a>
+              </div>
+            </div>
+            <a href="/jaguar-pin-loaded">PIN-LOADED</a>
+            <a href="/plate-loaded">PLATE-LOADED</a>
+            <a href="/shop-cardio">SHOP CARDIO</a>
+            <a href="/accessories-content">ACCESSORIES</a>
+            <a href="/recline-personal-standalone">RECLINE</a>
+          </div>
+        </li>
+        <li><a href="#">WELLNESS</a></li>
+        <li><a href="/business">BUSINESS</a></li>
+        <li><a href="/design">DESIGN</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <button class="search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <button class="menu-btn" aria-label="Menu">
+        <div class="menu-line"></div>
+        <div class="menu-line"></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay">
+    <div class="mobile-nav-links">
+      <a href="/">HOME</a>
+      <a href="/products/jaguar-run">JAGUAR RUN</a>
+      <a href="/treadmills">TREADMILLS</a>
+      <a href="/jaguar-pin-loaded">PIN-LOADED</a>
+      <a href="/plate-loaded">PLATE-LOADED</a>
+      <a href="/jaguar-bikes">BIKES</a>
+      <a href="/business">BUSINESS</a>
+      <a href="/accessories-content">ACCESSORIES</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    height: 70px;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @font-face {
+    font-family: 'Rocket Rinder';
+    src: url('/fonts/Rocket Rinder.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  .logo {
+    font-family: 'Rocket Rinder', sans-serif;
+    font-size: 1.5rem;
+    font-weight: normal;
+    text-decoration: none;
+    color: var(--primary);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-center {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-center {
+      display: block;
+    }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--primary);
+  }
+
+  /* Dropdown Styles */
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: rgba(0,0,0,0.9);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 4px;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 0;
+  }
+
+  .dropdown-content a {
+    color: var(--white);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.75rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .dropdown-content a:hover {
+    background-color: rgba(255,255,255,0.1);
+  }
+
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+  /* Nested Dropdown */
+  .nested-dropdown {
+    position: relative;
+  }
+
+  .nested-dropbtn {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nested-dropdown-content {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: -10px;
+    background-color: rgba(0,0,0,0.95);
+    min-width: 180px;
+    box-shadow: 8px 0 16px rgba(0,0,0,0.3);
+    padding: 10px 0;
+    border-radius: 4px;
+  }
+
+  .nested-dropdown:hover .nested-dropdown-content {
+    display: block;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .search-btn, .menu-btn {
+    background: none;
+    border: none;
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .menu-btn {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .menu-line {
+    width: 24px;
+    height: 2px;
+    background-color: var(--white);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  /* Mobile Overlay */
+  .mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #000;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .mobile-nav-links a {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  /* Active Menu State for lines */
+  .menu-btn.active .menu-line:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .menu-btn.active .menu-line:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // Subtle navbar entrance
+  gsap.from('.navbar', {
+    y: -70,
+    opacity: 0,
+    duration: 1,
+    ease: 'power3.out'
+  });
+
+  // Mobile Menu Logic
+  const menuBtn = document.querySelector('.menu-btn');
+  const overlay = document.querySelector('.mobile-menu-overlay');
+  const navLinks = document.querySelectorAll('.mobile-nav-links a');
+  let menuOpen = false;
+
+  const tl = gsap.timeline({ paused: true });
+
+  tl.to(overlay, {
+    visibility: 'visible',
+    opacity: 1,
+    duration: 0.5,
+    ease: 'power3.inOut'
+  })
+  .to(navLinks, {
+    opacity: 1,
+    y: 0,
+    duration: 0.5,
+    stagger: 0.1,
+    ease: 'power3.out'
+  }, "-=0.2");
+
+  menuBtn?.addEventListener('click', () => {
+    if (!menuOpen) {
+      tl.play();
+      menuBtn.classList.add('active');
+    } else {
+      tl.reverse();
+      menuBtn.classList.remove('active');
+    }
+    menuOpen = !menuOpen;
+  });
+</script>

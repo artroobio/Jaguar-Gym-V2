@@ -1,0 +1,359 @@
+/* FOOTER STYLING */
+#jaguar-footer {
+    width: 100%;
+    background: radial-gradient(circle at top right, #1a1a1a, #050505);
+    color: #9CA3AF;
+    font-family: 'Inter', sans-serif;
+    padding: 80px 20px 40px 20px;
+    position: relative;
+    z-index: 10;
+    font-size: 14px;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Background Watermark */
+.footer-watermark {
+    position: absolute;
+    bottom: -5%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'RocketRinder', sans-serif;
+    font-weight: normal;
+    font-size: 20vw;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(229, 103, 53, 0.15);
+    /* Orange Outline */
+    text-shadow: 0 0 120px rgba(229, 103, 53, 0.25);
+    /* Orange Glow */
+    pointer-events: none;
+    z-index: 0;
+    white-space: nowrap;
+    user-select: none;
+    opacity: 0.8;
+}
+
+.j-footer-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- BRAND ROW --- */
+.j-footer-brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.j-footer-logo {
+    font-family: 'RocketRinder', sans-serif;
+    font-size: 28px;
+    font-weight: normal;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.j-social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.j-social-links a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.j-social-links a:hover {
+    background: #e56735;
+    border-color: #e56735;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(229, 103, 53, 0.3);
+}
+
+/* --- TOP GRID --- */
+.j-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+@media (min-width: 768px) {
+    .j-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .j-footer-grid {
+        grid-template-columns: 1fr 1fr 1fr 1.5fr;
+    }
+}
+
+.j-footer-col h4 {
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+}
+
+.j-footer-col h4::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: #e56735;
+}
+
+.j-footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.j-footer-link {
+    color: #9CA3AF;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: fit-content;
+    position: relative;
+}
+
+.list-arrow {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    font-size: 12px;
+    color: #e56735;
+    margin-left: 8px;
+}
+
+.j-footer-link:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+.j-footer-link:hover .list-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- NEWSLETTER CARD (Now Contact Box) --- */
+.j-newsletter-box {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.j-newsletter-box:hover {
+    transform: translateY(-5px);
+    border-color: rgba(229, 103, 53, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.j-news-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.j-contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.j-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 13px;
+    transition: 0.3s;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.j-contact-item:last-child {
+    border-bottom: none;
+}
+
+.j-contact-item i {
+    color: #e56735;
+    width: 20px;
+    text-align: center;
+}
+
+.j-contact-item:hover {
+    color: #e56735;
+    padding-left: 5px;
+}
+
+.j-sub-btn {
+    width: 100%;
+    background: #e56735;
+    border: none;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.j-sub-btn:hover {
+    background: #ff7f50;
+    transform: scale(1.02);
+    box-shadow: 0 0 15px rgba(229, 103, 53, 0.4);
+}
+
+/* --- BOTTOM BAR --- */
+.j-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    font-size: 12px;
+}
+
+@media (min-width: 1024px) {
+    .j-footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+}
+
+.j-legal-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.j-legal-links a {
+    color: #666;
+    text-decoration: none;
+    transition: 0.3s;
+    position: relative;
+}
+
+.j-legal-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #e56735;
+    transition: width 0.3s ease;
+}
+
+.j-legal-links a:hover {
+    color: white;
+}
+
+.j-legal-links a:hover::after {
+    width: 100%;
+}
+
+/* --- SECURE BADGE --- */
+.j-secure {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+}
+
+.j-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* --- FIXED WHATSAPP BUTTON --- */
+#j-support-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    /* WhatsApp Green */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+    border: none;
+    text-decoration: none;
+}
+
+#j-support-btn:hover {
+    transform: scale(1.1);
+    background-color: #1ebd56;
+    box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+}

@@ -1,0 +1,149 @@
+---
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+---
+
+<div id="j-stories-section">
+
+    <div class="j-stories-header">
+        <span class="j-stories-subtitle">Community Stories</span>
+        <h2 class="j-stories-title">Transformation<br><span style="color:#e56735">Unleashed</span></h2>
+    </div>
+
+    <div class="j-stories-track">
+
+        <!-- Story 1 -->
+        <div class="j-story-card">
+            <div class="j-story-num">01</div>
+            <div class="j-story-img-wrap">
+                <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?q=80&w=800&auto=format&fit=crop"
+                    class="j-story-img" alt="Aryan">
+            </div>
+            <div class="j-story-overlay">
+                <h3 class="j-story-name">Aryan K.</h3>
+                <span class="j-story-stat">Lost 25kg in 6 Months</span>
+                <p class="j-story-quote">"Jaguar isn't just a gym, it's a discipline. The trainers pushed me beyond
+                    my mental barriers."</p>
+            </div>
+        </div>
+
+        <!-- Story 2 -->
+        <div class="j-story-card">
+            <div class="j-story-num">02</div>
+            <div class="j-story-img-wrap">
+                <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?q=80&w=800&auto=format&fit=crop"
+                    class="j-story-img" alt="Priya">
+            </div>
+            <div class="j-story-overlay">
+                <h3 class="j-story-name">Priya S.</h3>
+                <span class="j-story-stat">Marathon Ready</span>
+                <p class="j-story-quote">"From struggling to run 1km to finishing my first half-marathon. The
+                    endurance training here is world-class."</p>
+            </div>
+        </div>
+
+        <!-- Story 3 -->
+        <div class="j-story-card">
+            <div class="j-story-num">03</div>
+            <div class="j-story-img-wrap">
+                <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=800&auto=format&fit=crop"
+                    class="j-story-img" alt="Vikram">
+            </div>
+            <div class="j-story-overlay">
+                <h3 class="j-story-name">Vikram R.</h3>
+                <span class="j-story-stat">Gained 10kg Muscle</span>
+                <p class="j-story-quote">"Old school iron meet modern science. The strength zone is my second home
+                    now."</p>
+            </div>
+        </div>
+
+        <!-- Story 4 -->
+        <div class="j-story-card">
+            <div class="j-story-num">04</div>
+            <div class="j-story-img-wrap">
+                <img src="https://images.unsplash.com/photo-1623200213563-63d16852a3f9?q=80&w=800&auto=format&fit=crop"
+                    class="j-story-img" alt="Ananya">
+            </div>
+            <div class="j-story-overlay">
+                <h3 class="j-story-name">Ananya D.</h3>
+                <span class="j-story-stat">Post-Injury Recovery</span>
+                <p class="j-story-quote">"I thought I'd never lift heavy again. The physio-integrated training got
+                    me back stronger."</p>
+            </div>
+        </div>
+
+        <!-- CTA Card -->
+        <div class="j-story-card j-story-cta">
+            <div class="j-cta-text">You are<br>Next.</div>
+            <a href="#" class="j-cta-btn">Start Your Story</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const section = document.getElementById("j-stories-section");
+        const track = document.querySelector(".j-stories-track");
+        const cards = document.querySelectorAll(".j-story-card");
+        const images = document.querySelectorAll(".j-story-img");
+
+        if(!section || !track) return;
+
+        // Calculate total width to scroll
+        // (Track width - Viewport width + padding)
+
+
+        // 1. HORIZONTAL SCROLL
+        const scrollTween = gsap.to(track, {
+            x: () => -(track.scrollWidth - window.innerWidth + 100), // +100 for buffer
+            ease: "none",
+            scrollTrigger: {
+                trigger: section,
+                start: "top top",
+                end: () => "+=" + (track.scrollWidth), // Scroll distance proportional to content width
+                pin: true,
+                scrub: 1,
+                invalidateOnRefresh: true,
+                anticipatePin: 1
+            }
+        });
+
+        // 2. PARALLAX EFFECT INSIDE CARDS
+        // As the cards move left, we move the image inside slightly right
+        images.forEach((img) => {
+            gsap.fromTo(img,
+                { xPercent: -10 },
+                {
+                    xPercent: 10,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top top",
+                        end: () => "+=" + (track.scrollWidth),
+                        scrub: 1,
+                        containerAnimation: scrollTween // Link to the horizontal scroll
+                    }
+                }
+            );
+        });
+
+        // 3. TITLE ENTRANCE
+        gsap.from(".j-stories-title, .j-stories-subtitle", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: section,
+                start: "top 60%"
+            }
+        });
+    });
+</script>

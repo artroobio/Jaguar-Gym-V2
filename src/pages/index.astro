@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ProductShowcase from '../components/ProductShowcase.astro';
+import CategorySection from '../components/CategorySection.astro';
+import DesignExcellence from '../components/DesignExcellence.astro';
+import ProductTabs from '../components/ProductTabs.astro';
+import AppMembership from '../components/AppMembership.astro';
+import StorySlider from '../components/StorySlider.astro';
+import PartnerLogos from '../components/PartnerLogos.astro';
+import BusinessSolutions from '../components/BusinessSolutions.astro';
+import WorldStore from '../components/WorldStore.astro';
+import MembershipCTA from '../components/MembershipCTA.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Jaguar Fitness | Home Gym Equipment">
+	<Navbar />
+	<main>
+		<HeroSection />
+		<ProductShowcase />
+		<CategorySection />
+		<DesignExcellence />
+		<ProductTabs />
+		<AppMembership />
+		<StorySlider />
+		<PartnerLogos />
+		<BusinessSolutions />
+		<WorldStore />
+		<MembershipCTA />
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	main {
+		width: 100%;
+	}
+</style>

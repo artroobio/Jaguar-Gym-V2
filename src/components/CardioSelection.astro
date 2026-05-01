@@ -1,0 +1,221 @@
+---
+const products = [
+  {
+    name: 'Jaguar Run',
+    image: '/jaguar_elite_treadmill.png',
+    link: '/products/myrun'
+  },
+  {
+    name: 'Jaguar Climb',
+    image: '/jaguar_athletic_trainer.png',
+    link: '/products/climb'
+  },
+  {
+    name: 'Jaguar Row',
+    image: '/jaguar_designer_fitness.png',
+    link: '/products/row'
+  },
+  {
+    name: 'Jaguar Synchro',
+    image: '/jaguar_cardio_hero.png',
+    link: '/products/synchro'
+  },
+  {
+    name: 'Jaguar Bike',
+    image: '/jaguar_luxury_bike.png',
+    link: '/products/bike'
+  }
+];
+---
+
+<section class="cardio-selection">
+  <div class="container">
+    <div class="cardio-header">
+      <h2 class="cardio-title">Our cardio selection</h2>
+      <p class="cardio-subtitle">The premier cardio lineup for elite facilities</p>
+    </div>
+
+    <div class="cardio-carousel">
+      {products.map(product => (
+        <div class="cardio-card">
+          <a href={product.link} class="card-link">
+            <div class="card-content">
+              <h3 class="product-name">{product.name}</h3>
+              <div class="product-image-container">
+                <img src={product.image} alt={product.name} class="product-img" />
+              </div>
+              <div class="card-footer">
+                <span class="discover">Discover more</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" class="chevron"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cardio-selection {
+    padding: 80px 0;
+    background-color: var(--white);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .cardio-selection {
+      padding: 120px 0;
+    }
+  }
+
+  .cardio-header {
+    margin-bottom: 50px;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .cardio-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .cardio-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+  }
+
+  .cardio-carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    padding-bottom: 20px;
+  }
+
+  .cardio-carousel::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+
+  .cardio-card {
+    flex: 0 0 280px; /* Mobile width */
+    scroll-snap-align: start;
+    background: #fff;
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  @media (min-width: 768px) {
+    .cardio-card {
+      flex: 0 0 350px;
+    }
+  }
+
+  .cardio-card:hover {
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  }
+
+  .card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+  }
+
+  .card-content {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .product-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+  }
+
+  .product-image-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    aspect-ratio: 1/1;
+  }
+
+  .product-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+  }
+
+  .cardio-card:hover .product-img {
+    transform: scale(1.05);
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+  }
+
+  .discover {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--dark);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .chevron {
+    transition: transform 0.3s ease;
+    color: var(--dark);
+  }
+
+  .cardio-card:hover .chevron {
+    transform: translateX(5px);
+    color: var(--primary);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Header Animation
+  gsap.to('.cardio-header', {
+    opacity: 1,
+    y: 0,
+    duration: 1,
+    scrollTrigger: {
+      trigger: '.cardio-selection',
+      start: 'top 80%',
+    }
+  });
+
+  // Cards Staggered Animation
+  gsap.to('.cardio-card', {
+    opacity: 1,
+    x: 0,
+    duration: 1,
+    stagger: 0.15,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '.cardio-carousel',
+      start: 'top 85%',
+    }
+  });
+</script>

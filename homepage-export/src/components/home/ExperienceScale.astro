@@ -1,0 +1,146 @@
+---
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+---
+
+<div id="j-experience-section">
+
+    <div class="j-exp-header">
+        <span class="j-exp-subtitle">World Class Facilities</span>
+        <h2 class="j-exp-title">The Jaguar Experience</h2>
+    </div>
+
+    <div class="j-exp-grid">
+
+        <!-- Item 1: Main Floor -->
+        <a href="/pin-loaded/legs" class="j-exp-item">
+            <!-- Removed img, added preload="auto" to video -->
+            <video class="j-exp-video" muted loop playsinline preload="auto">
+                <source src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/036a3257-nFj3ZRqkfafYUDfd.mp4"
+                    type="video/mp4">
+            </video>
+            <div class="j-exp-overlay"></div>
+            <div class="j-exp-label-wrap">
+                <span class="j-exp-label">The Iron Cathedral</span>
+                <span class="j-exp-desc">10,000 sq ft of resistance</span>
+            </div>
+        </a>
+
+        <!-- Item 2: Weights -->
+        <a href="/pin-loaded/chest" class="j-exp-item">
+            <video class="j-exp-video" muted loop playsinline preload="auto">
+                <source src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/036a3266-SHTOZk83yVoR5IeN.mp4"
+                    type="video/mp4">
+            </video>
+            <div class="j-exp-overlay"></div>
+            <div class="j-exp-label-wrap">
+                <span class="j-exp-label">Pin Loaded</span>
+                <span class="j-exp-desc">Precision Calibrated</span>
+            </div>
+        </a>
+
+        <!-- Item 3: Cardio -->
+        <a href="/plate-loaded/legs" class="j-exp-item">
+            <video class="j-exp-video" muted loop playsinline preload="auto">
+                <source src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/036a3282-aIYG9TqpQPaBYCeJ.mp4"
+                    type="video/mp4">
+            </video>
+            <div class="j-exp-overlay"></div>
+            <div class="j-exp-label-wrap">
+                <span class="j-exp-label">Plate Loaded</span>
+                <span class="j-exp-desc">Endurance Lab</span>
+            </div>
+        </a>
+
+        <!-- Item 4: Spa/Pool -->
+        <a href="/pin-loaded/legs" class="j-exp-item">
+            <video class="j-exp-video" muted loop playsinline preload="auto">
+                <source src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/036a3287-RgPIx3KFmIWyuoHY.mp4"
+                    type="video/mp4">
+            </video>
+            <div class="j-exp-overlay"></div>
+            <div class="j-exp-label-wrap">
+                <span class="j-exp-label">Leg Workout</span>
+                <span class="j-exp-desc">Hydro & Cryotherapy</span>
+            </div>
+        </a>
+
+        <!-- Item 5: Lounge -->
+        <a href="/bikes" class="j-exp-item">
+            <video class="j-exp-video" muted loop playsinline preload="auto">
+                <source src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/036a3327-2c602MeQQjHg4YQB.mp4"
+                    type="video/mp4">
+            </video>
+            <div class="j-exp-overlay"></div>
+            <div class="j-exp-label-wrap">
+                <span class="j-exp-label">Cardio</span>
+                <span class="j-exp-desc">Community Hub</span>
+            </div>
+        </a>
+
+    </div>
+</div>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const expSection = document.getElementById("j-experience-section");
+        if(!expSection) return;
+
+        // 1. VIDEO REVEAL LOGIC
+        const items = document.querySelectorAll('.j-exp-item');
+
+        items.forEach(item => {
+            const video = item.querySelector('video');
+
+            // Ensure video pauses on first frame initially if autoplay rules allow
+            // (Most browsers won't autoplay unmuted without interaction anyway)
+            if (video) {
+                video.pause();
+
+                item.addEventListener('mouseenter', () => {
+                    video.play().catch(e => { /* Ignore play promise errors */ });
+                });
+
+                item.addEventListener('mouseleave', () => {
+                    video.pause();
+                    // Optional: reset to start for fresh playback next time
+                    // video.currentTime = 0; 
+                });
+            }
+        });
+
+        // 2. ENTRANCE ANIMATIONS
+        // Title
+        gsap.from(".j-exp-title, .j-exp-subtitle", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: expSection,
+                start: "top 70%"
+            }
+        });
+
+        // Grid Items (Staggered Pop)
+        gsap.to(".j-exp-item", {
+            opacity: 1,
+            duration: 0.8,
+            scale: 1,
+            startAt: { scale: 0.9, y: 50 },
+            y: 0,
+            stagger: 0.15,
+            ease: "back.out(1.2)",
+            scrollTrigger: {
+                trigger: ".j-exp-grid",
+                start: "top 75%"
+            }
+        });
+    });
+</script>

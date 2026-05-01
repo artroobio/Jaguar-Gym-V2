@@ -1,0 +1,140 @@
+---
+---
+
+<section class="business-hero">
+  <div class="hero-bg">
+    <img src="/jaguar_cardio_hero.png" alt="Professional Cardio Console" class="hero-img" />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="container hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">PROFESSIONAL<br />CARDIO EQUIPMENT</h1>
+      <p class="hero-subtitle">
+        Technogym cardio equipment, developed through over four decades of research and innovation, sets the industry's benchmark for design, technology, and performance.
+      </p>
+      <a href="/contact" class="btn-contact">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="chevron"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        <span>CONTACT US</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .business-hero {
+    position: relative;
+    height: 90vh;
+    min-height: 600px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    color: var(--white);
+    background-color: var(--dark);
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.8) 0%,
+      rgba(0,0,0,0.2) 50%,
+      transparent 100%
+    );
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 80px;
+  }
+
+  .hero-content {
+    max-width: 90%;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-content {
+      max-width: 600px;
+    }
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: 4rem;
+    }
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .btn-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background-color: var(--primary);
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    border-radius: 4px;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .btn-contact:hover {
+    background-color: var(--white);
+  }
+
+  .chevron {
+    transform: rotate(0deg);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1.2 } });
+
+  tl.to('.hero-title', { opacity: 1, y: 0 })
+    .to('.hero-subtitle', { opacity: 1, y: 0 }, '-=0.8')
+    .to('.btn-contact', { opacity: 1, y: 0 }, '-=0.8');
+</script>

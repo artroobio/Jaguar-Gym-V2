@@ -1,0 +1,241 @@
+---
+const stories = [
+  {
+    tag: 'ATHLETE',
+    title: 'Training with the elite',
+    image: '/jaguar_athletic_trainer.png',
+    link: '/stories/athlete'
+  },
+  {
+    tag: 'HOSPITALITY',
+    title: 'The world\'s best hotels',
+    image: '/jaguar_industry_hotel.png',
+    link: '/stories/hotels'
+  },
+  {
+    tag: 'HEALTH',
+    title: 'Wellness as a lifestyle',
+    image: '/jaguar_industry_medical.png',
+    link: '/stories/health'
+  },
+  {
+    tag: 'CLUBS',
+    title: 'Design for performance',
+    image: '/jaguar_industry_gym.png',
+    link: '/stories/clubs'
+  }
+];
+---
+
+<section class="story-slider">
+  <div class="container">
+    <div class="story-header">
+      <div class="sh-text">
+        <h2 class="sh-title">BOOST YOUR INSPIRATION</h2>
+        <p class="sh-desc">Explore the world of wellness through the eyes of experts and professionals.</p>
+      </div>
+      <a href="/stories" class="btn-outline">BROWSE ALL STORIES</a>
+    </div>
+
+    <div class="story-carousel">
+      {stories.map(story => (
+        <a href={story.link} class="story-card">
+          <div class="story-image-box">
+            <img src={story.image} alt={story.title} class="story-img" />
+            <div class="story-overlay"></div>
+            <div class="story-content">
+              <span class="story-tag">{story.tag}</span>
+              <h3 class="story-card-title">{story.title}</h3>
+            </div>
+            <div class="story-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="white" stroke-width="2" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .story-slider {
+    padding: 60px 0;
+    background-color: var(--white);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .story-slider {
+      padding: 100px 0;
+    }
+  }
+
+  .story-header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  @media (min-width: 768px) {
+    .story-header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+  }
+
+  .sh-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .sh-desc {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 450px;
+  }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 1px solid var(--dark);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    width: fit-content;
+  }
+
+  .btn-outline:hover {
+    background-color: var(--dark);
+    color: var(--white);
+  }
+
+  .story-carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 20px;
+  }
+
+  .story-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story-card {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+    text-decoration: none;
+    color: var(--white);
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  @media (min-width: 768px) {
+    .story-card {
+      flex: 0 0 350px;
+    }
+  }
+
+  .story-image-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .story-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .story-card:hover .story-img {
+    transform: scale(1.1);
+  }
+
+  .story-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  }
+
+  .story-content {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    z-index: 2;
+    right: 60px;
+  }
+
+  .story-tag {
+    display: inline-block;
+    background-color: var(--primary);
+    color: var(--dark);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 0.75rem;
+  }
+
+  .story-card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .story-icon {
+    position: absolute;
+    bottom: 25px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    backdrop-filter: blur(5px);
+    transition: background-color 0.3s ease;
+  }
+
+  .story-card:hover .story-icon {
+    background-color: var(--primary);
+  }
+
+  .story-card:hover .story-icon svg {
+    stroke: var(--dark);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Stories Animation
+  gsap.to('.story-card', {
+    opacity: 1,
+    y: 0,
+    duration: 1,
+    stagger: 0.2,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '.story-carousel',
+      start: 'top 85%',
+    }
+  });
+</script>

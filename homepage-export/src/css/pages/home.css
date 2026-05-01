@@ -1,0 +1,1464 @@
+/* GLOBAL RESET */
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* --- J-HERO-ROOT --- */
+#j-hero-root {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Centers content vertically */
+    color: white;
+    font-family: 'Inter', sans-serif;
+    padding-top: 0;
+}
+
+/* --- SLIDER STYLES --- */
+.j-background-slider {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.j-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.j-slide:first-child {
+    visibility: visible;
+    opacity: 1;
+}
+
+.j-video-bg,
+.j-image-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+}
+
+
+/* --- CONTENT STYLES --- */
+.j-hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1600px;
+    width: 100%;
+    margin: 0 auto;
+
+    /* Text Position */
+    padding: 0 40px;
+}
+
+.j-hero-title {
+    font-size: clamp(40px, 7vw, 110px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    font-weight: 300;
+    margin-bottom: 30px;
+    color: #ffffff;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.j-hero-subtitle {
+    font-size: clamp(16px, 1.5vw, 22px);
+    font-weight: 400;
+    line-height: 1.4;
+    max-width: 600px;
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.9);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.j-hero-btn {
+    background: #e56735;
+    color: #0D0D0D;
+    padding: 20px 45px;
+    border-radius: 99px;
+
+    /* NO UNDERLINE FIX */
+    text-decoration: none !important;
+    border-bottom: none !important;
+
+    text-transform: uppercase;
+    font-weight: 700;
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+
+    /* MOVED UP FIX */
+    margin-top: 35px;
+}
+
+/* --- SECTION 3: SCROLL SECTION --- */
+/* Scoped Styles for Section 3 */
+#jaguar-section-3 {
+    display: block;
+    width: 100%;
+    background-color: #F4F4F4;
+    color: #0D0D0D;
+    padding: 60px 0 40px 0;
+    /* Reduced padding further per user request */
+    overflow: hidden;
+    position: relative;
+    z-index: 5;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Container for the scroll */
+/* Container for the scroll */
+.j-scroll-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+    /* Hide scrollbar and prevent native scroll */
+    /* padding-bottom: 20px; REMOVED */
+    cursor: grab;
+    /* CRITICAL: We disable native smooth scroll so JS can handle the momentum */
+    scroll-behavior: auto;
+}
+
+.j-scroll-wrapper.is-dragging {
+    cursor: grabbing;
+}
+
+/* Custom Scrollbar Styling REMOVED */
+
+/* The track that holds cards */
+.j-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 50px;
+    /* Increased from 30px for better card spacing */
+    padding: 0 5%;
+    width: max-content;
+}
+
+/* Header */
+.j-header {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 5% 40px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.j-headline {
+    font-size: 36px;
+    /* Reduced from 48px */
+    line-height: 1.2;
+    text-transform: uppercase;
+    font-weight: 300;
+    margin: 0 0 10px 0;
+    color: #0D0D0D;
+}
+
+@media (max-width: 768px) {
+    .j-headline {
+        font-size: 32px;
+    }
+}
+
+.j-btn-outline-dark {
+    padding: 12px 24px;
+    border: 1px solid #ccc;
+    border-radius: 99px;
+    text-decoration: none !important;
+    color: #0D0D0D !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.j-btn-outline-dark:hover {
+    background-color: #0D0D0D;
+    color: #ffffff !important;
+}
+
+/* Cards */
+/* Cards */
+.j-card {
+    width: 380px;
+    height: 400px;
+    /* Reduced size further */
+    min-width: 380px;
+    flex: 0 0 auto;
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 30px;
+    transition: transform 0.3s;
+    border: 1px solid transparent;
+    transform: none;
+    /* Ensure no GSAP residue */
+    user-select: none;
+    /* Prevents text selection while dragging */
+}
+
+@media (max-width: 768px) {
+    .j-card {
+        width: 85vw;
+        min-width: 85vw;
+    }
+}
+
+.j-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+.j-img-wrap {
+    height: 220px;
+    /* Reduced height further */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.j-img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    /* Helps with dragging */
+}
+
+.j-card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.j-cat {
+    font-size: 10px;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.j-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: #0D0D0D;
+}
+
+.j-price {
+    font-size: 18px;
+    margin-top: 5px;
+    color: #333;
+}
+
+.j-arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #0D0D0D;
+}
+
+.j-card:hover .j-arrow {
+    background-color: #e56735;
+    border-color: #e56735;
+}
+
+/* --- SECTION 4: CATEGORY GRID --- */
+/* Scoped Container */
+#jaguar-section-4 {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 60px 20px;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+}
+
+/* Grid Layout */
+/* Grid Layout - Bento Style */
+#jaguar-section-4 .j-grid-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+/* Tablet: 2 cols */
+@media (min-width: 600px) {
+    #jaguar-section-4 .j-grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 250px;
+    }
+}
+
+/* Desktop: Premium Bento (4 cols) */
+@media (min-width: 1024px) {
+    #jaguar-section-4 .j-grid-container {
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 280px;
+        gap: 24px;
+    }
+
+    /* 1. Treadmills: Big Feature (Top Left) */
+    .j-cat-card:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    /* 2. Bikes: Standard (Top Middle) */
+    .j-cat-card:nth-child(2) {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    /* 3. Ellipticals: Tall (Right Sidebar) */
+    .j-cat-card:nth-child(3) {
+        grid-column: span 1;
+        grid-row: span 2;
+    }
+
+    /* 4. Multi Gyms: Standard (Under Bikes) */
+    .j-cat-card:nth-child(4) {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    /* 5. Benches: Wide (Bottom Left) */
+    .j-cat-card:nth-child(5) {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    /* 6. Free Weights: Wide (Bottom Right) */
+    .j-cat-card:nth-child(6) {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+}
+
+/* Card Styling - Removing aspect ratio hack */
+.j-cat-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* Fill the grid cell */
+    min-height: 250px;
+    /* Fallback */
+    overflow: hidden;
+    border-radius: 24px;
+    /* More rounded premium feel */
+    background-color: #1a1a1a;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(0);
+    /* Reset for GSAP */
+    opacity: 1;
+    /* Reset for GSAP to handle from/to */
+}
+
+/* Ensure padding-bottom hack is removed/overridden */
+@media (min-width: 600px) {
+    .j-cat-card {
+        padding-bottom: 0;
+    }
+}
+
+/* Image Styling - Restored */
+.j-cat-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    /* Premium smooth zoom */
+}
+
+/* Hover Effect: Zoom Image */
+.j-cat-card:hover .j-cat-img {
+    transform: scale(1.1);
+}
+
+/* Overlay Styling */
+.j-cat-overlay {
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px;
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+/* Text & Animation Elements */
+.j-text-wrapper {
+    /* overflow: hidden; REMOVED to prevent cutoff */
+    position: relative;
+}
+
+.j-cat-text {
+    color: white;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 16px;
+    letter-spacing: 1px;
+    display: inline-block;
+    transform-origin: left center;
+}
+
+.j-cat-line {
+    width: 0%;
+    height: 3px;
+    background-color: #e56735;
+    /* Yellow Theme */
+    margin-top: 12px;
+    display: block;
+}
+
+.j-sec-title {
+    text-align: center;
+    font-size: 48px;
+    font-family: 'RocketRinder', sans-serif;
+    font-weight: normal;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    color: #0D0D0D;
+    letter-spacing: 1px;
+}
+
+.char {
+    display: inline-block;
+}
+
+/* --- BRAND AMBASSADOR SECTION --- */
+#jaguar-ambassador-section {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    padding: 100px 0;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Decorative background gradient */
+#jaguar-ambassador-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(229, 103, 53, 0.08) 100%);
+    pointer-events: none;
+}
+
+.j-ambassador-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 0 60px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Left Side: Content */
+.j-ambassador-content {
+    max-width: 600px;
+    padding-right: 40px;
+}
+
+.j-ambassador-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    padding: 10px 24px;
+    background: linear-gradient(135deg, #e56735 0%, #d67540 100%);
+    border-radius: 50px;
+    box-shadow: 0 0 20px rgba(229, 103, 53, 0.5),
+        0 0 40px rgba(229, 103, 53, 0.3),
+        0 4px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.j-ambassador-title {
+    font-size: clamp(48px, 6vw, 85px);
+    font-weight: 300;
+    text-transform: uppercase;
+    line-height: 0.95;
+    margin: 0 0 30px 0;
+    color: #ffffff;
+    letter-spacing: -2px;
+}
+
+.j-ambassador-name {
+    display: block;
+    font-weight: 900;
+    color: #e56735;
+    white-space: nowrap;
+}
+
+.j-ambassador-description {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #cccccc;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+/* Stats Row */
+.j-ambassador-stats {
+    display: flex;
+    gap: 50px;
+    margin-bottom: 50px;
+    padding: 30px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.j-stat-item {
+    text-align: left;
+}
+
+.j-stat-number {
+    font-size: 42px;
+    font-weight: 900;
+    color: #e56735;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.j-stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+}
+
+.j-ambassador-btn {
+    display: inline-block;
+    padding: 18px 40px;
+    background: #0D0D0D;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.j-ambassador-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.j-ambassador-btn:hover {
+    background: #e56735;
+    color: #0D0D0D;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(229, 103, 53, 0.3);
+}
+
+.j-ambassador-btn:hover::before {
+    left: 100%;
+}
+
+/* Right Side: Image */
+.j-ambassador-image-wrapper {
+    position: relative;
+    height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.j-ambassador-image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.j-ambassador-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.j-ambassador-image-container:hover {
+    transform: rotateY(5deg) rotateX(2deg);
+    box-shadow: 0 40px 80px rgba(229, 103, 53, 0.3),
+        0 0 60px rgba(229, 103, 53, 0.2);
+}
+
+.j-ambassador-image-container:hover .j-ambassador-image {
+    transform: scale(1.08);
+}
+
+/* Elegant gradient overlay on image */
+.j-ambassador-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            rgba(0, 0, 0, 0) 0%,
+            rgba(0, 0, 0, 0) 60%,
+            rgba(229, 103, 53, 0.15) 100%);
+    pointer-events: none;
+}
+
+/* Decorative corner accent with animation */
+.j-ambassador-image-container::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    border-top: 3px solid #e56735;
+    border-right: 3px solid #e56735;
+    z-index: 10;
+    opacity: 0.6;
+    transition: all 0.6s ease;
+    animation: cornerPulse 3s ease-in-out infinite;
+}
+
+.j-ambassador-image-container:hover::before {
+    width: 120px;
+    height: 120px;
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(229, 103, 53, 0.5);
+}
+
+.j-ambassador-image-container::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 100px;
+    height: 100px;
+    border-bottom: 3px solid #e56735;
+    border-left: 3px solid #e56735;
+    z-index: 10;
+    opacity: 0.6;
+    transition: all 0.6s ease;
+    animation: cornerPulse 3s ease-in-out infinite 1.5s;
+}
+
+.j-ambassador-image-container:hover::after {
+    width: 120px;
+    height: 120px;
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(229, 103, 53, 0.5);
+}
+
+/* Corner pulse animation */
+@keyframes cornerPulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+    .j-ambassador-container {
+        gap: 50px;
+        padding: 0 40px;
+    }
+
+    .j-ambassador-content {
+        padding-right: 20px;
+    }
+
+    .j-ambassador-image-wrapper {
+        height: 600px;
+    }
+
+    .j-ambassador-stats {
+        gap: 30px;
+    }
+
+    .j-stat-number {
+        font-size: 36px;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    #jaguar-ambassador-section {
+        padding: 60px 0;
+        min-height: auto;
+    }
+
+    #jaguar-ambassador-section::before {
+        width: 100%;
+        background: linear-gradient(180deg, transparent 0%, rgba(229, 103, 53, 0.03) 100%);
+    }
+
+    .j-ambassador-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        padding: 0 30px;
+    }
+
+    .j-ambassador-content {
+        padding-right: 0;
+        max-width: 100%;
+    }
+
+    .j-ambassador-label {
+        font-size: 10px;
+        padding: 6px 16px;
+    }
+
+    .j-ambassador-title {
+        margin-bottom: 20px;
+    }
+
+    .j-ambassador-description {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .j-ambassador-stats {
+        gap: 25px;
+        padding: 25px 0;
+        margin-bottom: 40px;
+    }
+
+    .j-stat-number {
+        font-size: 32px;
+    }
+
+    .j-stat-label {
+        font-size: 11px;
+    }
+
+    .j-ambassador-image-wrapper {
+        height: 500px;
+        order: -1;
+        /* Move image above content on mobile */
+    }
+
+    .j-ambassador-image-container::before,
+    .j-ambassador-image-container::after {
+        width: 60px;
+        height: 60px;
+    }
+
+    .j-ambassador-btn {
+        width: 100%;
+        text-align: center;
+        padding: 16px 30px;
+    }
+}
+
+/* --- SECTION 5: TEETH PARALLAX --- */
+/* MAIN SECTION */
+#jaguar-section-5 {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background-color: #000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* LAYER 1: The Background Image (Revealed later) */
+.j-bg-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://ik.imagekit.io/artroobeo/036A3398%20(1).JPG');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+/* LAYER 2: The Teeth Container */
+#j-teeth-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* BAR SLICE STYLE */
+.j-tooth-slice {
+    height: 100%;
+    width: 100%;
+    background-color: #000000;
+    /* Solid Black Bars */
+    position: relative;
+}
+
+/* LAYER 3: The Text */
+.j-teeth-text {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    width: 100%;
+    font-family: 'RocketRinder', sans-serif;
+    font-size: clamp(40px, 10vw, 150px);
+    font-weight: normal;
+    text-transform: uppercase;
+    color: #e56735;
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 0.9;
+    margin: 0;
+    z-index: 10;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+}
+
+
+/* --- SCROLLER SECTION --- */
+/* SCROLLER SECTION REMOVED */
+
+.j-scroll-content {
+    display: flex;
+    gap: 30px;
+    /* Adjust speed here (40s) */
+    animation: j-scroll 40s linear infinite;
+    width: max-content;
+    padding-left: 30px;
+    /* Offset for gap */
+}
+
+/* Unused SCROLLER CSS REMOVED */
+
+/* --- VIDEO SHOWCASE SECTION --- */
+#j-video-showcase {
+    position: relative;
+    width: 100%;
+    height: 85vh;
+    /* Tall cinematic feel */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    perspective: 1000px;
+    /* For 3D text effects */
+}
+
+.j-showcase-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    /* Increased opacity for better visibility */
+    transform: scale(1.1);
+    /* Slight zoom for parallax */
+}
+
+.j-showcase-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 50%, rgba(0, 0, 0, 0.4) 100%);
+    /* Significantly reduced darkness */
+    z-index: 1;
+}
+
+.j-showcase-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 20px;
+    /* Ensure clicks pass through if needed, but here text is display only */
+}
+
+.j-showcase-title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(40px, 9vw, 160px);
+    /* Adjusted scale */
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.85;
+    margin: 0;
+    color: #e56735;
+    /* Site Yellow */
+    white-space: nowrap;
+    /* Force single line */
+
+    /* 3D Text Setup */
+    transform-style: preserve-3d;
+    perspective: 500px;
+
+    text-shadow: 0 0 50px rgba(229, 103, 53, 0.3);
+    mix-blend-mode: hard-light;
+    /* Cool blending with video */
+}
+
+.j-showcase-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(18px, 2vw, 32px);
+    font-weight: 300;
+    color: #ffffff;
+    margin-top: 30px;
+    opacity: 0;
+    /* Hidden start */
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    /* Border removed */
+    padding: 10px 20px;
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+}
+
+/* Helper for JS split */
+.j-char {
+    display: inline-block;
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+
+/* --- TRANSFORMATION STORIES SECTION --- */
+#j-stories-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    /* Full viewport for pinning */
+    background-color: #ffffff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+}
+
+/* Fixed Header inside the section */
+.j-stories-header {
+    position: absolute;
+    top: 60px;
+    left: 60px;
+    z-index: 20;
+}
+
+.j-stories-title {
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #000000;
+    line-height: 1;
+    margin: 0;
+}
+
+.j-stories-subtitle {
+    font-size: 14px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    display: block;
+}
+
+/* The Moving Track */
+.j-stories-track {
+    display: flex;
+    gap: 60px;
+    padding-left: 60px;
+    /* Start alignment */
+    width: max-content;
+    /* Ensure it stretches */
+    height: 70vh;
+    align-items: center;
+    will-change: transform;
+}
+
+/* Individual Card */
+.j-story-card {
+    position: relative;
+    width: 450px;
+    height: 100%;
+    flex-shrink: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f4f4f4;
+    transform-style: preserve-3d;
+    color: #1a1a1a;
+}
+
+.j-story-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.6) 80%, transparent 100%);
+    z-index: 10;
+}
+
+.j-story-name {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 5px 0;
+    color: #000;
+}
+
+.j-story-stat {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #e56735;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.j-story-quote {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #444;
+    font-style: italic;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .j-story-card {
+        width: 85vw;
+    }
+}
+
+/* --- EXPERIENCE SECTION --- */
+#j-experience-section {
+    position: relative;
+    background-color: #000;
+    padding: 120px 20px;
+    overflow: hidden;
+}
+
+.j-exp-header {
+    text-align: center;
+    margin-bottom: 80px;
+    position: relative;
+    z-index: 10;
+    max-width: 1600px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+}
+
+.j-exp-title {
+    font-size: clamp(40px, 5vw, 90px);
+    color: white;
+    text-transform: uppercase;
+    font-weight: 900;
+    margin: 0;
+    line-height: 0.9;
+    position: relative;
+    display: inline-block;
+}
+
+.j-exp-subtitle {
+    color: #e56735;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: block;
+    font-weight: 700;
+}
+
+/* Masonry Grid */
+.j-exp-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+}
+
+@media(min-width: 768px) {
+    .j-exp-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 300px;
+        /* Base row height */
+    }
+}
+
+@media(min-width: 1200px) {
+    .j-exp-grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 350px);
+    }
+}
+
+.j-exp-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #111;
+    opacity: 0;
+    /* For GSAP */
+    cursor: pointer;
+}
+
+/* Masonry Spans for Desktop */
+@media(min-width: 1200px) {
+    .j-exp-item:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    /* Main Floor */
+    .j-exp-item:nth-child(2) {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    /* Weights */
+    .j-exp-item:nth-child(3) {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    /* Cardio */
+    .j-exp-item:nth-child(4) {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    /* Pool/Spa */
+    .j-exp-item:nth-child(5) {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    /* Lounge */
+}
+
+/* UPDATED: Video handles the visual entirely */
+.j-exp-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    opacity: 1;
+
+    /* Stylized Static State */
+    filter: grayscale(100%) brightness(0.7);
+    transform: scale(1);
+    transition: transform 0.7s ease, filter 0.5s ease;
+}
+
+/* Hover Interactions */
+.j-exp-item:hover .j-exp-video {
+    filter: grayscale(0%) brightness(1);
+    /* Colorize & Brighten on hover */
+    transform: scale(1.05);
+}
+
+/* Dark gradient at bottom for text readability */
+.j-exp-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 50%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.j-exp-label-wrap {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    z-index: 3;
+    pointer-events: none;
+    transform: translateY(0);
+    transition: transform 0.3s;
+}
+
+.j-exp-item:hover .j-exp-label-wrap {
+    transform: translateY(-5px);
+}
+
+.j-exp-label {
+    color: white;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 24px;
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.j-exp-desc {
+    color: #e56735;
+    /* Yellow accent */
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- APP SECTION --- */
+/* Styles moved to scoped <style> in AppShowcase.astro */
+
+
+/* --- PARALLAX BUSINESS SECTION --- */
+/* --- SECTION LAYOUT --- */
+#jaguar-section-7 {
+    position: relative;
+    height: 80vh;
+    min-height: 600px;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    background-color: #111;
+}
+
+/* --- KEN BURNS IMAGE WRAPPER --- */
+.j-parallax-bg-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.j-parallax-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+    transform-origin: center center;
+}
+
+/* --- CONTENT --- */
+.j-biz-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 40px;
+    width: 100%;
+}
+
+/* --- HEADLINE --- */
+.j-biz-headline {
+    font-family: 'RocketRinder', sans-serif;
+    font-size: clamp(40px, 6vw, 100px);
+    font-weight: normal;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+
+    /* Base color White */
+    color: #FFFFFF;
+
+    /* Shadow for readability */
+    filter: drop-shadow(0px 5px 15px rgba(0, 0, 0, 0.9));
+}
+
+/* Helper class for the yellow part of headline */
+.j-text-yellow {
+    color: #e56735;
+}
+
+/* --- DESCRIPTION (Back to White) --- */
+.j-biz-desc {
+    color: #FFFFFF;
+    /* White */
+
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin-bottom: 40px;
+    font-weight: 500;
+
+    /* Shadow still needed for white text on photo */
+    filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+/* --- BUTTON --- */
+.j-biz-btn {
+    display: inline-block;
+    background-color: #e56735;
+    color: #000000;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.j-biz-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    background-color: #ffffff;
+}
+
+/* --- CAROUSEL CONTROLS --- */
+.j-scroll-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 10px;
+    /* Reduced further to pull up */
+    width: 100%;
+}
+
+.j-control-btn {
+    width: auto;
+    height: auto;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+    color: #0D0D0D;
+    padding: 10px;
+    /* Touch target size */
+}
+
+.j-control-btn:hover {
+    background: transparent;
+    color: #e56735;
+    /* Yellow on hover */
+    transform: scale(1.2);
+}
+
+.j-identifiers {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.j-id-line {
+    width: 60px;
+    height: 6px;
+    background-color: #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.j-id-line:hover {
+    background-color: #bbb;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.j-id-line.active {
+    background-color: #e56735;
+    width: 90px;
+    box-shadow: 0 4px 10px rgba(229, 103, 53, 0.5);
+}
+
+/* Hide scrollbar completely to enforce control usage */
+.j-scroll-wrapper {
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.j-scroll-wrapper::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}

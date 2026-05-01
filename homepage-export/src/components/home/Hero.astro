@@ -1,0 +1,223 @@
+---
+---
+
+<div class="relative w-full h-screen flex items-center overflow-hidden bg-black font-montserrat">
+    
+    <!-- Video Background Container -->
+    <div class="absolute top-0 left-0 w-full h-full z-0 overflow-hidden">
+        <video 
+            id="heroVideo"
+            autoplay 
+            muted 
+            loop 
+            playsinline 
+            class="object-cover w-full h-full opacity-100"
+            poster="https://ik.imagekit.io/artroobeo/Collage%2011%20Seconds.webm?tr=w-1200,h-675,so-0" 
+        >
+            <source src="https://ik.imagekit.io/artroobeo/Collage%2011%20Seconds.webm" type="video/webm">
+        </video>
+        
+        <!-- Minimal Dark Overlay -->
+        <div class="absolute inset-0 bg-black/5"></div>
+        
+        <!-- Minimal Vignette -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_40%,_rgba(0,0,0,0.3)_100%)]"></div>
+    </div>
+
+    <!-- Hero Content Wrapper -->
+    <div class="relative z-10 px-6 md:px-12 lg:px-16 w-full h-full flex flex-col justify-center">
+        
+        <!-- Top Tagline -->
+        <div class="gsap-reveal overflow-hidden mb-6 self-start">
+            <p class="text-theme font-rocket tracking-[0.1em] text-xs md:text-sm uppercase border-l-2 border-theme pl-4">
+                Jaguar Fitness
+            </p>
+        </div>
+        
+        <div class="headline-container">
+            <!-- Main Headline 1 (Left Aligned) -->
+            <h1 class="gsap-headline-1 text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none mb-8 uppercase italic text-left">
+                <span class="block text-white">India's Fastest</span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-400 block">Growing Luxury</span>
+                <span class="text-theme block">Gym Chain</span>
+            </h1>
+
+            <!-- Main Headline 2 (Right Aligned) -->
+            <h1 class="gsap-headline-2 text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none mb-8 uppercase italic">
+                <span class="block text-white">India’s First</span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-400 block">Truly Comprehensive</span>
+                <span class="text-theme block">Fitness Ecosystem</span>
+            </h1>
+        </div>
+        
+        <!-- CTA Button -->
+        <div class="gsap-reveal mt-4 self-start" id="cta-container">
+            <a href="#" class="group relative inline-flex items-center gap-4 px-10 py-5 bg-transparent border border-theme/50 overflow-hidden transition-all duration-300 hover:border-theme">
+                <div class="absolute inset-0 bg-theme translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+                <span class="relative z-10 font-black tracking-widest uppercase text-sm group-hover:text-black transition-colors">Start Your Journey</span>
+                <i class="fas fa-arrow-right relative z-10 text-theme group-hover:text-black transition-colors transform group-hover:translate-x-1 duration-300"></i>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Audio Toggle Button -->
+    <button id="muteBtn" class="gsap-reveal absolute bottom-10 right-10 z-20 w-12 h-12 flex items-center justify-center border border-white/20 rounded-full bg-black/20 backdrop-blur-sm audio-toggle cursor-pointer">
+        <i id="muteIcon" class="fas fa-volume-mute text-white"></i>
+    </button>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+        <div class="w-[1px] h-12 bg-gradient-to-b from-white to-transparent"></div>
+    </div>
+</div>
+
+<style>
+    .font-montserrat {
+        font-family: 'Montserrat', sans-serif;
+    }
+    .font-rocket {
+        font-family: 'RocketRinder', sans-serif;
+    }
+
+    /* Custom Theme Color */
+    .text-theme { color: #e56735; }
+    .bg-theme { background-color: #e56735; }
+    .border-theme { border-color: #e56735; }
+    .hover\:text-theme:hover { color: #e56735; }
+    .hover\:bg-theme:hover { background-color: #e56735; }
+    .hover\:border-theme:hover { border-color: #e56735; }
+
+    /* Hide elements initially for GSAP */
+    .gsap-reveal {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    .headline-container {
+        position: relative;
+        width: 100%;
+        min-height: 300px; /* Ensure space for absolute positioned titles */
+    }
+
+    .gsap-headline-2 {
+        position: absolute;
+        top: 0;
+        right: 0; /* Align container to the right */
+        width: 100%;
+        text-align: right; /* Align text to the right */
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* Audio Toggle Styling */
+    .audio-toggle {
+        transition: all 0.3s ease;
+    }
+    .audio-toggle:hover {
+        transform: scale(1.1);
+        background-color: #e56735;
+        color: black;
+    }
+</style>
+
+
+<script>
+    import { gsap } from "gsap";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const video = document.getElementById('heroVideo') as HTMLVideoElement;
+        // --- PRELOADER LOGIC ---
+        // Video buffering logic removed. 
+        // Preloader.tsx now handles the exit signal based on load/timer.
+
+        const muteBtn = document.getElementById('muteBtn');
+
+        if (muteBtn && video && muteIcon) {
+            muteBtn.addEventListener('click', () => {
+                video.muted = !video.muted;
+                if (video.muted) {
+                    muteIcon.classList.remove('fa-volume-up');
+                    muteIcon.classList.add('fa-volume-mute');
+                } else {
+                    muteIcon.classList.remove('fa-volume-mute');
+                    muteIcon.classList.add('fa-volume-up');
+                }
+            });
+        }
+
+        const tl = gsap.timeline({ paused: true }); // Pause initially, wait for preloader
+
+        // Initial Entry (Headline 1)
+        tl.to(".gsap-reveal", {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out",
+            stagger: 0.2
+        })
+        .from(".gsap-headline-1 span", {
+            x: -150,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "power4.out",
+            skewX: 10
+        }, "-=0.6");
+
+        // Transition at 4 seconds
+        tl.to(".gsap-headline-1 span", {
+            x: -100,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power2.in",
+            delay: 2.5
+        })
+        .set(".gsap-headline-1", { display: "none" })
+        .set(".gsap-headline-2", { opacity: 1, pointerEvents: "auto" })
+        // New Headline 2 entering from the RIGHT
+        .from(".gsap-headline-2 span", {
+            x: 150, // Positive value for right entry
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "power4.out",
+            skewX: -10 // Reversed skew for right-side feel
+        })
+        // Move CTA to the right to match the new headline
+        .to("#cta-container", {
+            alignSelf: "flex-end",
+            duration: 0,
+        }, "-=1.2");
+
+        // Listen for preloader exit to start animations
+        // Listen for preloader exit to start animations
+        let hasStarted = false;
+        const playAnimations = () => {
+            if (hasStarted) return;
+            hasStarted = true;
+            setTimeout(() => {
+                 tl.play();
+            }, 100);
+        };
+
+        if (sessionStorage.getItem('intro_shown')) {
+            // Ensure no delay if coming back to home
+            tl.play();
+            hasStarted = true;
+        } else {
+            document.addEventListener('preloader-exit', playAnimations);
+        }
+
+        // Fallback: If event not received within 5 seconds, force play
+        // This handles cases where Preloader might have finished before we listened,
+        // or if the event was missed.
+        setTimeout(() => {
+            if (!hasStarted) {
+                console.log("Forcing Hero animations (fallback)");
+                playAnimations();
+            }
+        }, 5000);
+    });
+</script>

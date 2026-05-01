@@ -1,0 +1,39 @@
+---
+import '../css/main.css';
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- GSAP Libraries (Loaded once in head for global access) -->
+
+    
+    <slot name="head" />
+
+    <style>
+        /* CRITICAL RESET */
+        body,
+        html {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100%;
+            overflow-x: clip;
+            background-color: #000;
+            /* Prevent white flash */
+        }
+    </style>
+</head>
+
+<body>
+    <slot />
+</body>
+
+</html>

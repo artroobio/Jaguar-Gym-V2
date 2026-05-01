@@ -1,0 +1,159 @@
+---
+const categories = [
+  { name: 'TREADMILLS', image: '/jaguar_elite_treadmill.png', link: '/treadmills' },
+  { name: 'BIKES', image: '/jaguar_luxury_bike.png', link: '/bikes' },
+  { name: 'STRENGTH', image: '/jaguar_pin_loaded_hero.png', link: '/strength' },
+  { name: 'BENCHES', image: '/jaguar_recline_hero_1777475678027.png', link: '/benches' },
+];
+---
+
+<section class="category-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Products by Category</h2>
+    </div>
+    <div class="category-grid">
+      {categories.map(cat => (
+        <a href={cat.link} class="category-card">
+          <div class="image-box">
+            <img src={cat.image} alt={cat.name} class="cat-img" />
+            <div class="card-overlay"></div>
+          </div>
+          <div class="card-text">
+            <h3 class="cat-name">{cat.name}</h3>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .category-section {
+    padding: 60px 0;
+    background-color: #f7f5f2; /* Light beige/off-white */
+  }
+
+  .section-header {
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .category-grid {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 10px;
+  }
+
+  .category-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-card {
+    flex: 0 0 calc(50% - 10px); /* 2 columns on mobile */
+    scroll-snap-align: start;
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  @media (min-width: 768px) {
+    .category-card {
+      flex: 0 0 calc(25% - 12px); /* 4 columns on desktop */
+    }
+  }
+
+  .image-box {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cat-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .category-card:hover .cat-img {
+    transform: scale(1.1);
+  }
+
+  .card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 40%);
+  }
+
+  .card-text {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 2;
+  }
+
+  .cat-name {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--primary); /* Bright Yellow */
+    letter-spacing: 0.05em;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  @media (min-width: 768px) {
+    .cat-name {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Header Animation
+  gsap.to('.section-header', {
+    opacity: 1,
+    y: 0,
+    duration: 1,
+    scrollTrigger: {
+      trigger: '.category-section',
+      start: 'top 85%',
+    }
+  });
+
+  // Category Cards Animation
+  gsap.to('.category-card', {
+    opacity: 1,
+    y: 0,
+    duration: 1,
+    stagger: 0.15,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '.category-section',
+      start: 'top 85%',
+    }
+  });
+</script>

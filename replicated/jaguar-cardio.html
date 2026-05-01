@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Cardio Equipment | Business Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --dark: #1b1b1b;
+  --warm: #dbdbd4;
+  --white: #ffffff;
+  --yellow: #ffe01e;
+  --text: #1b1b1b;
+  --font-wide: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+}
+body { font-family: var(--font-body); color: var(--text); background: var(--white); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--dark);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 64px;
+}
+.nav-logo { color: var(--white); font-family: var(--font-wide); font-size: 20px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { color: var(--white); font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+/* HERO */
+.hero {
+  position: relative; height: 100vh; background: var(--dark);
+  display: flex; align-items: flex-end; padding: 48px 10px 48px;
+  overflow: hidden;
+}
+.hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(0,0,0,0.55) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1400px; margin: 0 auto; width: 100%;
+  display: flex; flex-direction: column; gap: 24px;
+  padding: 0 20px;
+}
+.hero h1 {
+  font-family: var(--font-wide); font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400; color: var(--white); text-transform: uppercase; line-height: 1.05;
+}
+.hero p { color: var(--white); font-size: 1rem; max-width: 520px; line-height: 1.5; font-weight: 300; }
+.btn-yellow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--yellow); color: var(--dark);
+  padding: 10px 20px; border-radius: 50px;
+  font-family: var(--font-wide); font-size: 13px; font-weight: 600; text-transform: uppercase;
+  width: fit-content; transition: background 0.3s;
+}
+.btn-yellow:hover { background: #f0ce00; }
+.btn-white {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); color: var(--dark);
+  padding: 10px 20px; border-radius: 50px;
+  font-family: var(--font-wide); font-size: 13px; font-weight: 600; text-transform: uppercase;
+  width: fit-content; transition: background 0.3s;
+}
+.btn-white:hover { background: #eee; }
+
+/* FEATURES SECTION */
+.features {
+  background: var(--dark); padding: 64px 20px;
+}
+.features-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: grid; grid-template-columns: 5fr 7fr; gap: 32px;
+}
+.accordion { color: var(--white); }
+.accordion-item {
+  border-top: 1px solid #444;
+  padding: 24px 0;
+}
+.accordion-item:last-child { border-bottom: 1px solid #444; }
+.accordion-btn {
+  background: none; border: none; cursor: pointer; width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  color: var(--white); text-align: left;
+  font-family: var(--font-wide); font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;
+  padding: 0;
+}
+.accordion-btn.active { color: var(--white); }
+.accordion-btn.inactive { color: #666; }
+.accordion-icon { font-size: 20px; flex-shrink: 0; }
+.accordion-panel { display: none; padding-top: 20px; }
+.accordion-panel.open { display: block; }
+.accordion-panel h3 {
+  font-family: var(--font-wide); font-size: 1.5rem; text-transform: uppercase;
+  color: var(--white); margin-bottom: 16px; font-weight: 400;
+}
+.accordion-panel img { width: 100%; border-radius: 4px; margin-bottom: 16px; }
+.accordion-panel ul { padding-left: 20px; color: var(--white); font-size: 0.95rem; line-height: 1.8; }
+.feature-image { position: relative; }
+.feature-image img { width: 100%; border-radius: 8px; }
+
+/* COLLECTIONS TITLE */
+.section-title-block {
+  background: var(--warm); padding: 80px 20px 40px;
+}
+.section-title-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 2fr 6fr; gap: 20px; align-items: start;
+}
+.section-label {
+  font-family: var(--font-wide); font-size: 0.85rem; text-transform: uppercase;
+  font-weight: 600; letter-spacing: 1px; padding-top: 6px;
+}
+.section-heading {
+  font-family: var(--font-wide); font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400; text-transform: uppercase; line-height: 1.05;
+}
+
+/* COLLECTIONS BENTO GRID */
+.collections {
+  background: var(--warm); padding: 0 10px 10px;
+}
+.bento-grid {
+  max-width: 1400px; margin: 0 auto;
+  display: grid; grid-template-columns: 7fr 5fr; gap: 10px;
+}
+.bento-card {
+  position: relative; border-radius: 8px; overflow: hidden;
+  color: var(--white); display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: 430px;
+}
+.bento-card img.bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.bento-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(0,0,0,0.6) 100%);
+}
+.bento-text {
+  position: relative; z-index: 2;
+  padding: 24px; display: flex; flex-direction: column; gap: 8px;
+}
+.bento-title {
+  font-family: var(--font-wide); font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  text-transform: uppercase; font-weight: 400; line-height: 1.05;
+}
+.bento-desc { font-size: 0.9rem; font-weight: 300; max-width: 300px; line-height: 1.5; }
+.bento-right { display: flex; flex-direction: column; gap: 10px; }
+.bento-small { min-height: 210px; }
+
+/* PRODUCT SELECTION TITLE */
+.selection-title { background: var(--warm); padding: 80px 20px 40px; }
+.selection-title-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 2fr 6fr; gap: 20px;
+}
+
+/* PRODUCT CAROUSEL */
+.carousel-section { background: var(--warm); padding: 0 20px 80px; }
+.carousel-inner { max-width: 1400px; margin: 0 auto; }
+.carousel-track {
+  display: flex; gap: 12px; overflow-x: auto;
+  scrollbar-width: none; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.product-card {
+  flex: 0 0 calc(33.3333% - 8px); scroll-snap-align: start;
+  background: var(--white); border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform 0.2s cubic-bezier(0.83, 0, 0.17, 1);
+}
+.product-card:hover { transform: translateY(-10px); }
+.product-card-header { padding: 16px 16px 8px; }
+.product-card-line { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #999; min-height: 14px; }
+.product-card-name { font-size: 1rem; font-weight: 400; }
+.product-card-img {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: var(--white);
+}
+.product-card-img img { width: 100%; height: 200px; object-fit: contain; mix-blend-mode: multiply; }
+.product-card-footer {
+  display: flex; align-items: center; justify-content: flex-end;
+  padding: 12px 16px; gap: 12px;
+}
+.line-badge {
+  font-family: var(--font-wide); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 1px; color: #888;
+}
+
+footer {
+  background: var(--dark); color: var(--white);
+  padding: 60px 20px; text-align: center;
+}
+.footer-logo { font-family: var(--font-wide); font-size: 1.5rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 32px; }
+.footer-links { display: flex; justify-content: center; gap: 32px; list-style: none; margin-bottom: 32px; }
+.footer-links a { color: #888; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+.footer-links a:hover { color: var(--white); }
+.footer-copy { color: #555; font-size: 12px; }
+
+@media (max-width: 900px) {
+  .features-inner, .bento-grid, .section-title-inner, .selection-title-inner { grid-template-columns: 1fr; }
+  .product-card { flex: 0 0 80%; }
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Technogym</span>
+  <ul class="nav-links">
+    <li><a href="#">Products</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Industries</a></li>
+    <li><a href="#">Ecosystem</a></li>
+    <li><a href="#">Contact us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-img" src="https://images.ctfassets.net/ipjoepkmtnha/3Z7Hl4Zn9CSC6LqQ0e9ZcE/1247e4be1be423b3ed83f6d694b91c5d/925327413-c29855ad12eb2422da01d4a9362d2604185848377d2d0d23689df33b7e040b99-d_1920x1080.jpg" alt="Professional Cardio Equipment">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>PROFESSIONAL CARDIO<br>EQUIPMENT</h1>
+    <p>Technogym cardio equipment, developed through over four decades of research and innovation, sets the industry's benchmark for design, technology, and performance.</p>
+    <a href="#" class="btn-yellow">Contact us ›</a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-inner">
+    <div class="accordion">
+      <!-- Item 1 - open -->
+      <div class="accordion-item">
+        <button class="accordion-btn active" onclick="toggleAccordion(this)">
+          <span>A synonym for good design</span>
+          <span class="accordion-icon">−</span>
+        </button>
+        <div class="accordion-panel open">
+          <h3>Mastering Performance, Innovation, and Style</h3>
+          <img src="https://images.ctfassets.net/ipjoepkmtnha/N2Po5bK8Igq6xVZ2el4M2/4193f30c07138c88b0c5fbd07862433a/commercial-cardio-design-dark.jpg" alt="Design">
+          <ul>
+            <li>Excellence and innovation with over 30 international design awards won for cardio machines.</li>
+            <li>High-quality materials for durable equipment that add value to your fitness space</li>
+            <li>Tailor your fitness space to your exact vision with Technogym Interior Design</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Item 2 -->
+      <div class="accordion-item">
+        <button class="accordion-btn inactive" onclick="toggleAccordion(this)">
+          <span>Customized premium content</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-panel">
+          <h3>Technogym Live: AI-driven training</h3>
+          <img src="https://images.ctfassets.net/ipjoepkmtnha/1HffbVDFHwkZbk1SP6g0eF/eb28d0de8e7afa274b232c2ed2a79cf4/commercial-cardio-content-dark.jpg" alt="Content">
+          <ul>
+            <li>Access customized workouts designed to meet every member's fitness goals.</li>
+            <li>Workouts that are 74% more likely to be completed and last 45% longer.</li>
+            <li>Biofeedback's advanced metrics maximize the profiling of your users.</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Item 3 -->
+      <div class="accordion-item">
+        <button class="accordion-btn inactive" onclick="toggleAccordion(this)">
+          <span>Maximum safety and effectiveness</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-panel">
+          <h3>Durable, reliable, supported</h3>
+          <img src="https://images.ctfassets.net/ipjoepkmtnha/5ZniW4iFZHhFfGAFvfCKfP/612fe62d211a5fa847b5186b673a6d7c/commercial-cardio-durability-dark.jpg" alt="Durability">
+          <ul>
+            <li>Accurately tested to withstand the most intense use</li>
+            <li>Top-of-the-line equipment that retains its value over time</li>
+            <li>Comprehensive support network ensures maximum uptime</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="feature-image" id="featureImg">
+      <img id="featureImgEl" src="https://images.ctfassets.net/ipjoepkmtnha/N2Po5bK8Igq6xVZ2el4M2/4193f30c07138c88b0c5fbd07862433a/commercial-cardio-design-dark.jpg" alt="Feature">
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS TITLE -->
+<div class="section-title-block">
+  <div class="section-title-inner">
+    <p class="section-label">Our collections</p>
+    <div></div>
+    <h2 class="section-heading">All the cardio you need</h2>
+  </div>
+</div>
+
+<!-- COLLECTIONS BENTO -->
+<section class="collections">
+  <div class="bento-grid">
+    <!-- Big card: Artis -->
+    <div class="bento-card">
+      <img class="bg" src="https://images.ctfassets.net/ipjoepkmtnha/5xJhiIkX3EI6XWrxNE07NP/54a7a643f57ab4a806e29909b799eadf/artis-live.jpg" alt="Artis">
+      <div class="bento-overlay"></div>
+      <div class="bento-text">
+        <p class="bento-title">Artis</p>
+        <p class="bento-desc">Comfort, design, and technology for fitness centres looking to stand out</p>
+        <a href="#" class="btn-white" style="margin-top:12px;">DISCOVER MORE ›</a>
+      </div>
+    </div>
+    <!-- Right column: Excite + Skill -->
+    <div class="bento-right">
+      <div class="bento-card bento-small">
+        <img class="bg" src="https://images.ctfassets.net/ipjoepkmtnha/7f6bWwYQF42a04xZA5KPM9/91d145881b1df98667dfc5d7dc785642/imgpreview__5_.jpeg" alt="Excite">
+        <div class="bento-overlay"></div>
+        <div class="bento-text">
+          <p class="bento-title">Excite</p>
+          <p class="bento-desc">A personalised and connected training experience in less footprint</p>
+          <a href="#" class="btn-white" style="margin-top:8px;">DISCOVER MORE ›</a>
+        </div>
+      </div>
+      <div class="bento-card bento-small">
+        <img class="bg" src="https://images.ctfassets.net/ipjoepkmtnha/5fIbWzdkiQkhh1sMIbjd9t/19151621469ed6718e5688f3c38fc6a1/skillup_latestcontacts.jpg" alt="Skill">
+        <div class="bento-overlay"></div>
+        <div class="bento-text">
+          <p class="bento-title">Skill</p>
+          <p class="bento-desc">Maximum performance for precision sports training</p>
+          <a href="#" class="btn-white" style="margin-top:8px;">DISCOVER MORE ›</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Personal card full width -->
+  <div style="max-width:1400px;margin:10px auto 0;">
+    <div class="bento-card" style="min-height:380px;">
+      <img class="bg" src="https://images.ctfassets.net/ipjoepkmtnha/4TuyHweYp3CC8cY9TnpzX0/9d879b0f0bbe495ca9da88bbc96a167c/personal-collection-2.jpg" alt="Personal">
+      <div class="bento-overlay"></div>
+      <div class="bento-text">
+        <p class="bento-title">Personal</p>
+        <p class="bento-desc">Timeless shapes designed by Antonio Citterio for the most charming surroundings</p>
+        <a href="#" class="btn-white" style="margin-top:12px;">Browse collection ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT SELECTION TITLE -->
+<div class="selection-title">
+  <div class="selection-title-inner">
+    <p class="section-label">Our cardio selection</p>
+    <div></div>
+    <h2 class="section-heading">The premier cardio lineup for elite facilities</h2>
+  </div>
+</div>
+
+<!-- PRODUCT CAROUSEL -->
+<section class="carousel-section">
+  <div class="carousel-inner">
+    <div class="carousel-track">
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-card-line">Artis</div>
+          <h3 class="product-card-name">Artis Run</h3>
+        </div>
+        <div class="product-card-img">
+          <img src="https://images.ctfassets.net/ipjoepkmtnha/5vDn4Wcq139ifZyj7BDdlO/bde4041dd3aabb9b10b0803f06482699/artis-run-lateral-white.jpg" alt="Artis Run">
+        </div>
+        <div class="product-card-footer">
+          <span class="line-badge">Artis</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-card-line">Excite</div>
+          <h3 class="product-card-name">Excite Live Run+</h3>
+        </div>
+        <div class="product-card-img">
+          <img src="https://images.ctfassets.net/ipjoepkmtnha/3Z7Hl4Zn9CSC6LqQ0e9ZcE/1247e4be1be423b3ed83f6d694b91c5d/925327413-c29855ad12eb2422da01d4a9362d2604185848377d2d0d23689df33b7e040b99-d_1920x1080.jpg" alt="Excite Live Run">
+        </div>
+        <div class="product-card-footer">
+          <span class="line-badge">Excite</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-card-line">Skill</div>
+          <h3 class="product-card-name">Skillrun</h3>
+        </div>
+        <div class="product-card-img">
+          <img src="https://images.ctfassets.net/ipjoepkmtnha/5fIbWzdkiQkhh1sMIbjd9t/19151621469ed6718e5688f3c38fc6a1/skillup_latestcontacts.jpg" alt="Skillrun">
+        </div>
+        <div class="product-card-footer">
+          <span class="line-badge">Skill</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-card-line">Artis</div>
+          <h3 class="product-card-name">Artis Bike</h3>
+        </div>
+        <div class="product-card-img">
+          <img src="https://images.ctfassets.net/ipjoepkmtnha/5vDn4Wcq139ifZyj7BDdlO/bde4041dd3aabb9b10b0803f06482699/artis-run-lateral-white.jpg" alt="Artis Bike">
+        </div>
+        <div class="product-card-footer">
+          <span class="line-badge">Artis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Technogym</div>
+  <ul class="footer-links">
+    <li><a href="#">Contact Us</a></li>
+    <li><a href="#">Privacy Policy</a></li>
+    <li><a href="#">Terms of Use</a></li>
+    <li><a href="#">Find a Dealer</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Technogym S.p.A. All rights reserved.</p>
+</footer>
+
+<script>
+const featureImages = {
+  'A synonym for good design': 'https://images.ctfassets.net/ipjoepkmtnha/N2Po5bK8Igq6xVZ2el4M2/4193f30c07138c88b0c5fbd07862433a/commercial-cardio-design-dark.jpg',
+  'Customized premium content': 'https://images.ctfassets.net/ipjoepkmtnha/1HffbVDFHwkZbk1SP6g0eF/eb28d0de8e7afa274b232c2ed2a79cf4/commercial-cardio-content-dark.jpg',
+  'Maximum safety and effectiveness': 'https://images.ctfassets.net/ipjoepkmtnha/5ZniW4iFZHhFfGAFvfCKfP/612fe62d211a5fa847b5186b673a6d7c/commercial-cardio-durability-dark.jpg'
+};
+
+function toggleAccordion(btn) {
+  const allBtns = document.querySelectorAll('.accordion-btn');
+  const allPanels = document.querySelectorAll('.accordion-panel');
+  allBtns.forEach(b => { b.classList.remove('active'); b.classList.add('inactive'); b.querySelector('.accordion-icon').textContent = '+'; });
+  allPanels.forEach(p => p.classList.remove('open'));
+  btn.classList.remove('inactive'); btn.classList.add('active');
+  btn.querySelector('.accordion-icon').textContent = '−';
+  btn.nextElementSibling.classList.add('open');
+  const label = btn.querySelector('span:first-child').textContent;
+  if (featureImages[label]) document.getElementById('featureImgEl').src = featureImages[label];
+}
+</script>
+</body>
+</html>

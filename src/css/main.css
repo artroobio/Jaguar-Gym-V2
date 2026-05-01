@@ -1,0 +1,62 @@
+
+
+/* Design System Tokens (used by non-homepage components) */
+:root {
+    --color-black: #000000;
+    --color-white: #ffffff;
+    --color-accent: #e56735;
+    --color-accent-hover: #ff7f50;
+    --color-bg-beige: #f5f0eb;
+    --color-card-bg: #111111;
+    --color-gray-100: #f4f4f4;
+    --color-gray-300: #d1d1d1;
+    --color-gray-500: #888888;
+    --color-gray-700: #333333;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-sans: 'Inter', sans-serif;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 3rem;
+    --spacing-xl: 5rem;
+    --transition-smooth: all 0.3s ease;
+}
+
+@font-face {
+    font-family: 'RocketRinder';
+    src: url('/fonts/Rocket Rinder.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* GLOBAL RESET & FONTS */
+@layer base {
+    body,
+    html {
+        margin: 0;
+        padding: 0;
+        overflow-x: clip;
+        font-family: 'Inter', sans-serif;
+        background-color: #000;
+    }
+}
+
+/* --- CUSTOM SCROLLBAR --- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0D0D0D;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e56735;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff7f50;
+}

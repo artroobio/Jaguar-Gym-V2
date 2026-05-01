@@ -1,0 +1,132 @@
+---
+const partners = [
+  'FERRARI', 'MARRIOTT', 'VIRGIN ACTIVE', 'EQUINOX', 'FOUR SEASONS', 'JUVENTUS'
+];
+---
+
+<section class="partner-logos">
+  <div class="container">
+    <div class="partner-header">
+      <p class="partner-tag">EXCELLENCE AT YOUR SERVICE</p>
+      <h2 class="partner-title">Chosen by the best</h2>
+    </div>
+
+    <div class="partner-grid">
+      {partners.map(partner => (
+        <div class="logo-item">
+          <span class="logo-text">{partner}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .partner-logos {
+    padding: 60px 0;
+    background-color: var(--white);
+    border-top: 1px solid #f0f0f0;
+  }
+
+  @media (min-width: 1024px) {
+    .partner-logos {
+      padding: 80px 0;
+    }
+  }
+
+  .partner-header {
+    text-align: center;
+    margin-bottom: 50px;
+    opacity: 0;
+  }
+
+  .partner-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .partner-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .partner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .partner-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .partner-grid {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  .logo-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80px;
+    opacity: 0;
+    transform: scale(0.9);
+    filter: grayscale(1);
+    transition: all 0.4s ease;
+  }
+
+  .logo-item:hover {
+    filter: grayscale(0);
+    opacity: 1 !important;
+  }
+
+  .logo-text {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #ccc;
+    letter-spacing: 0.1em;
+    border: 1px dashed #eee;
+    padding: 10px;
+    width: 100%;
+    text-align: center;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Header Animation
+  gsap.to('.partner-header', {
+    opacity: 1,
+    duration: 1,
+    scrollTrigger: {
+      trigger: '.partner-logos',
+      start: 'top 85%',
+    }
+  });
+
+  // Logos Staggered Animation
+  gsap.to('.logo-item', {
+    opacity: 0.5,
+    scale: 1,
+    duration: 0.8,
+    stagger: 0.1,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '.partner-grid',
+      start: 'top 90%',
+    }
+  });
+</script>

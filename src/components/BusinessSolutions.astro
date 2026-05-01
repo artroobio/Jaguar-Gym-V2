@@ -1,0 +1,223 @@
+---
+const solutions = [
+  { name: 'HOSPITALITY', image: '/jaguar_industry_hotel.png', link: '/business/hospitality' },
+  { name: 'CLUBS & GYMS', image: '/jaguar_industry_gym.png', link: '/business/clubs' },
+  { name: 'RESIDENTIAL', image: '/jaguar_designer_fitness.png', link: '/business/residential' },
+  { name: 'HEALTH & MEDICAL', image: '/jaguar_industry_medical.png', link: '/business/medical' },
+];
+---
+
+<section class="business-solutions">
+  <div class="container">
+    <div class="biz-header">
+      <p class="biz-tag">FOR YOUR BUSINESS</p>
+      <h2 class="biz-title">Professional solutions</h2>
+    </div>
+
+    <div class="biz-grid">
+      {solutions.map(sol => (
+        <a href={sol.link} class="biz-card">
+          <div class="biz-image-box">
+            <img src={sol.image} alt={sol.name} class="biz-img" />
+            <div class="biz-overlay"></div>
+            <div class="biz-content">
+              <h3 class="biz-name">{sol.name}</h3>
+              <span class="biz-link">Discover more</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="biz-footer">
+      <p class="biz-footer-text">Transform your facility with the world leader in wellness.</p>
+      <a href="/business" class="btn-primary-outline">CONTACT AN EXPERT</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .business-solutions {
+    padding: 60px 0;
+    background-color: #111;
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .business-solutions {
+      padding: 100px 0;
+    }
+  }
+
+  .biz-header {
+    margin-bottom: 50px;
+    opacity: 0;
+  }
+
+  .biz-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+
+  .biz-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .biz-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  @media (min-width: 640px) {
+    .biz-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .biz-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .biz-card {
+    position: relative;
+    text-decoration: none;
+    color: var(--white);
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .biz-image-box {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .biz-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .biz-card:hover .biz-img {
+    transform: scale(1.1);
+  }
+
+  .biz-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  }
+
+  .biz-content {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    z-index: 2;
+  }
+
+  .biz-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .biz-link {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 2px;
+  }
+
+  .biz-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 60px;
+  }
+
+  @media (min-width: 768px) {
+    .biz-footer {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  .biz-footer-text {
+    font-size: 1.25rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 500px;
+  }
+
+  .btn-primary-outline {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary-outline:hover {
+    background-color: var(--primary);
+    color: var(--dark);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Header Animation
+  gsap.to('.biz-header', {
+    opacity: 1,
+    duration: 1,
+    scrollTrigger: {
+      trigger: '.business-solutions',
+      start: 'top 85%',
+    }
+  });
+
+  // Cards Animation
+  gsap.to('.biz-card', {
+    opacity: 1,
+    y: 0,
+    duration: 1,
+    stagger: 0.15,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '.biz-grid',
+      start: 'top 90%',
+    }
+  });
+</script>

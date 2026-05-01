@@ -1,0 +1,344 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const treadmills = Array.from({ length: 12 }, (_, i) => ({
+  name: `JAGUAR RUN ${["ELITE", "PRO", "ULTRA", "CURVED", "SPORT", "X", "STEALTH", "STUDIO", "HOME"][i % 9]} ${Math.floor(i/9) + 1}00`,
+  image: ["/treadmill_elite.png", "/treadmill_compact.png", "/treadmill_curved.png"][i % 3]
+}));
+
+const faqs = [
+  { q: 'How often does a Jaguar treadmill require lubrication?', a: 'Our high-end commercial models feature self-lubricating belts that typically require professional check-ups only once every 6 months depending on usage volume.' },
+  { q: 'What is the maximum user weight capacity?', a: 'Jaguar Elite treadmills are built with industrial steel and can safely support users up to 180kg (400lbs).' },
+  { q: 'Can I connect my wearable heart rate monitor?', a: 'Yes, all Jaguar Cardio consoles are equipped with Bluetooth and ANT+ technology to sync with Apple Watch, Garmin, Polar, and other leading wearables.' },
+  { q: 'Is professional installation required?', a: 'For commercial warranties to remain valid, we require installation by certified Jaguar technicians to ensure perfect calibration of the damping system.' }
+];
+---
+
+<Layout title="Treadmill Collection | Jaguar Fitness">
+  <Navbar />
+  <main class="cardio-page">
+    
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <img src="/jaguar_cardio_hero_new.png" alt="Jaguar Cardio" class="hero-img">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Jaguar Treadmills</span>
+        <h1 class="hero-title">ENDLESS<br>ENERGY</h1>
+        <p class="hero-desc">Experience the pinnacle of cardiovascular training. Our treadmills are engineered for elite performance, unmatched durability, and absolute comfort.</p>
+        <div class="hero-cta">
+          <a href="#collection" class="btn btn-primary">Explore Collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3x9 TREADMILL GRID -->
+    <section class="collection-sec" id="collection">
+      <div class="sec-header">
+        <h2 class="sec-title">THE TREADMILL COLLECTION</h2>
+        <p class="sec-subtitle">Discover our comprehensive range of high-performance running machines.</p>
+      </div>
+      <div class="treadmill-grid">
+        {treadmills.map(tm => (
+          <div class="tm-card">
+            <div class="tm-img-wrap">
+              <img src={tm.image} alt={tm.name} class="tm-img" />
+            </div>
+            <div class="tm-info">
+              <h3 class="tm-name">{tm.name}</h3>
+              <p class="tm-tag">Commercial Grade</p>
+              <a href="/products/jaguar-run" class="tm-link">View Details</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faqs">
+      <div class="faq-container">
+        <h2 class="faq-title">TREADMILL FAQs</h2>
+        <div class="accordion">
+          {faqs.map((faq, i) => (
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span>{faq.q}</span>
+                <span class="icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-content">
+                <div class="content-inner">
+                  <p>{faq.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="experience-sec">
+      <div class="sec-header">
+        <h2 class="sec-title">TRAINING EXPERIENCES</h2>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-card">
+          <img src="/jaguar_industry_gym.png" class="exp-img" alt="Commercial Gym">
+          <div class="exp-label">COMMERCIAL GYM</div>
+          <a href="#" class="exp-btn">></a>
+        </div>
+        <div class="exp-card">
+          <img src="/jaguar_industry_hotel.png" class="exp-img" alt="Hospitality">
+          <div class="exp-label">HOSPITALITY</div>
+          <a href="#" class="exp-btn">></a>
+        </div>
+        <div class="exp-card">
+          <img src="/jaguar_industry_medical.png" class="exp-img" alt="Medical">
+          <div class="exp-label">HEALTH & REHAB</div>
+          <a href="#" class="exp-btn">></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY SECTION -->
+    <section class="tech-sec">
+      <div class="tech-inner">
+        <img src="/treadmill_elite.png" alt="Technology" class="tech-img">
+        <div class="tech-content">
+          <span class="split-eyebrow" style="color:#f8d748">Connected Ecosystem</span>
+          <h2 class="split-h2">INTELLIGENT<br>RUNNING</h2>
+          <p class="split-p" style="opacity:.7">Every Jaguar treadmill features our proprietary damping technology and integrated digital ecosystem for a smarter, safer workout.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-sec">
+      <img src="/jaguar_cardio_hero_new.png" alt="CTA" class="cta-bg">
+      <div class="cta-inner">
+        <h2 class="cta-title">UPGRADE YOUR<br>CARDIO FLOOR</h2>
+        <a href="#" class="btn btn-primary">Request a Quote</a>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  :root {
+    --dark: #000;
+    --yellow: #f8d748;
+    --bg-light: #edeae4;
+    --border: rgba(0,0,0,0.1);
+    --muted: #666;
+    --container-max: 1440px;
+    --section-pad: 120px;
+    --font-heading: "Inter", sans-serif;
+  }
+
+  .cardio-page {
+    padding-top: 70px;
+    background: #fff;
+    color: #000;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative; height: 90vh; min-height: 600px;
+    background: #000; display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.85;
+  }
+  .hero-content {
+    position: relative; z-index: 5; width: 100%; max-width: 1440px;
+    margin: 0 auto; padding: 0 40px;
+  }
+  .hero-eyebrow {
+    font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 4px; color: var(--yellow);
+    margin-bottom: 20px; display: block;
+  }
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 900; text-transform: uppercase; color: #fff;
+    line-height: 0.9; margin-bottom: 30px;
+  }
+  .hero-desc {
+    font-size: 18px; color: #fff;
+    max-width: 550px; line-height: 1.5; margin-bottom: 40px; opacity: 0.9;
+  }
+  .btn {
+    padding: 18px 40px; font-size: 14px;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+    transition: all .3s ease; display: inline-block;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--yellow); color: #000; }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+
+  /* COLLECTION GRID (3x9) */
+  .collection-sec {
+    padding: 100px 40px;
+    background: #fff;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .sec-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .sec-title {
+    font-size: 3rem; font-weight: 900;
+    text-transform: uppercase; line-height: 1;
+    margin-bottom: 15px;
+    color: #000;
+  }
+  .sec-subtitle { color: #666; font-size: 18px; }
+
+  .treadmill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .tm-card {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 30px;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .tm-card:hover { border-color: #000; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+  .tm-img-wrap { 
+    width: 100%; 
+    height: 350px; /* Increased for "70% image" feel */
+    margin-bottom: 25px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    background: #fafafa;
+    border-radius: 4px;
+    padding: 20px;
+  }
+  .tm-img { 
+    max-width: 100%; 
+    max-height: 100%; 
+    object-fit: contain; 
+    transition: transform 0.4s ease;
+  }
+  .tm-card:hover .tm-img { transform: scale(1.1); }
+  
+  .tm-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .tm-tag { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 15px; }
+  .tm-link { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #000; border-bottom: 2px solid var(--yellow); padding-bottom: 2px; }
+
+  /* FAQ SECTION */
+  .faq-section {
+    padding: 100px 40px;
+    background: #f8f8f8;
+  }
+  .faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .faq-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 40px;
+    text-align: center;
+    color: #000;
+  }
+  .accordion-item {
+    background: #fff;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+  }
+  .accordion-header {
+    width: 100%;
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: left;
+    color: #111;
+    transition: all 0.3s;
+  }
+  .accordion-header:hover { background: #fafafa; }
+  .accordion-header .icon {
+    transition: transform 0.4s ease;
+    color: #888;
+  }
+  .accordion-item.active .accordion-header .icon { transform: rotate(180deg); color: var(--yellow); }
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .accordion-item.active .accordion-content { max-height: 500px; }
+  .content-inner { padding: 0 30px 25px; color: #555; line-height: 1.6; font-size: 1rem; }
+
+  /* EXPERIENCE GRID */
+  .experience-sec { padding: 100px 0; background: #000; color: #fff; }
+  .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 100%; }
+  .exp-card { position: relative; height: 450px; overflow: hidden; }
+  .exp-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .exp-card:hover .exp-img { transform: scale(1.05); }
+  .exp-label { position: absolute; bottom: 30px; left: 30px; font-size: 20px; font-weight: 700; color: var(--yellow); text-transform: uppercase; }
+
+  /* TECH SECTION */
+  .tech-sec { background: #111; color: #fff; padding: 100px 40px; }
+  .tech-inner { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .tech-img { width: 100%; height: 400px; object-fit: contain; }
+  .split-h2 { font-size: 3rem; font-weight: 900; text-transform: uppercase; line-height: 0.9; margin-bottom: 20px; }
+  .split-p { font-size: 17px; line-height: 1.6; opacity: 0.8; }
+
+  /* CTA BANNER */
+  .cta-sec { position: relative; min-height: 400px; display: flex; align-items: center; background: #000; text-align: center; }
+  .cta-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
+  .cta-inner { position: relative; z-index: 2; width: 100%; color: #fff; }
+  .cta-title { font-size: 3rem; font-weight: 900; margin-bottom: 30px; text-transform: uppercase; }
+
+  @media (max-width: 1024px) {
+    .treadmill-grid { grid-template-columns: 1fr 1fr; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .tech-inner { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    accordionItems.forEach(item => {
+      const header = item.querySelector('.accordion-header');
+      header?.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        accordionItems.forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+  });
+</script>

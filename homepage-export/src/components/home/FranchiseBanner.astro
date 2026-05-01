@@ -1,0 +1,80 @@
+---
+---
+
+<section id="franchise-banner">
+    <div class="j-banner-content">
+        <h2 class="j-banner-text">
+            INDIA'S FASTEST GROWING <br class="mobile-break" />
+            <span class="highlight">FRANCHISE LUXURY GYM CHAIN</span>
+        </h2>
+    </div>
+</section>
+
+<style>
+    #franchise-banner {
+        background-color: #000000;
+        padding: 80px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Subtle grid background for luxury feel */
+    #franchise-banner::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: 
+            linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+        opacity: 0.3;
+        pointer-events: none;
+    }
+
+    .j-banner-content {
+        z-index: 1;
+        text-align: center;
+    }
+
+    .j-banner-text {
+        font-family: 'RocketRinder', sans-serif;
+        font-weight: normal;
+        font-size: clamp(32px, 6vw, 72px);
+        line-height: 1.1;
+        color: #e56735;
+        text-transform: uppercase;
+        margin: 0;
+        letter-spacing: 1px;
+        
+        /* Glowing Orange Effect */
+        text-shadow: 
+            0 0 20px rgba(229, 103, 53, 0.6),
+            0 0 40px rgba(229, 103, 53, 0.3),
+            0 0 80px rgba(229, 103, 53, 0.1);
+    }
+
+    /* Override clamp min value typo */
+    .j-banner-text {
+        font-size: clamp(32px, 6vw, 72px);
+    }
+
+    .highlight {
+        display: block;
+        color: white; /* Contrast: White or keep all orange? User said "in glowing orange" */
+        /* If user wants ALL orange, remove color: white */
+        color: #e56735;
+    }
+
+    .mobile-break {
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+        .mobile-break {
+            display: block;
+        }
+    }
+</style>

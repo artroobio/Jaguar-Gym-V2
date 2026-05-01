@@ -1,0 +1,279 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const collections = [
+  {
+    title: "TACTICAL GRIPS",
+    desc: "Engineered for perfect isolation on pin-loaded machines. Superior ergonomic grips with rotating swivel bearings.",
+    items: [
+      { name: "PRO-GRIP LAT BAR", img: "https://ik.imagekit.io/artroobeo/Accessories/073.png" },
+      { name: "D-HANDLE SET", img: "https://ik.imagekit.io/artroobeo/Accessories/073.png" },
+      { name: "TRICEP ROPE ELITE", img: "https://ik.imagekit.io/artroobeo/Accessories/073.png" }
+    ]
+  },
+  {
+    title: "PROTECTIVE GEAR",
+    desc: "Premium tanned leather and reinforced cores for legendary durability and maximum joint support.",
+    items: [
+      { name: "ELITE PRONG BELT", img: "https://ik.imagekit.io/artroobeo/Accessories/074.png" },
+      { name: "APEX KNEE WRAPS", img: "https://ik.imagekit.io/artroobeo/Accessories/070.png" },
+      { name: "LEATHER LIFTING STRAPS", img: "https://ik.imagekit.io/artroobeo/Accessories/074.png" }
+    ]
+  }
+];
+
+const faqs = [
+  { q: 'Are Jaguar attachments compatible with other brands?', a: 'Yes, all our Pro-Grip handles and bars use standard 10mm carabiner connections, making them compatible with virtually any cable machine on the market.' },
+  { q: 'What material is used for the Elite belts?', a: 'We use 100% genuine vegetable-tanned leather with a dual-prong solid brass buckle system for maximum security and longevity.' },
+  { q: 'How do I clean the Zenith fitness mats?', a: 'The non-porous TPE material can be easily wiped down with a damp cloth and mild disinfectant. Avoid using harsh abrasive chemicals.' }
+];
+---
+
+<Layout title="Premium Accessories | Jaguar Fitness">
+  <Navbar />
+  <main class="accessories-page">
+    
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <img src="/jaguar_designer_fitness.png" alt="Jaguar Accessories" class="hero-img">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Jaguar Essentials</span>
+        <h1 class="hero-title">PRECISION<br>ATTACHMENTS</h1>
+        <p class="hero-desc">The difference between a workout and an experience. Elevate your training with commercial-grade accessories designed for biomechanical mastery.</p>
+        <div class="hero-cta">
+          <a href="#collection" class="btn btn-primary">Explore Series</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION GRIDS -->
+    {collections.map((col, idx) => (
+      <section class={`collection-sec ${idx % 2 === 1 ? 'alt-bg' : ''}`} id={idx === 0 ? "collection" : ""}>
+        <div class="container">
+          <div class="sec-header">
+            <h2 class="sec-title">{col.title}</h2>
+            <p class="sec-subtitle">{col.desc}</p>
+          </div>
+          <div class="accessory-grid">
+            {col.items.map(item => (
+              <div class="acc-card">
+                <div class="acc-img-wrap">
+                  <img src={item.img} alt={item.name} class="acc-img" />
+                </div>
+                <div class="acc-info">
+                  <h3 class="acc-name">{item.name}</h3>
+                  <p class="acc-tag">Industrial Grade</p>
+                  <a href="#" class="acc-link">View Details</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <!-- FEATURED Z-PATTERN (REFINED) -->
+    <section class="tech-sec">
+      <div class="tech-inner">
+        <img src="https://ik.imagekit.io/artroobeo/Accessories/068.png" alt="Conditioning" class="tech-img">
+        <div class="tech-content">
+          <span class="split-eyebrow" style="color:#f8d748">Zenith Series</span>
+          <h2 class="split-h2">TOTAL FLOOR<br>MASTERY</h2>
+          <p class="split-p" style="opacity:.7">From shock-absorbent TPE mats to adjustable aerobic steps, our conditioning tools provide the foundation for elite recovery and floor work.</p>
+          <a href="#" class="btn btn-primary" style="margin-top: 30px;">Shop Zenith</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faqs">
+      <div class="faq-container">
+        <h2 class="faq-title">ACCESSORY FAQs</h2>
+        <div class="accordion">
+          {faqs.map((faq, i) => (
+            <div class="accordion-item">
+              <button class="accordion-header">
+                <span>{faq.q}</span>
+                <span class="icon">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-content">
+                <div class="content-inner">
+                  <p>{faq.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-sec">
+      <img src="/jaguar_athletic_trainer.png" alt="CTA" class="cta-bg">
+      <div class="cta-inner">
+        <h2 class="cta-title">COMPLETE YOUR<br>WELLNESS SPACE</h2>
+        <a href="#" class="btn btn-primary">Request Bulk Quote</a>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    accordionItems.forEach(item => {
+      const header = item.querySelector('.accordion-header');
+      header?.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        accordionItems.forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+  });
+</script>
+
+<style>
+  .accessories-page {
+    padding-top: 70px;
+    background: #fff;
+    color: #000;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .container { max-width: 1440px; margin: 0 auto; padding: 0 40px; }
+
+  /* HERO */
+  .hero {
+    position: relative; height: 90vh; min-height: 600px;
+    background: #000; display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.85;
+  }
+  .hero-content {
+    position: relative; z-index: 5; width: 100%; max-width: 1440px;
+    margin: 0 auto; padding: 0 40px;
+  }
+  .hero-eyebrow {
+    font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 4px; color: #f8d748;
+    margin-bottom: 20px; display: block;
+  }
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 900; text-transform: uppercase; color: #fff;
+    line-height: 0.9; margin-bottom: 30px;
+  }
+  .hero-desc {
+    font-size: 18px; color: #fff;
+    max-width: 550px; line-height: 1.5; margin-bottom: 40px; opacity: 0.9;
+  }
+  .btn {
+    padding: 18px 40px; font-size: 14px;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+    transition: all .3s ease; display: inline-block;
+    text-decoration: none; border: none; cursor: pointer;
+  }
+  .btn-primary { background: #f8d748; color: #000; }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+
+  /* COLLECTION SECTION */
+  .collection-sec { padding: 100px 0; background: #fff; }
+  .collection-sec.alt-bg { background: #f9f9f9; }
+  .sec-header { text-align: center; margin-bottom: 60px; }
+  .sec-title {
+    font-size: 3rem; font-weight: 900;
+    text-transform: uppercase; line-height: 1;
+    margin-bottom: 15px; color: #000;
+  }
+  .sec-subtitle { color: #666; font-size: 18px; max-width: 700px; margin: 0 auto; }
+
+  .accessory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .acc-card {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 20px;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .acc-card:hover { border-color: #000; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+  .acc-img-wrap { 
+    width: 100%; 
+    height: 400px; 
+    margin-bottom: 25px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    background: #fafafa;
+    border-radius: 4px;
+    padding: 20px;
+  }
+  .acc-img { 
+    max-width: 100%; 
+    max-height: 100%; 
+    object-fit: contain; 
+    transition: transform 0.4s ease;
+  }
+  .acc-card:hover .acc-img { transform: scale(1.05); }
+  
+  .acc-info { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }
+  .acc-tag { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 15px; }
+  .acc-name { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; }
+  .acc-link { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #000; border-bottom: 2px solid #f8d748; padding-bottom: 2px; }
+
+  /* TECH SECTION (Z-PATTERN) */
+  .tech-sec { background: #111; color: #fff; padding: 100px 40px; }
+  .tech-inner { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .tech-img { width: 100%; height: 500px; object-fit: contain; }
+  .split-h2 { font-size: 3rem; font-weight: 900; text-transform: uppercase; line-height: 0.9; margin-bottom: 20px; }
+  .split-p { font-size: 17px; line-height: 1.6; opacity: 0.8; }
+
+  /* FAQ SECTION */
+  .faq-section { padding: 100px 40px; background: #f8f8f8; }
+  .faq-container { max-width: 800px; margin: 0 auto; }
+  .faq-title { font-size: 2.5rem; font-weight: 900; margin-bottom: 40px; text-align: center; color: #000; }
+  .accordion-item { background: #fff; margin-bottom: 10px; border: 1px solid #eee; }
+  .accordion-header {
+    width: 100%; padding: 25px 30px; display: flex; justify-content: space-between; align-items: center;
+    background: #fff; border: none; cursor: pointer; font-size: 1.1rem; font-weight: 700;
+    text-align: left; color: #111; transition: all 0.3s;
+  }
+  .accordion-header:hover { background: #fafafa; }
+  .accordion-header .icon { transition: transform 0.4s ease; color: #888; }
+  .accordion-item.active .accordion-header .icon { transform: rotate(180deg); color: #f8d748; }
+  .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .accordion-item.active .accordion-content { max-height: 500px; }
+  .content-inner { padding: 0 30px 25px; color: #555; line-height: 1.6; font-size: 1rem; }
+
+  /* CTA BANNER */
+  .cta-sec { position: relative; min-height: 400px; display: flex; align-items: center; background: #000; text-align: center; }
+  .cta-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
+  .cta-inner { position: relative; z-index: 2; width: 100%; color: #fff; }
+  .cta-title { font-size: 3rem; font-weight: 900; margin-bottom: 30px; text-transform: uppercase; }
+
+  @media (max-width: 1024px) {
+    .accessory-grid { grid-template-columns: 1fr 1fr; }
+    .tech-inner { grid-template-columns: 1fr; }
+    .tech-img { height: 300px; }
+  }
+  @media (max-width: 640px) {
+    .accessory-grid { grid-template-columns: 1fr; }
+  }
+</style>

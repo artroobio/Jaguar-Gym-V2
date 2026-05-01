@@ -1,0 +1,494 @@
+/* --- RESET & VARS --- */
+:root {
+    --j-black: #050505;
+    --j-dark: #111111;
+    --j-yellow: #e56735;
+    --j-white: #FFFFFF;
+    --j-grey: #9CA3AF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--j-black);
+    color: var(--j-white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* UTILS */
+.j-section {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.j-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h2 {
+    font-size: clamp(40px, 8vw, 100px);
+    text-transform: uppercase;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: clamp(16px, 1.5vw, 20px);
+    font-weight: 300;
+    color: var(--j-grey);
+    line-height: 1.6;
+}
+
+.j-hero-tagline {
+    font-family: 'RocketRinder', sans-serif;
+    font-weight: 400;
+    /* Ensure normal weight */
+}
+
+/* --- 1. HERO: INTERACTIVE PARALLAX --- */
+#hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: black;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Wrapper is larger than viewport to allow movement without showing edges */
+.j-hero-video-wrap {
+    position: absolute;
+    top: -5%;
+    left: -5%;
+    width: 110%;
+    height: 110%;
+    z-index: 0;
+}
+
+.j-hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+    /* Full visibility */
+}
+
+.j-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    /* Will be animated by mouse */
+    will-change: transform;
+}
+
+.j-hero-title {
+    position: relative;
+    display: inline-block;
+    /* Clipping for the scan effect */
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: rgba(255, 255, 255, 0.1);
+    /* Ghost text */
+    background-image: linear-gradient(to right, var(--j-white) 50%, var(--j-yellow) 50%);
+    background-size: 200% 100%;
+    background-position: 100%;
+    /* Start hidden */
+}
+
+.j-scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--j-yellow);
+    box-shadow: 0 0 20px var(--j-yellow);
+    opacity: 0;
+}
+
+/* --- 2. WARP SPEED SECTION (UPDATED) --- */
+#warp-section {
+    height: 100vh;
+    /* Will be pinned for longer duration */
+    background-color: var(--j-black);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#j-warp-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.j-warp-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.j-warp-slide {
+    position: absolute;
+    opacity: 0;
+    transform: scale(0.8);
+    text-align: center;
+    will-change: transform, opacity;
+}
+
+.j-warp-img {
+    max-width: 600px;
+    width: 80vw;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.j-warp-slide h3 {
+    font-size: clamp(20px, 4vw, 40px);
+    text-transform: uppercase;
+    margin-top: 20px;
+    color: var(--j-yellow);
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: rgba(0, 0, 0, 0.8);
+    display: inline-block;
+    padding: 5px 15px;
+}
+
+.j-final-logo {
+    font-size: clamp(50px, 10vw, 120px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.9;
+    color: var(--j-white);
+    text-shadow: 0 0 30px rgba(229, 103, 53, 0.5);
+}
+
+/* --- 3. THE ATELIER: CINEMA SCROLLER --- */
+#materials-section {
+    background-color: #F4F4F4;
+    /* Light Theme Base */
+    color: #0D0D0D;
+    /* Black Text */
+    position: relative;
+    /* Flex layout for side-by-side */
+    display: flex;
+    flex-direction: column;
+    /* FIX 1: Override global overflow to allow sticky positioning to work */
+    overflow: visible;
+}
+
+/* Remove the old dark overlay */
+#materials-section::before {
+    display: none;
+}
+
+/* Left Side: Sticky Visuals */
+.j-cinema-visual {
+    width: 100%;
+    height: 50vh;
+    position: relative;
+    overflow: hidden;
+    background: #E5E5E5;
+}
+
+@media (min-width: 1024px) {
+    #materials-section {
+        flex-direction: row;
+        /* FIX 2: Align start allows the left column to be shorter than the right, enabling sticky movement */
+        align-items: flex-start;
+    }
+
+    .j-cinema-visual {
+        width: 50%;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+}
+
+.j-cinema-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out, transform 1.2s ease-out;
+    transform: scale(1.1);
+}
+
+.j-cinema-layer.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.j-cinema-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Right Side: Scrollable Content */
+.j-cinema-content {
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+@media (min-width: 1024px) {
+    .j-cinema-content {
+        width: 50%;
+    }
+}
+
+.j-cinema-block {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 40px;
+    box-sizing: border-box;
+    /* Updated border to right side for new layout */
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.j-block-num {
+    font-size: 14px;
+    font-weight: 700;
+    color: #9CA3AF;
+    /* Grey */
+    margin-bottom: 20px;
+    display: block;
+    border-bottom: 2px solid #e56735;
+    /* Yellow accent */
+    width: 30px;
+    padding-bottom: 5px;
+}
+
+.j-cinema-block h3 {
+    font-size: clamp(40px, 5vw, 70px);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.95;
+    margin-bottom: 30px;
+    color: #0D0D0D;
+    letter-spacing: -2px;
+}
+
+.j-cinema-block p {
+    color: #4B5563;
+    /* Darker grey for light bg */
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 450px;
+}
+
+/* --- 4. HUD: DASHBOARD --- */
+#hud-section {
+    padding: 120px 0;
+    background: radial-gradient(circle at center, #222 0%, #000 100%);
+    text-align: center;
+}
+
+.j-hud-display {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+}
+
+.j-hud-metric {
+    text-align: center;
+}
+
+.j-hud-val {
+    font-family: 'Inter', monospace;
+    /* Monospace for numbers */
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 900;
+    color: var(--j-yellow);
+    display: block;
+    line-height: 1;
+}
+
+.j-hud-label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #666;
+}
+
+.j-hud-graph {
+    width: 100%;
+    max-width: 800px;
+    height: 150px;
+    margin: 0 auto;
+    border-bottom: 1px solid #333;
+    position: relative;
+    overflow: hidden;
+}
+
+/* SVG Line */
+.j-svg-line {
+    fill: none;
+    stroke: var(--j-yellow);
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+}
+
+/* --- 5. SILENCE: WAVEFORM --- */
+#silence-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--j-black);
+    position: relative;
+}
+
+.j-wave-container {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.j-bar {
+    width: 10px;
+    background-color: var(--j-white);
+    border-radius: 5px;
+    height: 10px;
+    /* Initial state */
+}
+
+.j-silence-text {
+    text-align: center;
+    margin-top: 40px;
+    opacity: 0;
+}
+
+/* --- 6. CONFIGURATOR: GRID --- */
+#config-section {
+    padding: 100px 20px;
+    background: var(--j-white);
+    color: var(--j-black);
+}
+
+.j-config-header {
+    max-width: 1400px;
+    margin: 0 auto 60px auto;
+}
+
+.j-config-header h2 {
+    color: var(--j-black);
+}
+
+.j-config-header p {
+    color: #666;
+}
+
+.j-masonry {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+@media(min-width: 768px) {
+    .j-masonry {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 300px);
+    }
+
+    .j-tile:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .j-tile:nth-child(2) {
+        grid-column: span 2;
+    }
+}
+
+.j-tile {
+    background: #eee;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    min-height: 200px;
+}
+
+.j-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.j-tile:hover img {
+    transform: scale(1.1);
+}
+
+/* MAG BUTTON */
+.j-mag-btn-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 80px 0;
+}
+
+.j-mag-btn {
+    background: var(--j-black);
+    color: var(--j-white);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    z-index: 5;
+    transition: transform 0.1s;
+}
+
+/* Mobile Opt */
+@media (max-width: 768px) {
+    .j-mag-btn {
+        width: 140px;
+        height: 140px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,938 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const product = {
+  breadcrumb: ['All exercise equipment', 'Treadmills'],
+  line: 'SKILL',
+  name: 'JAGUAR RUN',
+  category: 'HIIT TREADMILL',
+  description: 'Build speed, endurance, strength, and power with high intensity workouts that last off the HIIT treadmill.',
+  price: '₹10,75,000',
+  phone: '+91 98200 52225',
+  heroImage: '/jaguar_elite_treadmill.png',
+  app: { name: 'Jaguar App', tag: 'Included forever' },
+  galleryGrid: [
+    '/jaguar_athletic_trainer.png',
+    '/jaguar_cardio_hero.png',
+    '/jaguar_designer_fitness.png',
+    '/jaguar_recline_hero_1777475678027.png',
+  ],
+  features: [
+    { title: 'More power to your legs, glutes, and abs', image: '/jaguar_athletic_trainer.png' },
+    { title: 'The ultimate running experience', image: '/jaguar_elite_treadmill.png' },
+    { title: 'A home theatre for immersive training', image: '/jaguar_cardio_hero.png' },
+    { title: 'Reach faster speeds, climb higher peaks', image: '/jaguar_designer_fitness.png' },
+  ],
+  lifestyleRight: '/jaguar_run_lifestyle_right.png',
+  benefits: [
+    { 
+      title: 'PRECISION ENGINEERING', 
+      desc: 'Masterfully crafted components designed to withstand the most intense HIIT sessions.',
+      image: '/benefit_engineering.png'
+    },
+    { 
+      title: 'BIOMECHANICAL MASTERY', 
+      desc: 'Engineered to mirror natural human movement, reducing impact on joints.',
+      image: '/benefit_biomechanics.png'
+    },
+    { 
+      title: 'DIGITAL ECOSYSTEM', 
+      desc: 'Seamless integration with the Jaguar App for real-time tracking and metrics.',
+      image: '/benefit_digital.png'
+    },
+    { 
+      title: 'INDUSTRIAL STRENGTH', 
+      desc: 'Built with commercial-grade steel and premium composites for lifetime durability.',
+      image: '/benefit_strength.png'
+    },
+    { 
+      title: 'ELITE PERFORMANCE', 
+      desc: 'Achieve record-breaking speeds with our advanced drive-system technology.',
+      image: '/benefit_performance.png'
+    },
+    { 
+      title: 'SUSTAINABLE DESIGN', 
+      desc: 'Eco-friendly materials combined with energy-efficient engineering.',
+      image: '/benefit_sustainable.png'
+    },
+    { 
+      title: 'EXPERT COACHING', 
+      desc: 'Access world-class trainers and live sessions directly on your console.',
+      image: '/benefit_coaching.png'
+    }
+  ],
+  faqs: [
+    { q: 'Is the Jaguar Run suitable for home use?', a: 'Absolutely. While it features commercial-grade durability, its sleek design and advanced noise-reduction technology make it perfect for premium home gym environments.' },
+    { q: 'Does it require a special electrical outlet?', a: 'The Jaguar Run is designed to operate on standard 220-240V power outlets. We recommend a dedicated circuit for optimal performance.' },
+    { q: 'How does the digital coaching integration work?', a: 'Simply connect your Jaguar App via Bluetooth or sign in directly on the console to access live sessions, performance tracking, and personalized training plans.' },
+    { q: 'What is the warranty period?', a: 'We offer a lifetime warranty on the frame, 5 years on the motor and drive system, and 2 years on all electronic components and labor.' }
+  ]
+};
+---
+
+<Layout title={`${product.name} | Jaguar Fitness`}>
+  <Navbar />
+
+  <main class="product-page">
+
+    <!-- ========= SECTION 1: HERO SPLIT ========= -->
+    <section class="hero-split">
+      <!-- LEFT: Big product image -->
+      <div class="hero-left">
+        <img src={product.heroImage} alt={product.name} class="hero-big-img" />
+      </div>
+
+      <!-- RIGHT: Product details -->
+      <div class="hero-right">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb">
+          {product.breadcrumb.map((crumb, i) => (
+            <span>
+              <a href="#" class="bc-link">{crumb}</a>
+              {i < product.breadcrumb.length - 1 && <span class="bc-sep"> | </span>}
+            </span>
+          ))}
+        </nav>
+
+        <!-- Line label -->
+        <p class="line-label">LINE: <a href="#" class="line-link">{product.line}</a></p>
+
+        <!-- Product Name -->
+        <h1 class="product-name">{product.name}</h1>
+        <p class="product-category">{product.category}</p>
+
+        <!-- Description -->
+        <p class="product-desc">{product.description}</p>
+        <a href="#specs" class="specs-link">Technical Specifications</a>
+
+        <!-- App pill -->
+        <button class="app-pill">
+          <div class="app-pill-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <line x1="12" y1="18" x2="12" y2="18"/>
+            </svg>
+          </div>
+          <div class="app-pill-text">
+            <span class="app-name">{product.app.name}</span>
+          </div>
+          <span class="app-tag-badge">{product.app.tag}</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+
+        <!-- Price -->
+        <div class="price-block">
+          <span class="price">{product.price}</span>
+        </div>
+
+        <!-- CTAs -->
+        <div class="cta-group">
+          <a href="#contact" class="btn-primary">Contact us</a>
+          <a href={`tel:${product.phone}`} class="btn-ghost">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 9.75 19.79 19.79 0 01.33 1.08 2 2 0 012.3 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.86a16 16 0 006.29 6.29l1.24-1.24a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            {product.phone}
+          </a>
+        </div>
+
+        <!-- Tab nav -->
+        <nav class="tab-nav">
+          <a href="#features" class="tab-link active">Features</a>
+          <a href="#specs" class="tab-link">Technical Specifications</a>
+          <a href="#faqs" class="tab-link">FAQs</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ========= SECTION 2: 50/50 GALLERY SPLIT ========= -->
+    <section class="gallery-split">
+      <!-- LEFT: 2x2 Grid -->
+      <div class="gallery-grid">
+        {product.galleryGrid.map(img => (
+          <div class="grid-cell">
+            <img src={img} alt="Jaguar Run detail" class="grid-img" />
+          </div>
+        ))}
+      </div>
+
+      <!-- RIGHT: Large lifestyle image -->
+      <div class="gallery-lifestyle">
+        <img src={product.lifestyleRight} alt="Jaguar Run lifestyle" class="lifestyle-img" />
+      </div>
+    </section>
+
+    <!-- ========= SECTION 2.5: BENEFITS STICKY WRAPPER ========= -->
+    <div class="benefits-sticky-wrapper">
+      <section class="benefits-section dark-theme sticky-content">
+        <div class="benefits-header">
+          <h2 class="section-tag">ADVANTAGES</h2>
+          <h3 class="section-title">THE JAGUAR EXPERIENCE</h3>
+        </div>
+        
+        <div class="benefits-scroll-container">
+          <div class="benefits-scroll">
+            {product.benefits.map(benefit => (
+              <div class="benefit-card">
+                <div class="benefit-card-img-wrap">
+                  <img src={benefit.image} alt={benefit.title} class="benefit-card-img" />
+                </div>
+                <div class="benefit-card-content">
+                  <h4 class="benefit-card-title">{benefit.title}</h4>
+                  <p class="benefit-card-desc">{benefit.desc}</p>
+                  <div class="benefit-card-footer">
+                    <span class="learn-more">DISCOVER MORE</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========= SECTION 3: FAQ ACCORDION ========= -->
+    <section class="faq-section" id="faqs">
+      <div class="faq-container">
+        <h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+        <div class="accordion">
+          {product.faqs.map((faq, i) => (
+            <div class="accordion-item" id={`faq-${i}`}>
+              <button class="accordion-header">
+                <span>{faq.q}</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div class="content-inner">
+                  <p>{faq.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= SECTION 4: DARK FEATURE CARDS (horizontal strip) ========= -->
+    <section class="dark-section" id="features">
+      <div class="features-strip">
+        {product.features.map(feat => (
+          <div class="feat-card">
+            <img src={feat.image} alt={feat.title} class="feat-img" />
+            <div class="feat-overlay"></div>
+            <p class="feat-title">{feat.title}</p>
+          </div>
+        ))}
+      </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .product-page {
+    padding-top: 70px;
+    background: #fff;
+    padding-bottom: 80px; /* room for sticky bar */
+  }
+
+  /* ===== HERO SPLIT ===== */
+  .hero-split {
+    display: grid;
+    grid-template-columns: 72fr 28fr; /* Increased left side from 65fr */
+    min-height: calc(100vh - 70px);
+    background: #edeae4; /* warm sand/beige matching Technogym */
+  }
+
+  @media (max-width: 900px) {
+    .hero-split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Left: big image */
+  .hero-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 40px; /* Reduced padding from 60px 40px */
+    background: #edeae4;
+  }
+
+  .hero-big-img {
+    width: 100%;
+    max-height: 90vh; /* Increased from 80vh */
+    object-fit: contain;
+  }
+
+  /* Right: details panel */
+  .hero-right {
+    background: #edeae4;
+    padding: 48px 40px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border-left: 1px solid rgba(0,0,0,0.08);
+    overflow-y: auto;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    font-size: 0.75rem;
+    color: #888;
+  }
+  .bc-link {
+    color: #888;
+    text-decoration: none;
+  }
+  .bc-link:hover { color: #111; }
+  .bc-sep { color: #bbb; margin: 0 4px; }
+
+  /* Line label */
+  .line-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #888;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .line-link {
+    color: #f8d748;
+    text-decoration: underline;
+  }
+
+  /* Product name */
+  .product-name {
+    font-size: clamp(2.5rem, 3.5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: #111;
+    text-transform: uppercase;
+  }
+
+  .product-category {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #555;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: -8px;
+  }
+
+  .product-desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #555;
+    max-width: 340px;
+  }
+
+  .specs-link {
+    font-size: 0.8rem;
+    color: #111;
+    text-decoration: underline;
+    margin-top: -8px;
+  }
+
+  /* App Pill */
+  .app-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.6);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .app-pill:hover {
+    border-color: #111;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .app-pill-icon {
+    width: 36px;
+    height: 36px;
+    background: #111;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .app-pill-text { flex: 1; }
+  .app-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #111;
+    display: block;
+  }
+  .app-tag-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #555;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Price */
+  .price-block { padding: 8px 0 4px; }
+  .price {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: -0.01em;
+  }
+
+  /* CTAs */
+  .cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    background: #111;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: background 0.2s;
+    text-align: center;
+  }
+  .btn-primary:hover { background: #333; }
+
+  .btn-ghost {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 50px;
+    color: #111;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: transparent;
+    transition: border-color 0.2s;
+  }
+  .btn-ghost:hover { border-color: #111; }
+
+  /* Tab Nav */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 0;
+    margin-top: 8px;
+  }
+  .tab-link {
+    padding: 14px 0;
+    margin-right: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #888;
+    text-decoration: none;
+    border-top: 2px solid transparent;
+    margin-top: -1px;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .tab-link:hover,
+  .tab-link.active {
+    color: #111;
+    border-top-color: #111;
+  }
+
+  /* ===== GALLERY SPLIT (50/50) ===== */
+  .gallery-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+  }
+
+  @media (max-width: 900px) {
+    .gallery-split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 2px; /* Tiny space between images */
+    background: #fff; /* This background shows through the gap */
+  }
+
+  .grid-cell {
+    aspect-ratio: 1 / 1; /* Make them square to fit the 2x2 grid better in 50% width */
+    overflow: hidden;
+  }
+
+  .grid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .grid-cell:hover .grid-img {
+    transform: scale(1.04);
+  }
+
+  /* Right lifestyle image */
+  .gallery-lifestyle {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .lifestyle-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ===== BENEFITS SECTION (DARK THEME) ===== */
+  .benefits-sticky-wrapper {
+    height: 450vh; /* Control the length of the scroll lock */
+    position: relative;
+    background: #000;
+  }
+
+  .benefits-section.dark-theme.sticky-content {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .benefits-section.dark-theme .benefits-header {
+    padding: 0 60px;
+    margin-bottom: 70px;
+  }
+
+  .benefits-section.dark-theme .section-tag {
+    color: #f8d748; /* Gold tag remains */
+  }
+
+  .benefits-section.dark-theme .section-title {
+    color: #fff;
+  }
+
+  .benefits-scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 60px;
+    cursor: grab; /* Show grab cursor to indicate draggability */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    user-select: none; /* Prevent text selection while dragging */
+  }
+
+  .benefits-scroll-container:active {
+    cursor: grabbing;
+  }
+
+  .benefits-scroll-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .benefits-scroll {
+    display: flex;
+    gap: 30px;
+    padding: 0 60px;
+    width: max-content;
+    scroll-snap-type: x mandatory; /* Added snapping for premium feel */
+  }
+
+  .benefit-card {
+    flex: 0 0 420px;
+    scroll-snap-align: start; /* Align cards during snap */
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s;
+    pointer-events: auto; /* Ensure events work */
+  }
+
+  .benefits-scroll-container.dragging {
+    cursor: grabbing;
+  }
+  
+  .benefits-scroll-container.dragging .benefit-card {
+    pointer-events: none; /* Prevent card clicks during drag */
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-12px);
+    border-color: rgba(255,255,255,0.3);
+  }
+
+  .benefit-card-img-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .benefit-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .benefit-card:hover .benefit-card-img {
+    transform: scale(1.08);
+  }
+
+  .benefit-card-content {
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .benefit-card-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.03em;
+  }
+
+  .benefit-card-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #aaa;
+    min-height: 3em;
+  }
+
+  .benefit-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    color: #f8d748;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 900px) {
+    .benefits-sticky-wrapper { height: auto; } /* Disable on mobile for standard scroll */
+    .benefits-section.dark-theme.sticky-content { position: relative; height: auto; padding: 80px 0; }
+    .benefits-section.dark-theme .benefits-header { padding: 0 30px; margin-bottom: 40px; }
+    .benefits-scroll { padding: 0 30px; gap: 20px; }
+    .benefit-card { flex: 0 0 320px; }
+    .section-title { font-size: 1.8rem; }
+  }
+
+  /* ===== DARK FEATURES SECTION ===== */
+  .dark-section {
+    background: #111;
+    overflow: hidden;
+  }
+
+  .features-strip {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .features-strip::-webkit-scrollbar { display: none; }
+
+  .feat-card {
+    position: relative;
+    flex: 0 0 25%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  @media (max-width: 900px) {
+    .feat-card { flex: 0 0 70vw; aspect-ratio: 4/3; }
+  }
+
+  .feat-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.72);
+    transition: transform 0.6s cubic-bezier(0.25,1,0.5,1), filter 0.4s;
+  }
+  .feat-card:hover .feat-img {
+    transform: scale(1.06);
+    filter: brightness(0.88);
+  }
+
+  .feat-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+  }
+
+  .feat-title {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    font-size: clamp(1rem, 1.4vw, 1.3rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+  }
+
+  /* ===== FAQ SECTION ===== */
+  .faq-section {
+    padding: 100px 48px;
+    background: #fff;
+    border-top: 1px solid #eee;
+  }
+  .faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .faq-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 50px;
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+  .accordion-item {
+    border-bottom: 1px solid #eee;
+  }
+  .accordion-header {
+    width: 100%;
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: left;
+    color: #111;
+    transition: color 0.3s;
+  }
+  .accordion-header:hover { color: #f8d748; }
+  .accordion-header svg {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #888;
+  }
+  .accordion-item.active .accordion-header svg { transform: rotate(180deg); color: #f8d748; }
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .accordion-item.active .accordion-content {
+    max-height: 500px; /* arbitrary large value */
+  }
+  .content-inner {
+    padding-bottom: 24px;
+    color: #666;
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+
+  .sticky-bar { display: none; } /* Sticky bar removed */
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Hero Entrance Animation
+    const heroTl = gsap.timeline();
+    heroTl.from('.hero-big-img', {
+      x: -100,
+      opacity: 0,
+      scale: 1.1,
+      duration: 1.5,
+      ease: 'power4.out'
+    })
+    .from('.hero-right > *', {
+      y: 30,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.1,
+      ease: 'power3.out'
+    }, "-=1");
+
+    // 2. Tabs scroll logic (keeping original for breadcrumb highlights)
+    const tabs = document.querySelectorAll('.tab-link');
+    const sectionIds = ['features', 'specs', 'faqs'];
+    const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (s && window.scrollY >= (s as HTMLElement).offsetTop - 200) current = s.id;
+      });
+      tabs.forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.getAttribute('href') === `#${current}`) tab.classList.add('active');
+      });
+    });
+
+    // 3. GSAP Benefits Horizontal Scrub
+    const wrapper = document.querySelector('.benefits-sticky-wrapper');
+    const scrollContent = document.querySelector('.benefits-scroll');
+    const scrollContainer = document.querySelector('.benefits-scroll-container');
+
+    if (wrapper && scrollContent && window.innerWidth > 900) {
+      const getScrollAmount = () => {
+        let contentWidth = (scrollContent as HTMLElement).offsetWidth;
+        return -(contentWidth - window.innerWidth + 120); // 120 for padding
+      };
+
+      gsap.to(scrollContent, {
+        x: getScrollAmount,
+        ease: "none",
+        scrollTrigger: {
+          trigger: wrapper,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1,
+          invalidateOnRefresh: true,
+        }
+      });
+      
+      // Animate cards on scroll
+      gsap.utils.toArray('.benefit-card').forEach((card: any) => {
+        gsap.from(card, {
+          opacity: 0.5,
+          scale: 0.9,
+          scrollTrigger: {
+            trigger: card,
+            containerAnimation: gsap.to(scrollContent, { x: getScrollAmount, paused: true }), // Dummy for linking
+            start: "left center",
+            end: "right center",
+            scrub: true
+          }
+        });
+      });
+    }
+
+    // 4. Drag-to-Scroll logic (keeping for manual control/mobile)
+    const slider = document.querySelector('.benefits-scroll-container') as HTMLElement;
+    let isDown = false;
+    let startX: number;
+    let scrollLeft: number;
+    let isDragging = false;
+
+    if (slider) {
+      const startDragging = (pageX: number) => {
+        isDown = true;
+        isDragging = false;
+        slider.classList.add('active');
+        startX = pageX - slider.offsetLeft;
+        scrollLeft = slider.scrollLeft;
+      };
+
+      const stopDragging = () => {
+        isDown = false;
+        slider.classList.remove('active');
+        setTimeout(() => { isDragging = false; slider.classList.remove('dragging'); }, 50);
+      };
+
+      const moveDragging = (pageX: number) => {
+        if (!isDown) return;
+        if (Math.abs(pageX - slider.offsetLeft - startX) > 5) {
+          isDragging = true;
+          slider.classList.add('dragging');
+        }
+        if (!isDragging) return;
+        const x = pageX - slider.offsetLeft;
+        const walk = (x - startX) * 2;
+        slider.scrollLeft = scrollLeft - walk;
+      };
+
+      slider.addEventListener('mousedown', (e) => startDragging(e.pageX));
+      slider.addEventListener('mouseleave', stopDragging);
+      slider.addEventListener('mouseup', stopDragging);
+      slider.addEventListener('mousemove', (e) => {
+        if (isDown) e.preventDefault();
+        moveDragging(e.pageX);
+      });
+
+      // Touch support
+      slider.addEventListener('touchstart', (e) => startDragging(e.touches[0].pageX), { passive: true });
+      slider.addEventListener('touchend', stopDragging);
+      slider.addEventListener('touchmove', (e) => moveDragging(e.touches[0].pageX), { passive: true });
+    }
+
+    // 5. Scroll Reveal for Sections
+    gsap.from('.gallery-grid .grid-cell', {
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: '.gallery-grid',
+        start: 'top 80%'
+      }
+    });
+
+    gsap.from('.faq-container', {
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      scrollTrigger: {
+        trigger: '.faq-section',
+        start: 'top 80%'
+      }
+    });
+
+    // 6. FAQ Accordion Logic
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    accordionItems.forEach(item => {
+      const header = item.querySelector('.accordion-header');
+      header?.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        accordionItems.forEach(i => i.classList.remove('active'));
+        if (!isActive) {
+          item.classList.add('active');
+          // Smooth GSAP height animation could go here, but CSS is already handled
+        }
+      });
+    });
+  });
+</script>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recline Personal - Pixel Perfect Replication</title>
+    
+    <!-- Technogym uses Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-visual: #F4F4F4;
+            --bg-sidebar: #D4D4CE;
+            --bg-dark: #1A1A1A;
+            --text-main: #000000;
+            --text-muted: #666666;
+            --accent-yellow: #FFD500;
+            --header-height: 80px;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* --- STICKY HEADER --- */
+        header {
+            position: sticky;
+            top: 0;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 1000;
+            border-bottom: 1px solid #EAEAEA;
+        }
+
+        .logo-box {
+            width: 140px;
+            height: 50px;
+            background-color: var(--accent-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.8rem;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            margin-left: 40px;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .header-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        .hero-visual {
+            width: 65%;
+            background-color: var(--bg-visual);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px;
+        }
+
+        .hero-visual img {
+            max-width: 90%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .hero-info {
+            width: 35%;
+            background-color: var(--bg-sidebar);
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .breadcrumbs {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 60px;
+            display: flex;
+            gap: 15px;
+            font-weight: 500;
+        }
+
+        .breadcrumbs span:last-child {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .line-tag {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .tech-link {
+            font-size: 14px;
+            color: var(--text-main);
+            text-decoration: underline;
+            margin-bottom: 60px;
+            display: block;
+            font-weight: 600;
+        }
+
+        /* Technogym Plus Card */
+        .plus-card {
+            background: #F4F4F4;
+            border: 1px solid #D1D1D1;
+            padding: 24px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .plus-card:hover {
+            border-color: #000;
+        }
+
+        .plus-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .plus-icon {
+            width: 32px;
+            height: 32px;
+            background: #000;
+            border-radius: 6px;
+        }
+
+        .plus-text {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .included-badge {
+            font-size: 10px;
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .price-note {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            flex: 1;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-call {
+            background: transparent;
+            color: #000;
+            border: 1px solid #000;
+        }
+
+        .btn-contact {
+            background: #000;
+            color: #fff;
+            border: 1px solid #000;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .row-link {
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .row-link:last-child {
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        /* --- DARK SECTION --- */
+        .dark-gallery {
+            background: var(--bg-dark);
+            padding: 140px 0;
+            display: flex;
+            color: #fff;
+        }
+
+        .gallery-intro {
+            width: 40%;
+            padding: 0 80px;
+        }
+
+        .gallery-intro h2 {
+            font-size: 48px;
+            font-weight: 500;
+            line-height: 1.2;
+            max-width: 500px;
+        }
+
+        .gallery-scroller {
+            width: 60%;
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding-right: 80px;
+            scrollbar-width: none;
+        }
+
+        .gallery-scroller::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-card {
+            flex: 0 0 500px;
+            height: 550px;
+            position: relative;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-label {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1200px) {
+            .hero { flex-direction: column; }
+            .hero-visual, .hero-info { width: 100%; }
+            .hero-info { padding: 60px 40px; }
+            .dark-gallery { flex-direction: column; gap: 80px; }
+            .gallery-intro { width: 100%; padding: 0 40px; }
+            .gallery-scroller { width: 100%; padding: 0 40px; }
+            .gallery-card { flex: 0 0 350px; height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">TECHNOGYM</div>
+        <nav>
+            <a href="#">Products</a>
+            <a href="#">Wellness</a>
+            <a href="#">Design</a>
+            <a href="#">Stories</a>
+            <a href="#">Community</a>
+        </nav>
+        <div class="header-right">
+            <span>For business</span>
+            <span>Log in</span>
+            <span>+91 9520052225</span>
+            <span>🔍</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-visual">
+            <img src="jaguar_recline_hero_1777475678027.png" alt="Recline Personal">
+        </div>
+        <div class="hero-info">
+            <div class="breadcrumbs">
+                <span>All exercise equipment</span>
+                <span>|</span>
+                <span>Stationary & exercise bikes</span>
+            </div>
+            
+            <div class="line-tag">LINE: PERSONAL</div>
+            <h1>RECLINE PERSONAL</h1>
+            <div class="subtitle">RECUMBENT EXERCISE BIKE</div>
+            
+            <a href="#" class="tech-link">Technical Specifications</a>
+            
+            <div class="plus-card">
+                <div class="plus-content">
+                    <div class="plus-icon"></div>
+                    <span class="plus-text">Technogym Plus</span>
+                </div>
+                <div class="included-badge">Included forever</div>
+                <span>›</span>
+            </div>
+            
+            <div class="price">₹8,79,000</div>
+            <div class="price-note">GST and freight NOT included</div>
+            
+            <div class="cta-group">
+                <a href="#" class="btn btn-call">+91 9520052225</a>
+                <a href="#" class="btn btn-contact">Contact Us</a>
+            </div>
+            
+            <a href="#" class="row-link">
+                <span>Features</span>
+                <span>›</span>
+            </a>
+            <a href="#" class="row-link">
+                <span>Technical Specifications</span>
+                <span>›</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="dark-gallery">
+        <div class="gallery-intro">
+            <h2>Redefining the active lifestyle with impeccable ergonomics and luminous shapes that fit your body and interiors perfectly</h2>
+        </div>
+        <div class="gallery-scroller">
+            <div class="gallery-card">
+                <img src="jaguar_recline_detail_1777475697180.png" alt="Total comfort">
+                <div class="card-label">Total comfort</div>
+            </div>
+            <div class="gallery-card">
+                <img src="jaguar_recline_hero_1777475678027.png" alt="Details to love">
+                <div class="card-label">Details to love</div>
+            </div>
+            <div class="gallery-card">
+                <img src="jaguar_recline_detail_1777475697180.png" alt="Silent and smooth">
+                <div class="card-label">Silent and smooth</div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

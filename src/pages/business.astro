@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import BusinessHero from '../components/BusinessHero.astro';
+import BusinessExperience from '../components/BusinessExperience.astro';
+import BentoGallery from '../components/BentoGallery.astro';
+import CardioSelection from '../components/CardioSelection.astro';
+import GroupExperiences from '../components/GroupExperiences.astro';
+import BusinessSolutions from '../components/BusinessSolutions.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Professional Cardio Equipment | Jaguar Fitness">
+  <Navbar />
+  <main>
+    <BusinessHero />
+    <BusinessExperience />
+    <BentoGallery />
+    <CardioSelection />
+    <GroupExperiences />
+    <BusinessSolutions />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  main {
+    width: 100%;
+  }
+</style>

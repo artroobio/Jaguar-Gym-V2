@@ -1,0 +1,68 @@
+---
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+---
+
+<div id="jaguar-section-7">
+
+    <div class="j-parallax-bg-wrap">
+        <img src="https://assets.zyrosite.com/dWxL2je49ks9BZq5/page_49_1-1-g92dbL2PJKpcGmnx.webp"
+            class="j-parallax-img" alt="Gym Training">
+    </div>
+
+    <div class="j-biz-content">
+        <h2 class="j-biz-headline">
+            Shape up your business<br>
+            <span class="j-text-yellow">with Jaguar Fitness</span>
+        </h2>
+        <p class="j-biz-desc">
+            Since 1983, we have been empowering health and wellness facilities. Revolutionize your business with our
+            integrated ecosystem.
+        </p>
+        <a href="#" class="j-btn-biz">Explore Business Solutions</a>
+    </div>
+
+</div>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. KEN BURNS EFFECT
+        gsap.to(".j-parallax-img", {
+            scale: 1.25,
+            duration: 25,
+            ease: "none",
+            repeat: -1,
+            yoyo: true
+        });
+
+        // 2. TEXT REVEAL
+        gsap.from(".j-biz-headline", {
+            y: 50,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: "#jaguar-section-7",
+                start: "top 75%",
+            }
+        });
+
+        gsap.from([".j-biz-desc", ".j-btn-biz"], {
+            y: 30,
+            opacity: 0,
+            duration: 1,
+            delay: 0.3,
+            stagger: 0.2,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: "#jaguar-section-7",
+                start: "top 75%",
+            }
+        });
+    });
+</script>

@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import DesignHero from '../components/DesignHero.astro';
+import SpatialFlow from '../components/SpatialFlow.astro';
+import MaterialityTouch from '../components/MaterialityTouch.astro';
+import LuminaLighting from '../components/LuminaLighting.astro';
+import BentoGallery from '../components/BentoGallery.astro';
+import CardioSelection from '../components/CardioSelection.astro';
+import GroupExperiences from '../components/GroupExperiences.astro';
+import BusinessSolutions from '../components/BusinessSolutions.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Our Design Philosophy | Jaguar Fitness">
+  <Navbar />
+  <main>
+    <DesignHero />
+    <SpatialFlow />
+    <MaterialityTouch />
+    <LuminaLighting />
+    <BentoGallery />
+    <CardioSelection />
+    <GroupExperiences />
+    <BusinessSolutions />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  main {
+    width: 100%;
+  }
+</style>

@@ -1,0 +1,205 @@
+---
+---
+
+<section class="app-membership">
+  <div class="container split-layout">
+    <div class="content-side">
+      <div class="text-wrapper">
+        <h2 class="app-title">LIVE YOUR BEST</h2>
+        <p class="app-subtitle">
+          Unlock your full potential with the <strong>Jaguar App</strong>. Personalized training plans, performance tracking, and a community that keeps you motivated.
+        </p>
+        
+        <div class="app-badges">
+          <a href="#" class="badge-link">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store" />
+          </a>
+          <a href="#" class="badge-link">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual-side">
+      <div class="phone-container">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <img src="/jaguar_recline_detail_1777475697180.png" alt="App Interface" />
+          </div>
+        </div>
+        <div class="floating-icons">
+          <div class="f-icon i-1">📊</div>
+          <div class="f-icon i-2">🔥</div>
+          <div class="f-icon i-3">🏆</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .app-membership {
+    padding: 60px 0;
+    background-color: var(--white);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .app-membership {
+      padding: 100px 0;
+    }
+  }
+
+  .split-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+  }
+
+  @media (min-width: 1024px) {
+    .split-layout {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+    
+    .content-side, .visual-side {
+      flex: 1;
+    }
+  }
+
+  .app-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    opacity: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .app-title {
+      font-size: 4rem;
+    }
+  }
+
+  .app-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    max-width: 500px;
+    opacity: 0;
+  }
+
+  .app-badges {
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+  }
+
+  .badge-link img {
+    height: 40px;
+    transition: transform 0.3s ease;
+  }
+
+  .badge-link:hover img {
+    transform: scale(1.05);
+  }
+
+  .visual-side {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .phone-container {
+    position: relative;
+    width: 280px;
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  .phone-mockup {
+    width: 100%;
+    aspect-ratio: 9/19;
+    background: #111;
+    border: 12px solid #222;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+  }
+
+  .phone-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .floating-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .f-icon {
+    position: absolute;
+    background: #fff;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+
+  .i-1 { top: 20%; left: -40px; }
+  .i-2 { top: 60%; right: -40px; }
+  .i-3 { bottom: 10%; left: -20px; }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Text Animation
+  const textTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '.content-side',
+      start: 'top 75%',
+    }
+  });
+
+  textTl.to('.app-title', { opacity: 1, duration: 1 })
+    .to('.app-subtitle', { opacity: 1, duration: 1 }, '-=0.6')
+    .to('.app-badges', { opacity: 1, duration: 1 }, '-=0.6');
+
+  // Phone Animation
+  gsap.to('.phone-container', {
+    opacity: 1,
+    y: 0,
+    duration: 1.2,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '.visual-side',
+      start: 'top 70%',
+    }
+  });
+
+  // Floating Icons Animation
+  gsap.to('.f-icon', {
+    y: -20,
+    duration: 2,
+    repeat: -1,
+    yoyo: true,
+    stagger: 0.3,
+    ease: 'power1.inOut'
+  });
+</script>

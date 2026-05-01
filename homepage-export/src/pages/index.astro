@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../css/pages/home.css';
+
+// Home Page Components
+import Hero from '../components/home/Hero.astro';
+import ProductCarousel from '../components/home/ProductCarousel.astro';
+import BrandAmbassador from '../components/home/BrandAmbassador.astro';
+import CategoryGrid from '../components/home/CategoryGrid.astro';
+import TeethParallax from '../components/home/TeethParallax.astro';
+import VideoShowcase from '../components/home/VideoShowcase.astro';
+import Stories from '../components/home/Stories.astro';
+import ExperienceScale from '../components/home/ExperienceScale.astro';
+import AppShowcase from '../components/home/AppShowcase.astro';
+import BusinessParallax from '../components/home/BusinessParallax.astro';
+import Awards from '../components/home/Awards.astro';
+import FranchiseBanner from '../components/home/FranchiseBanner.astro';
+import Preloader from '../components/Preloader.tsx';
+---
+
+<Layout title="Jaguar Fitness - Empowering Human Performance">
+    <!-- Immediate Static Loader Curtain -->
+    <div id="initial-loader" style="position: fixed; inset: 0; background-color: #02020a; z-index: 2147483647;"></div>
+    <script is:inline>
+        if (sessionStorage.getItem('intro_shown')) {
+            const loader = document.getElementById('initial-loader');
+            if (loader) loader.style.display = 'none';
+        }
+    </script>
+    <Preloader client:only="react" />
+    <Header />
+
+    <Hero />
+    <ProductCarousel />
+    <FranchiseBanner />
+    <BrandAmbassador />
+    <CategoryGrid />
+    <TeethParallax />
+    <VideoShowcase />
+    <Stories />
+    <ExperienceScale />
+    <AppShowcase />
+    <BusinessParallax />
+    <Awards />
+
+    <Footer />
+</Layout>

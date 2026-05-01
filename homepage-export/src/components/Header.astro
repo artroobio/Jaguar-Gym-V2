@@ -1,0 +1,245 @@
+---
+import '../css/header.css';
+---
+
+<header id="pill-header">
+    <a href="/" class="pill-logo">
+        <span class="pill-logo-text" style="color: #e56735;">JAGUAR</span>
+    </a>
+
+    <!-- DESKTOP NAV -->
+    <nav class="pill-nav">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Equipments</a>
+                <ul class="dropdown-menu">
+                    <li class="has-submenu">
+                        <a href="#">Cardio</a>
+                        <ul class="submenu">
+                            <li><a href="/treadmill">Treadmills</a></li>
+                            <li><a href="/bikes">Bikes</a></li>
+                            <li><a href="/ellipticals">Ellipticals</a></li>
+                            <li><a href="/stepper">Stepper</a></li>
+                            <li><a href="/rower">Rowers</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#">Strength</a>
+                        <ul class="submenu">
+                            <li class="has-submenu">
+                                <a href="#">Pin Loaded</a>
+                                <ul class="submenu">
+                                    <li><a href="/pin-loaded/abs">Abs, Hips & Adductors</a></li>
+                                    <li><a href="/pin-loaded/arms">Arms</a></li>
+                                    <li><a href="/pin-loaded/back">Back</a></li>
+                                    <li><a href="/pin-loaded/chest">Chest</a></li>
+                                    <li><a href="/pin-loaded/legs">Legs</a></li>
+                                    <li><a href="/pin-loaded/shoulders">Shoulders</a></li>
+                                    
+                                </ul>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="#">Plate Loaded</a>
+                                <ul class="submenu">
+                                    <li><a href="/plate-loaded/arms">Arms</a></li>
+                                    <li><a href="/plate-loaded/back">Back</a></li>
+                                    <li><a href="/plate-loaded/chest">Chest</a></li>
+                                    <li><a href="/plate-loaded/legs">Legs</a></li>
+                                    <li><a href="/plate-loaded/shoulders">Shoulders</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="/pin-loaded/racks">Smith Machine and Racks</a></li>
+                    <li><a href="#">Free Weights</a></li>
+                    <li><a href="/benches">Benches</a></li>
+                    <li><a href="/accessories">Accessories</a></li>
+                </ul>
+            </li>
+            <li><a href="/franchisee">Franchisee</a></li>
+            <li><a href="/jaguar-academy">Jaguar Academy</a></li>
+            <!-- <li><a href="#">Membership</a></li> REMOVED -->
+            <li class="dropdown">
+                <a href="/about_us">About Us</a>
+                <ul class="dropdown-menu">
+                    <li><a href="/terms_conditions">Terms and Conditions</a></li>
+                    <li><a href="/privacy_policy">Privacy Policy</a></li>
+                </ul>
+            </li>
+            <li><a href="/contact">Contact</a></li>
+            <li class="nav-separator">|</li>
+            <li><a href="/franchisee">Business</a></li>
+        </ul>
+    </nav>
+
+    <div class="pill-icons">
+            <!-- MOBILE TOGGLE (Visible < 1100px) -->
+        <button class="mobile-nav-toggle" aria-label="Toggle Navigation">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <a href="#" class="icon-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </a>
+        <a href="#" class="icon-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </a>
+        <a href="#" class="icon-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <div class="cart-dot"></div>
+        </a>
+    </div>
+</header>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-menu-overlay">
+    <div class="mobile-menu-content">
+        <a href="/" class="mobile-link level-1">Home</a>
+
+        <!-- EQUIPMENTS DROPDOWN -->
+        <div class="mobile-accordion">
+            <button class="mobile-link level-1 accordion-toggle">
+                Equipments <span class="plus">+</span>
+            </button>
+            <div class="accordion-content">
+                
+                <!-- CARDIO SUBMENU -->
+                <div class="mobile-accordion">
+                    <button class="mobile-link level-2 accordion-toggle">
+                        Cardio <span class="plus">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <a href="/treadmill" class="mobile-link level-3">Treadmills</a>
+                        <a href="/bikes" class="mobile-link level-3">Bikes</a>
+                        <a href="/ellipticals" class="mobile-link level-3">Ellipticals</a>
+                        <a href="/stepper" class="mobile-link level-3">Stepper</a>
+                        <a href="/rower" class="mobile-link level-3">Rowers</a>
+                    </div>
+                </div>
+
+                <!-- STRENGTH SUBMENU -->
+                <div class="mobile-accordion">
+                    <button class="mobile-link level-2 accordion-toggle">
+                        Strength <span class="plus">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        
+                        <!-- PIN LOADED -->
+                        <div class="mobile-accordion">
+                            <button class="mobile-link level-3 accordion-toggle">
+                                Pin Loaded <span class="plus">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <a href="/pin-loaded/abs" class="mobile-link level-4">Abs, Hips & Adductors</a>
+                                <a href="/pin-loaded/arms" class="mobile-link level-4">Arms</a>
+                                <a href="/pin-loaded/back" class="mobile-link level-4">Back</a>
+                                <a href="/pin-loaded/chest" class="mobile-link level-4">Chest</a>
+                                <a href="/pin-loaded/legs" class="mobile-link level-4">Legs</a>
+                                <a href="/pin-loaded/shoulders" class="mobile-link level-4">Shoulders</a>
+                                
+                            </div>
+                        </div>
+
+                        <!-- PLATE LOADED -->
+                        <div class="mobile-accordion">
+                            <button class="mobile-link level-3 accordion-toggle">
+                                Plate Loaded <span class="plus">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <a href="/plate-loaded/arms" class="mobile-link level-4">Arms</a>
+                                <a href="/plate-loaded/back" class="mobile-link level-4">Back</a>
+                                <a href="/plate-loaded/chest" class="mobile-link level-4">Chest</a>
+                                <a href="/plate-loaded/legs" class="mobile-link level-4">Legs</a>
+                                <a href="/plate-loaded/shoulders" class="mobile-link level-4">Shoulders</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <a href="/pin-loaded/racks" class="mobile-link level-2">Smith Machine and Racks</a>
+                <a href="#" class="mobile-link level-2">Free Weights</a>
+                <a href="/benches" class="mobile-link level-2">Benches</a>
+                <a href="/accessories" class="mobile-link level-2">Accessories</a>
+            </div>
+        </div>
+
+        <a href="/franchisee" class="mobile-link level-1">Franchisee</a>
+        <a href="/about_us" class="mobile-link level-1">About Us</a>
+        <a href="/contact" class="mobile-link level-1">Contact</a>
+        <div style="width: 100%; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 10px;"></div>
+        <a href="/terms_conditions" class="mobile-link small">Terms & Conditions</a>
+        <a href="/privacy_policy" class="mobile-link small">Privacy Policy</a>
+    </div>
+</div>
+
+<script>
+    // 1. Scroll Effect
+    window.addEventListener("scroll", function () {
+        var header = document.getElementById("pill-header");
+        if (header) {
+            if (window.scrollY > 50) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+            }
+        }
+    });
+
+    // 2. Mobile Toggle Logic
+    const toggleBtn = document.querySelector('.mobile-nav-toggle');
+    const overlay = document.querySelector('.mobile-menu-overlay');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    if (toggleBtn && overlay) {
+        toggleBtn.addEventListener('click', () => {
+            toggleBtn.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.classList.toggle('no-scroll');
+        });
+
+        // Accordion Logic
+        const accordions = document.querySelectorAll('.accordion-toggle');
+        accordions.forEach(acc => {
+            acc.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation(); // Prevent closing menu
+                
+                // Toggle active class on button
+                acc.classList.toggle('active');
+                
+                // Toggle open class on next sibling (content)
+                const content = acc.nextElementSibling;
+                if (content) {
+                    content.classList.toggle('open');
+                }
+            });
+        });
+
+        // Close on link click (only for actual links, not toggles)
+        const links = document.querySelectorAll('.mobile-link:not(.accordion-toggle)');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                toggleBtn.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            });
+        });
+    }
+</script>

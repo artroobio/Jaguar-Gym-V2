@@ -1,0 +1,151 @@
+---
+---
+
+<section class="design-hero">
+  <div class="hero-bg">
+    <img src="/jaguar_designer_fitness.png" alt="Architectural Fitness Design" class="hero-img" />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="container hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">ARCHITECTURAL<br />EXCELLENCE</h1>
+      <p class="hero-subtitle">
+        Designing the future of fitness. Jaguar Fitness blends world-class engineering with aesthetic mastery to create spaces that inspire peak performance and physical wellbeing.
+      </p>
+      <a href="/contact" class="btn-contact">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="chevron"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        <span>DESIGN YOUR GYM</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .design-hero {
+    position: relative;
+    height: 90vh;
+    min-height: 600px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    color: #fff;
+    background-color: #000;
+  }
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.8) 0%,
+      rgba(0,0,0,0.2) 50%,
+      transparent 100%
+    );
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 80px;
+    width: 100%;
+  }
+
+  .hero-content {
+    max-width: 90%;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-content {
+      max-width: 600px;
+    }
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    transform: translateY(30px);
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: 4rem;
+    }
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .btn-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2.5rem;
+    background-color: #f8d748;
+    color: #000;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    border-radius: 4px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+  }
+
+  .btn-contact:hover {
+    background-color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .chevron {
+    transform: rotate(0deg);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1.2 } });
+
+  tl.to('.hero-title', { opacity: 1, y: 0 })
+    .to('.hero-subtitle', { opacity: 1, y: 0 }, '-=0.8')
+    .to('.btn-contact', { opacity: 1, y: 0 }, '-=0.8');
+</script>

@@ -1,0 +1,155 @@
+---
+---
+
+<section class="world-store">
+  <div class="world-bg">
+    <img src="/jaguar_luxury_bike.png" alt="Jaguar World Presence" class="world-img" />
+    <div class="world-overlay"></div>
+  </div>
+
+  <div class="container world-container">
+    <div class="world-content">
+      <p class="world-tag">OUR GLOBAL PRESENCE</p>
+      <h2 class="world-title">Find a Store</h2>
+      <p class="world-desc">
+        Discover the excellence of Jaguar Fitness in person. Visit our showrooms and experience our premium equipment firsthand.
+      </p>
+      <a href="/locations" class="btn-white">STORE LOCATOR</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .world-store {
+    position: relative;
+    height: 60vh;
+    min-height: 400px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--white);
+  }
+
+  @media (min-width: 1024px) {
+    .world-store {
+      height: 80vh;
+    }
+  }
+
+  .world-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .world-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .world-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+  }
+
+  .world-container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .world-content {
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .world-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .world-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 1024px) {
+    .world-title {
+      font-size: 5rem;
+    }
+  }
+
+  .world-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .btn-white {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: var(--white);
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-white:hover {
+    background-color: var(--primary);
+    color: var(--dark);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Content Animation
+  gsap.to('.world-content', {
+    opacity: 1,
+    y: 0,
+    duration: 1.2,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '.world-store',
+      start: 'top 70%',
+    }
+  });
+
+  // Background Parallax
+  gsap.to('.world-img', {
+    scale: 1.1,
+    y: '5%',
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.world-store',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+</script>

@@ -1,0 +1,245 @@
+---
+const mainExperience = {
+  title: 'Group Cycle Class',
+  image: '/images/group_cycle.png',
+  link: '/experiences/cycle'
+};
+
+const otherExperiences = [
+  {
+    title: 'Jaguar Run Class',
+    image: '/images/group_run.png',
+    link: '/experiences/run'
+  },
+  {
+    title: 'Jaguar X',
+    image: '/images/group_skillx.png',
+    link: '/experiences/x'
+  },
+  {
+    title: 'Jaguar Bootcamp',
+    image: '/images/group_bootcamp.png',
+    link: '/experiences/bootcamp'
+  },
+  {
+    title: 'Jaguar Row Class',
+    image: '/images/group_experiences.png',
+    link: '/experiences/row'
+  }
+];
+---
+
+<section class="group-experiences">
+  <div class="container">
+    <div class="ge-header">
+      <h2 class="ge-title">Group cardio experiences</h2>
+      <p class="ge-subtitle">Tailored to your client's goals and passions</p>
+    </div>
+
+    <div class="ge-grid">
+      <!-- Main Large Card -->
+      <a href={mainExperience.link} class="ge-card ge-card-large">
+        <div class="ge-image-wrapper">
+          <img src={mainExperience.image} alt={mainExperience.title} class="ge-img" />
+          <div class="ge-overlay"></div>
+        </div>
+        <div class="ge-content">
+          <h3 class="ge-name">{mainExperience.title}</h3>
+          <span class="ge-discover">Discover more</span>
+        </div>
+      </a>
+
+      <!-- 2x2 Small Cards -->
+      <div class="ge-sub-grid">
+        {otherExperiences.map(exp => (
+          <a href={exp.link} class="ge-card ge-card-small">
+            <div class="ge-image-wrapper">
+              <img src={exp.image} alt={exp.title} class="ge-img" />
+              <div class="ge-overlay"></div>
+            </div>
+            <div class="ge-content">
+              <h3 class="ge-name-small">{exp.title}</h3>
+              <span class="ge-discover-small">Discover more</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .group-experiences {
+    padding: 80px 0;
+    background-color: var(--dark);
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .group-experiences {
+      padding: 120px 0;
+    }
+  }
+
+  .ge-header {
+    text-align: center;
+    margin-bottom: 50px;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  @media (min-width: 768px) {
+    .ge-header {
+      text-align: left;
+      margin-bottom: 60px;
+    }
+  }
+
+  .ge-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .ge-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .ge-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 1024px) {
+    .ge-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .ge-sub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .ge-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    display: block;
+    color: var(--white);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .ge-card-large {
+    aspect-ratio: 4/3;
+  }
+
+  @media (min-width: 1024px) {
+    .ge-card-large {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+  }
+
+  .ge-card-small {
+    aspect-ratio: 1/1;
+  }
+
+  .ge-image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ge-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .ge-card:hover .ge-img {
+    transform: scale(1.05);
+  }
+
+  .ge-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+  }
+
+  .ge-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    z-index: 2;
+  }
+
+  .ge-name {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .ge-name-small {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .ge-discover, .ge-discover-small {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 2px;
+    display: inline-block;
+    color: var(--primary);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Header Animation
+  gsap.to('.ge-header', {
+    opacity: 1,
+    y: 0,
+    duration: 1,
+    scrollTrigger: {
+      trigger: '.group-experiences',
+      start: 'top 80%',
+    }
+  });
+
+  // Cards Animation
+  gsap.to('.ge-card', {
+    opacity: 1,
+    y: 0,
+    duration: 1,
+    stagger: 0.15,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '.ge-grid',
+      start: 'top 80%',
+    }
+  });
+</script>

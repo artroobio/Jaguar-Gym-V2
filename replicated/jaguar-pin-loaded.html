@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pin Loaded Strength Equipment | Jaguar Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --dark:   #000000;
+  --bg-light: #f5f5f5;
+  --white:  #ffffff;
+  --yellow: #ffe01e;
+  --muted:  #888;
+  --border: #e5e5e5;
+  --font-main: 'Barlow', sans-serif;
+  --font-heading: 'Barlow Condensed', sans-serif;
+  --container-max: 1200px;
+  --section-pad: 120px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); background: var(--white); color: var(--dark); -webkit-font-smoothing: antialiased; overflow-x: hidden; line-height: 1.5; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; transition: .3s; }
+button { cursor: pointer; font-family: inherit; background: none; border: none; padding: 0; }
+
+/* ══════════════════════════════
+   NAV
+   ══════════════════════════════ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: 80px; background: #000;
+  display: flex; align-items: center;
+  padding: 0 60px;
+}
+.nav-logo {
+  font-family: var(--font-heading); font-size: 24px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--white);
+}
+.nav-links {
+  display: flex; gap: 40px; list-style: none;
+  margin-left: 80px;
+}
+.nav-links a {
+  font-family: var(--font-heading); font-size: 14px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--white);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--yellow); }
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 30px; color: #fff; }
+.nav-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+/* ══════════════════════════════
+   HERO
+   ══════════════════════════════ */
+.hero {
+  position: relative; height: 100vh; min-height: 700px;
+  background: var(--dark); display: flex; align-items: center; overflow: hidden;
+}
+.hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  /* Removed filters as requested */
+}
+.hero-content {
+  position: relative; z-index: 5; width: 100%; max-width: var(--container-max);
+  margin: 0 auto; padding: 0 20px;
+}
+.hero-eyebrow {
+  font-family: var(--font-heading); font-size: 16px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 4px; color: var(--yellow);
+  margin-bottom: 24px; display: block;
+}
+.hero-title {
+  font-family: var(--font-heading); font-size: clamp(4rem, 10vw, 6rem);
+  font-weight: 800; text-transform: uppercase; color: #fff;
+  line-height: 0.85; margin-bottom: 32px;
+}
+.hero-desc {
+  font-size: 20px; color: #fff;
+  max-width: 600px; line-height: 1.4; margin-bottom: 48px; font-weight: 400;
+}
+.btn {
+  padding: 20px 48px; font-family: var(--font-heading); font-size: 15px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+  transition: all .3s ease; display: inline-block;
+}
+.btn-primary { background: var(--yellow); color: #000; }
+.btn-primary:hover { background: #fff; }
+
+/* ══════════════════════════════
+   EXPERIENCE GRID
+   ══════════════════════════════ */
+.experience-sec {
+  padding: var(--section-pad) 0; background: #000; color: #fff;
+}
+.sec-header {
+  max-width: var(--container-max); margin: 0 auto 80px; padding: 0 20px;
+}
+.sec-title {
+  font-family: var(--font-heading); font-size: 48px; font-weight: 700;
+  text-transform: uppercase; line-height: 1;
+}
+
+.exp-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: #333; /* For grid lines if needed */
+  max-width: 1440px; margin: 0 auto;
+}
+.exp-card {
+  position: relative; height: 600px; overflow: hidden;
+  background: #111;
+}
+.exp-img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.exp-card:hover .exp-img { transform: scale(1.05); }
+.exp-label {
+  position: absolute; bottom: 40px; left: 40px;
+  font-family: var(--font-heading); font-size: 24px; font-weight: 700;
+  color: var(--yellow); text-transform: uppercase;
+}
+.exp-btn {
+  position: absolute; bottom: 40px; right: 40px;
+  width: 40px; height: 40px; border: 1px solid var(--yellow);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--yellow); font-size: 20px;
+}
+
+/* ══════════════════════════════
+   PRODUCT LINES
+   ══════════════════════════════ */
+.lines-sec {
+  background: var(--bg-light); padding: var(--section-pad) 0;
+}
+.line-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+  max-width: var(--container-max); margin: 0 auto; padding: 0 20px;
+}
+.line-card {
+  background: #fff; padding: 50px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  border: 1px solid var(--border); transition: .3s;
+}
+.line-card:hover { border-color: #000; }
+.line-img {
+  width: 100%; height: 250px; object-fit: contain; margin-bottom: 40px;
+}
+.line-name {
+  font-family: var(--font-heading); font-size: 32px; font-weight: 700;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.line-tag {
+  font-size: 15px; color: var(--muted); margin-bottom: 32px; line-height: 1.6;
+}
+.line-link {
+  font-family: var(--font-heading); font-size: 14px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; color: #000;
+  border-bottom: 2px solid #000; padding-bottom: 4px;
+}
+
+/* ══════════════════════════════
+   FOOTER
+   ══════════════════════════════ */
+footer {
+  background: #000; color: #fff; padding: 100px 60px 60px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 80px;
+  max-width: var(--container-max); margin: 0 auto 80px;
+}
+.footer-logo {
+  font-family: var(--font-heading); font-size: 28px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px;
+}
+.footer-col h4 {
+  font-family: var(--font-heading); font-size: 14px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 32px; color: var(--yellow);
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 16px; }
+.footer-links a { color: #888; font-size: 14px; }
+.footer-links a:hover { color: #fff; }
+
+.footer-bottom {
+  max-width: var(--container-max); margin: 0 auto; padding-top: 40px;
+  border-top: 1px solid #333;
+  display: flex; justify-content: space-between; align-items: center;
+  color: #555; font-size: 12px;
+}
+
+/* ══════════════════════════════
+   STATS STRIP
+   ══════════════════════════════ */
+.stats-sec {
+  background: var(--yellow); padding: 60px 20px;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  max-width: var(--container-max); margin: 0 auto; gap: 40px;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-heading); font-size: 64px; font-weight: 800;
+  color: #000; line-height: 1; display: block;
+}
+.stat-label {
+  font-family: var(--font-heading); font-size: 14px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; color: #000; margin-top: 8px;
+}
+
+/* ══════════════════════════════
+   SPLIT SECTION
+   ══════════════════════════════ */
+.split-sec {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 600px;
+}
+.split-sec.reverse { direction: rtl; }
+.split-sec.reverse > * { direction: ltr; }
+.split-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.split-content {
+  background: #000; color: #fff;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 60px;
+}
+.split-content.light { background: var(--bg-light); color: #000; }
+.split-eyebrow {
+  font-family: var(--font-heading); font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 4px; color: var(--yellow);
+  margin-bottom: 20px; display: block;
+}
+.split-content.light .split-eyebrow { color: #888; }
+.split-h2 {
+  font-family: var(--font-heading); font-size: 48px; font-weight: 800;
+  text-transform: uppercase; line-height: 0.9; margin-bottom: 24px;
+}
+.split-p {
+  font-size: 17px; line-height: 1.7; opacity: 0.8; margin-bottom: 40px;
+  max-width: 480px;
+}
+.split-link {
+  font-family: var(--font-heading); font-size: 14px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--yellow); border-bottom: 1px solid var(--yellow);
+  padding-bottom: 4px; width: fit-content;
+}
+.split-content.light .split-link { color: #000; border-color: #000; }
+
+/* ══════════════════════════════
+   TECH / ECOSYSTEM SECTION
+   ══════════════════════════════ */
+.tech-sec {
+  background: #111; color: #fff; padding: var(--section-pad) 0;
+}
+.tech-inner {
+  max-width: var(--container-max); margin: 0 auto; padding: 0 20px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.tech-img { width: 100%; height: 500px; object-fit: contain; }
+.tech-content {}
+.tech-features { list-style: none; margin-top: 48px; }
+.tech-features li {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 24px 0; border-bottom: 1px solid #333;
+}
+.tech-icon {
+  width: 48px; height: 48px; background: var(--yellow);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 20px;
+}
+.tech-feat-title {
+  font-family: var(--font-heading); font-size: 20px; font-weight: 700;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.tech-feat-desc { font-size: 14px; color: #888; line-height: 1.6; }
+
+/* ══════════════════════════════
+   SERVICES SECTION
+   ══════════════════════════════ */
+.services-sec {
+  background: var(--bg-light); padding: var(--section-pad) 0;
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  max-width: 1440px; margin: 40px auto 0;
+}
+.service-card {
+  background: #fff; padding: 50px 40px;
+  border: 1px solid var(--border); transition: .3s;
+}
+.service-card:hover { border-color: #000; }
+.service-num {
+  font-family: var(--font-heading); font-size: 72px; font-weight: 800;
+  color: #f0f0f0; line-height: 1; margin-bottom: 24px; display: block;
+}
+.service-title {
+  font-family: var(--font-heading); font-size: 28px; font-weight: 700;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.service-desc { font-size: 15px; color: #666; line-height: 1.7; }
+
+/* ══════════════════════════════
+   CTA BANNER
+   ══════════════════════════════ */
+.cta-sec {
+  position: relative; overflow: hidden;
+  min-height: 500px; display: flex; align-items: center;
+  background: #000;
+}
+.cta-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.3;
+}
+.cta-inner {
+  position: relative; z-index: 2;
+  max-width: var(--container-max); margin: 0 auto; padding: 0 20px;
+  text-align: center; color: #fff;
+}
+.cta-title {
+  font-family: var(--font-heading); font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 800; text-transform: uppercase; line-height: 0.9;
+  margin-bottom: 32px;
+}
+.cta-sub {
+  font-size: 18px; color: rgba(255,255,255,0.7);
+  max-width: 600px; margin: 0 auto 48px; line-height: 1.5;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════ */
+@media (max-width: 1024px) {
+  .exp-grid { grid-template-columns: 1fr 1fr; }
+  .line-grid { grid-template-columns: 1fr 1fr; }
+  .split-sec { grid-template-columns: 1fr; min-height: auto; }
+  .split-sec.reverse { direction: ltr; }
+  .split-img { height: 400px; }
+  .tech-inner { grid-template-columns: 1fr; }
+  .tech-img { height: 300px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .line-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 40px; }
+  .hero-title { font-size: 3.5rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .split-content { padding: 60px 30px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-logo">Jaguar</span>
+  <ul class="nav-links">
+    <li><a href="shop-cardio.html">Cardio</a></li>
+    <li><a href="#" class="active">Pin Loaded</a></li>
+    <li><a href="#">Plate Loaded</a></li>
+    <li><a href="#">Multi-Gyms</a></li>
+    <li><a href="#">Technology</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-icon"><svg viewBox="0 0 24 24" stroke="white"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg></button>
+    <button class="nav-icon"><svg viewBox="0 0 24 24" stroke="white"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <img src="../jaguar_pin_loaded_hero.png" alt="Jaguar Strength" class="hero-img">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Jaguar Strength</span>
+    <h1 class="hero-title">PRECISION<br>STRENGTH</h1>
+    <p class="hero-desc">The Jaguar Pin Loaded series combines pure biomechanics with ultimate comfort. Designed for precision, built for performance.</p>
+    <div class="hero-cta">
+      <a href="#" class="btn btn-primary">Discover the Collection</a>
+    </div>
+  </div>
+</section>
+
+<section class="experience-sec">
+  <div class="sec-header">
+    <h2 class="sec-title">TRAINING EXPERIENCES</h2>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <img src="../jaguar_industry_gym.png" class="exp-img" alt="Commercial Gym">
+      <div class="exp-label">COMMERCIAL GYM</div>
+      <a href="#" class="exp-btn">></a>
+    </div>
+    <div class="exp-card">
+      <img src="../jaguar_industry_hotel.png" class="exp-img" alt="Hospitality">
+      <div class="exp-label">HOSPITALITY</div>
+      <a href="#" class="exp-btn">></a>
+    </div>
+    <div class="exp-card">
+      <img src="../jaguar_industry_medical.png" class="exp-img" alt="Medical">
+      <div class="exp-label">HEALTH & REHAB</div>
+      <a href="#" class="exp-btn">></a>
+    </div>
+  </div>
+</section>
+
+<section class="lines-sec">
+  <div class="sec-header">
+    <h2 class="sec-title">PRODUCT LINES</h2>
+  </div>
+  <div class="line-grid">
+    <div class="line-card">
+      <img src="../jaguar_athletic_trainer.png" class="line-img" alt="Selection 900">
+      <h3 class="line-name">Selection 900</h3>
+      <p class="line-tag">The gold standard in pin-loaded strength training. Refined aesthetics meet ergonomic perfection.</p>
+      <a href="#" class="line-link">Explore Line</a>
+    </div>
+    <div class="line-card">
+      <img src="../jaguar_designer_fitness.png" class="line-img" alt="Biostrength">
+      <h3 class="line-name">Biostrength</h3>
+      <p class="line-tag">AI-driven strength training that adapts to you in real-time. The future of resistance.</p>
+      <a href="#" class="line-link">Explore Future</a>
+    </div>
+    <div class="line-card">
+      <img src="../jaguar_luxury_bike.png" class="line-img" alt="Element+">
+      <h3 class="line-name">Element+</h3>
+      <p class="line-tag">Compact design without compromising on power. Ideal for premium hospitality spaces.</p>
+      <a href="#" class="line-link">Explore Line</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="stats-sec">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-num">40+</span>
+      <span class="stat-label">Years of Innovation</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100+</span>
+      <span class="stat-label">Products in Range</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">135</span>
+      <span class="stat-label">Countries Served</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">30K+</span>
+      <span class="stat-label">Gyms Equipped</span>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT: BIOMECHANICS -->
+<section class="split-sec">
+  <img src="../jaguar_pin_loaded_hero.png" alt="Biomechanics" class="split-img">
+  <div class="split-content">
+    <span class="split-eyebrow">Engineering Excellence</span>
+    <h2 class="split-h2">PERFECT<br>BIOMECHANICS</h2>
+    <p class="split-p">Every Jaguar machine follows the natural physiological arc of human movement. Designed with sports scientists, engineered for maximum muscle activation with zero joint compromise.</p>
+    <a href="#" class="split-link">Our Technology</a>
+  </div>
+</section>
+
+<!-- SPLIT: AESTHETICS (reversed) -->
+<section class="split-sec reverse">
+  <img src="../jaguar_designer_fitness.png" alt="Design" class="split-img">
+  <div class="split-content light">
+    <span class="split-eyebrow">Premium Design</span>
+    <h2 class="split-h2">BUILT FOR<br>YOUR SPACE</h2>
+    <p class="split-p">Choose from 12 frame colors, premium upholstery options, and custom branding packages. Jaguar machines are designed to elevate the aesthetic of any premium facility.</p>
+    <a href="#" class="split-link">View Configurations</a>
+  </div>
+</section>
+
+<!-- TECHNOLOGY SECTION -->
+<section class="tech-sec">
+  <div class="tech-inner">
+    <img src="../jaguar_elite_treadmill.png" alt="Technology" class="tech-img">
+    <div class="tech-content">
+      <span class="split-eyebrow" style="color:var(--yellow)">Connected Ecosystem</span>
+      <h2 class="split-h2">SMART<br>STRENGTH</h2>
+      <p class="split-p" style="opacity:.7">Integrate the Jaguar digital platform to unlock real-time performance analytics, rep counting, and automated progression for every member.</p>
+      <ul class="tech-features">
+        <li>
+          <div class="tech-icon">⚡</div>
+          <div>
+            <div class="tech-feat-title">Auto Rep Counter</div>
+            <div class="tech-feat-desc">Detects and counts reps automatically via integrated sensors.</div>
+          </div>
+        </li>
+        <li>
+          <div class="tech-icon">📊</div>
+          <div>
+            <div class="tech-feat-title">Performance Dashboard</div>
+            <div class="tech-feat-desc">Track volume, intensity and muscle activation across every session.</div>
+          </div>
+        </li>
+        <li>
+          <div class="tech-icon">🎯</div>
+          <div>
+            <div class="tech-feat-title">Adaptive Programming</div>
+            <div class="tech-feat-desc">AI-driven programs that adjust based on real-time performance data.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services-sec">
+  <div class="sec-header" style="padding:0 20px">
+    <h2 class="sec-title">OUR SERVICES</h2>
+    <p style="margin-top:20px;color:#666;font-size:17px;max-width:600px">End-to-end support from space planning to ongoing maintenance, ensuring your facility runs at its peak.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <h3 class="service-title">Space Planning</h3>
+      <p class="service-desc">Our interior design team creates optimised gym floor plans that maximise member experience and equipment utilisation.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <h3 class="service-title">Installation & Setup</h3>
+      <p class="service-desc">Professional installation by certified Jaguar technicians. Full commissioning and staff training included.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <h3 class="service-title">Maintenance Plans</h3>
+      <p class="service-desc">Comprehensive service plans with guaranteed response times to keep your equipment performing at its best.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <h3 class="service-title">Digital Integration</h3>
+      <p class="service-desc">Connect your equipment to the Jaguar platform for member engagement, usage analytics and automated reporting.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <h3 class="service-title">Finance Solutions</h3>
+      <p class="service-desc">Flexible leasing and finance options to help you equip your facility without the capital outlay.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <h3 class="service-title">Education & Training</h3>
+      <p class="service-desc">Ongoing staff education through the Jaguar Academy, including biomechanics, programming and customer experience.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-sec">
+  <img src="../jaguar_cardio_hero.png" alt="CTA" class="cta-bg">
+  <div class="cta-inner">
+    <h2 class="cta-title">READY TO<br>ELEVATE YOUR GYM?</h2>
+    <p class="cta-sub">Speak to a Jaguar specialist and discover how our strength equipment can transform your facility and your members' results.</p>
+    <a href="#" class="btn btn-primary" style="margin-right:20px">Request a Consultation</a>
+    <a href="#" class="btn" style="border:1px solid #fff;color:#fff">Download Catalogue</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Jaguar</div>
+      <p style="color: #888; font-size: 14px; max-width: 300px;">Elevating human performance through design-led innovation. Founded on the pursuit of excellence.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul class="footer-links">
+        <li><a href="#">Selection 900</a></li>
+        <li><a href="#">Biostrength</a></li>
+        <li><a href="#">Pure Strength</a></li>
+        <li><a href="#">Skill Line</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul class="footer-links">
+        <li><a href="#">Product Manuals</a></li>
+        <li><a href="#">Service Request</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#">About Jaguar</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Showrooms</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Jaguar Fitness. All rights reserved.</p>
+    <div style="display: flex; gap: 20px;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

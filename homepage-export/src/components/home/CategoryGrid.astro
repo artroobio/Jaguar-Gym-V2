@@ -1,0 +1,182 @@
+---
+---
+
+<section id="jaguar-section-4">
+    <h2 class="j-sec-title">Products by Category</h2>
+
+    <div class="j-grid-container">
+
+        <a href="/treadmill" class="j-cat-card">
+            <img src="https://ik.imagekit.io/artroobeo/jaguar+trendmill.webp?updatedAt=1770894547335"
+                class="j-cat-img" alt="Treadmills">
+            <div class="j-cat-overlay">
+                <div class="j-text-wrapper"><span class="j-cat-text">Treadmills</span></div>
+                <span class="j-cat-line"></span>
+            </div>
+        </a>
+
+        <a href="/bikes" class="j-cat-card">
+            <img src="https://ik.imagekit.io/artroobeo/1234.jpg?updatedAt=1770903430204"
+                class="j-cat-img" alt="Bikes">
+            <div class="j-cat-overlay">
+                <div class="j-text-wrapper"><span class="j-cat-text">Bikes</span></div>
+                <span class="j-cat-line"></span>
+            </div>
+        </a>
+
+        <a href="/ellipticals" class="j-cat-card">
+            <img src="https://ik.imagekit.io/artroobeo/crosstrainer.webp?updatedAt=1770905884173"
+                class="j-cat-img" alt="Ellipticals">
+            <div class="j-cat-overlay">
+                <div class="j-text-wrapper"><span class="j-cat-text">Ellipticals</span></div>
+                <span class="j-cat-line"></span>
+            </div>
+        </a>
+
+        <a href="/pin-loaded/chest" class="j-cat-card">
+            <img src="https://ik.imagekit.io/artroobeo/036A3085.png"
+                class="j-cat-img" alt="Pin Loaded">
+            <div class="j-cat-overlay">
+                <div class="j-text-wrapper"><span class="j-cat-text">Pin Loaded</span></div>
+                <span class="j-cat-line"></span>
+            </div>
+        </a>
+
+        <a href="/benches" class="j-cat-card">
+            <img src="https://ik.imagekit.io/artroobeo/bench.png?updatedAt=1771050300557"
+                class="j-cat-img" alt="Benches">
+            <div class="j-cat-overlay">
+                <div class="j-text-wrapper"><span class="j-cat-text">Benches</span></div>
+                <span class="j-cat-line"></span>
+            </div>
+        </a>
+
+        <a href="/smith-machine" class="j-cat-card">
+            <img src="https://ik.imagekit.io/artroobeo/smith%20machine.png?updatedAt=1771049267023"
+                class="j-cat-img" alt="Smith Machine">
+            <div class="j-cat-overlay">
+                <div class="j-text-wrapper"><span class="j-cat-text">Smith Machine</span></div>
+                <span class="j-cat-line"></span>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    
+    window.addEventListener("load", () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- Enhanced Title Animation with 3D Effect ---
+        const title = document.querySelector(".j-sec-title");
+        if (title) {
+            const textContent = title.innerText;
+            title.innerHTML = '';
+            textContent.split('').forEach(char => {
+                const span = document.createElement('span');
+                span.classList.add('char');
+                span.innerText = char;
+                if (char === ' ') span.style.width = '0.3em';
+                title.appendChild(span);
+            });
+            
+            // Refresh ScrollTrigger to ensure correct positions after DOM manipulation
+            ScrollTrigger.refresh();
+
+            gsap.from(".j-sec-title .char", {
+                scrollTrigger: {
+                    trigger: ".j-sec-title",
+                    start: "top 85%",
+                },
+                y: 50,
+                opacity: 0,
+                scale: 0.5,
+                color: "#e56735",
+                stagger: {
+                    each: 0.05,
+                    from: "start",
+                },
+                duration: 0.8,
+                ease: "elastic.out(1, 0.5)"
+            });
+        }
+
+        // --- Dramatic Card Entrance with 3D Transforms ---
+        gsap.set(".j-cat-card", { 
+            y: 150, 
+            opacity: 0, 
+            scale: 0.7,
+            rotateX: -15,
+            rotateY: 10,
+            transformPerspective: 1000
+        });
+
+        gsap.to(".j-cat-card", {
+            scrollTrigger: {
+                trigger: ".j-grid-container",
+                start: "top 75%",
+            },
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            rotateX: 0,
+            rotateY: 0,
+            duration: 1.2,
+            stagger: {
+                amount: 0.8,
+                grid: [2, 3],
+                from: "start",
+                ease: "power2.out"
+            },
+            ease: "power3.out"
+        });
+
+        // --- Enhanced Hover Effects with Premium Feel ---
+        const cards = document.querySelectorAll(".j-cat-card");
+        cards.forEach(card => {
+            const img = card.querySelector(".j-cat-img");
+            const text = card.querySelector(".j-cat-text");
+            const line = card.querySelector(".j-cat-line");
+            const overlay = card.querySelector(".j-cat-overlay");
+
+            // Create hover timeline
+            const tl = gsap.timeline({ paused: true });
+
+            tl.to(img, { 
+                scale: 1.15, 
+                rotation: 2,
+                duration: 0.7, 
+                ease: "power2.out" 
+            }, 0)
+            .to(card, {
+                y: -10,
+                boxShadow: "0 25px 50px rgba(229, 103, 53, 0.3)",
+                duration: 0.5,
+                ease: "power2.out"
+            }, 0)
+            .to(text, { 
+                y: -10, 
+                color: "#e56735",
+                scale: 1.05,
+                duration: 0.4, 
+                ease: "back.out(2)" 
+            }, 0)
+            .to(line, { 
+                width: "100%", 
+                backgroundColor: "#e56735",
+                duration: 0.6, 
+                ease: "power3.out" 
+            }, 0.1)
+            .to(overlay, { 
+                background: "linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(229, 103, 53,0.15) 100%)", 
+                duration: 0.5 
+            }, 0);
+
+            card.addEventListener("mouseenter", () => tl.play());
+            card.addEventListener("mouseleave", () => tl.reverse());
+        });
+    });
+</script>

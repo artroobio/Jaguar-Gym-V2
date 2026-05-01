@@ -1,0 +1,269 @@
+---
+const awards = [
+  { name: 'Red Dot Design', count: 14, icon: '🔴' },
+  { name: 'ADI Design', count: 18, icon: '📐' },
+  { name: 'iF Design', count: 7, icon: '⬛' },
+  { name: 'Good Design', count: 7, icon: '🏆' },
+];
+---
+
+<section class="design-excellence">
+  <div class="container">
+    
+    <!-- BENTO GRID SECTION -->
+    <div class="bento-grid">
+      
+      <!-- ITEM 1: MAIN TEXT -->
+      <div class="bento-item text-item">
+        <h2 class="phil-title">SHAPING THE<br />FUTURE OF FITNESS</h2>
+        <p class="phil-desc">
+          Italian elegance meets cutting-edge technology. We create wellness experiences that are uniquely yours, combining precision engineering with soul-stirring design.
+        </p>
+        <a href="/design" class="phil-link">
+          <span>OUR DESIGN PHILOSOPHY</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+
+      <!-- ITEM 2: BIKE DETAIL -->
+      <div class="bento-item img-item-1">
+        <img src="/jaguar_designer_fitness.png" alt="Jaguar Design" class="bento-img" />
+        <div class="bento-badge">CRAFTSMANSHIP</div>
+      </div>
+
+      <!-- ITEM 3: ATHLETE -->
+      <div class="bento-item img-item-2">
+        <img src="/jaguar_athletic_trainer.png" alt="Athlete" class="bento-img" />
+        <div class="bento-badge">PERFORMANCE</div>
+      </div>
+
+      <!-- ITEM 4: TREADMILL WIDE -->
+      <div class="bento-item img-item-3">
+        <img src="/jaguar_elite_treadmill.png" alt="Elite Treadmill" class="bento-img" />
+        <div class="bento-badge">INNOVATION</div>
+      </div>
+
+    </div>
+
+    {/* Part B: Awards Grid */}
+    <div class="awards-wrapper">
+      <div class="awards-header">
+        <p class="awards-tag">CELEBRATING QUALITY AND INNOVATION</p>
+        <h3 class="awards-title">50+ AWARDED PRODUCTS SINCE 2004</h3>
+      </div>
+
+      <div class="awards-grid">
+        {awards.map(award => (
+          <div class="award-card">
+            <div class="award-icon">{award.icon}</div>
+            <div class="award-info">
+              <span class="award-count">{award.count}</span>
+              <span class="award-name">{award.name}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .design-excellence {
+    background-color: #0a0a0a;
+    color: var(--white);
+    padding: 80px 0;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(2, 400px);
+    gap: 20px;
+    margin-bottom: 80px;
+  }
+
+  .bento-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #111;
+  }
+
+  /* TEXT ITEM: Top Left (7 columns) */
+  .text-item {
+    grid-column: span 7;
+    grid-row: span 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .phil-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    margin-bottom: 24px;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+
+  .phil-desc {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 40px;
+    max-width: 500px;
+  }
+
+  .phil-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #f8d748;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    transition: 0.3s;
+  }
+  .phil-link:hover { color: #fff; }
+
+  /* IMAGE ITEMS */
+  .img-item-1 { grid-column: span 5; grid-row: span 1; } /* Top Right */
+  .img-item-2 { grid-column: span 4; grid-row: span 1; } /* Bottom Left */
+  .img-item-3 { grid-column: span 8; grid-row: span 1; } /* Bottom Right Wide */
+
+  .bento-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+  .bento-item:hover .bento-img {
+    transform: scale(1.05);
+  }
+
+  .bento-badge {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    padding: 6px 16px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* Awards Part */
+  .awards-wrapper {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 80px;
+  }
+
+  .awards-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .awards-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    color: #f8d748;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .awards-title {
+    font-size: clamp(1.5rem, 4vw, 2.8rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .award-card {
+    background-color: rgba(255,255,255,0.03);
+    padding: 40px 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    border: 1px solid rgba(255,255,255,0.02);
+    transition: 0.3s;
+  }
+  .award-card:hover {
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-5px);
+  }
+
+  .award-icon { font-size: 2.5rem; }
+  .award-count { font-size: 1.8rem; font-weight: 900; color: #fff; display: block; }
+  .award-name { font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  @media (max-width: 1024px) {
+    .bento-grid {
+      grid-template-columns: repeat(1, 1fr);
+      grid-template-rows: auto;
+    }
+    .text-item, .img-item-1, .img-item-2, .img-item-3 {
+      grid-column: span 1;
+      grid-row: auto;
+      aspect-ratio: 16/9;
+    }
+    .text-item { padding: 40px; aspect-ratio: auto; }
+    .awards-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    .awards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Bento Items Animation
+    gsap.from('.bento-item', {
+      opacity: 0,
+      y: 40,
+      duration: 1,
+      stagger: 0.15,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.bento-grid',
+        start: 'top 80%',
+      }
+    });
+
+    // Awards Stagger
+    gsap.from('.award-card', {
+      opacity: 0,
+      scale: 0.9,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: 'back.out(1.7)',
+      scrollTrigger: {
+        trigger: '.awards-grid',
+        start: 'top 85%',
+      }
+    });
+  });
+</script>

@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaguar Fitness - Bench Series</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-body: #0a0a0a;
+            --bg-card: rgba(20, 20, 20, 0.7);
+            --accent-orange: #f27f3d;
+            --accent-glow: rgba(242, 127, 61, 0.6);
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+            --font-heading: 'Oswald', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+            --transition-speed: 0.8s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body); 
+            font-family: var(--font-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* --- FIXED BACKGROUND LAYER --- */
+        .bg-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.6)), 
+                url('https://ik.imagekit.io/artroobeo/bench.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            pointer-events: none;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero-tagline {
+            color: var(--accent-orange);
+            font-family: var(--font-heading);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(3rem, 10vw, 6rem);
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 0.2s forwards;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .hero-title span {
+            color: var(--accent-orange);
+            -webkit-text-stroke: 1px var(--accent-orange);
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-cta {
+            padding: 18px 45px;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+            border: 2px solid var(--accent-orange);
+            color: #fff;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 0.4s forwards;
+            text-decoration: none;
+        }
+
+        .hero-cta:hover {
+            background: var(--accent-orange);
+            box-shadow: 0 0 30px var(--accent-glow);
+            color: #000;
+        }
+
+        /* --- CAROUSEL SECTION --- */
+        .carousel-container {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.4) 100%);
+        }
+
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 0;
+            pointer-events: none;
+            z-index: 2000;
+            position: absolute;
+            top: -110px; 
+            left: 0;
+            transform: translateZ(600px);
+        }
+
+        h1 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            text-shadow: 0 10px 40px rgba(0,0,0,1);
+            margin: 0;
+        }
+
+        .accent { color: var(--accent-orange); }
+
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            perspective: 2000px; 
+            perspective-origin: center 40%;
+        }
+
+        .carousel-stage {
+            width: 100%;
+            height: 70%; 
+            position: relative;
+            transform-style: preserve-3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .carousel-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform var(--transition-speed) cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* THE CARD */
+        .card {
+            position: absolute;
+            width: 420px; 
+            height: 520px;
+            left: 50%;
+            top: 50%;
+            margin-left: -210px;
+            margin-top: -260px;
+            background: var(--bg-card);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backface-visibility: visible; 
+            transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s, background 0.6s;
+        }
+
+        .card img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+            pointer-events: none;
+            filter: brightness(0.6) grayscale(0.5); 
+            transition: filter 0.6s, transform 0.6s;
+            z-index: 5;
+        }
+
+        /* Active Card Styling */
+        .card.active {
+            border-color: var(--accent-orange);
+            background: radial-gradient(circle at center, rgba(242, 127, 61, 0.45) 0%, rgba(20, 20, 20, 0.9) 80%);
+            box-shadow: 
+                0 0 50px rgba(242, 127, 61, 0.3),
+                inset 0 0 30px rgba(242, 127, 61, 0.15);
+            z-index: 50;
+            animation: pulseAura 2s infinite ease-in-out; 
+        }
+
+        .card.active .scan-line {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            border: 2.5px solid transparent;
+            border-radius: 12px;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask-composite: xor;
+            pointer-events: none;
+        }
+
+        .card.active .scan-line::before {
+            content: "";
+            position: absolute;
+            width: 200px; 
+            height: 200px;
+            background: var(--accent-orange);
+            filter: blur(30px); 
+            animation: scanRotate 3.5s linear infinite; 
+        }
+
+        .card.active img {
+            filter: brightness(1.1) grayscale(0) drop-shadow(0 0 45px rgba(242, 127, 61, 1));
+            transform: scale(1.08);
+        }
+
+        /* HUD PANEL STYLING */
+        .hud-panel {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%; 
+            min-height: 220px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 2px solid var(--accent-orange);
+            box-shadow: 0 -20px 60px rgba(0,0,0,0.8);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .hud-panel.hidden {
+            transform: translateY(100%);
+        }
+
+        .hud-section {
+            padding: 10px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hud-left {
+            flex: 0 0 25%;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hud-title {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: #fff;
+            margin: 0;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .hud-subtitle {
+            color: var(--accent-orange);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .hud-center {
+            flex: 1;
+            padding: 0 50px;
+        }
+
+        .hud-desc {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            max-width: 750px;
+        }
+
+        .hud-right {
+            flex: 0 0 35%;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+        }
+
+        .spec-item {
+            display: flex;
+            flex-direction: column;
+            border-left: 2px solid var(--accent-orange);
+            padding-left: 15px;
+            background: rgba(255,255,255,0.02);
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        .spec-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .spec-value {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        /* --- CONTROLS --- */
+        .nav-btn {
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            width: 55px;
+            height: 55px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            border: 2px solid rgba(242, 127, 61, 0.6);
+            cursor: pointer;
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: arrowPulse 2s infinite ease-in-out; 
+        }
+
+        @keyframes arrowPulse {
+            0% { box-shadow: 0 0 10px rgba(242, 127, 61, 0.3); border-color: rgba(242, 127, 61, 0.4); transform: translateY(-50%) scale(1); }
+            50% { box-shadow: 0 0 35px rgba(242, 127, 61, 1); border-color: rgba(242, 127, 61, 1); transform: translateY(-50%) scale(1.1); }
+            100% { box-shadow: 0 0 10px rgba(242, 127, 61, 0.3); border-color: rgba(242, 127, 61, 0.4); transform: translateY(-50%) scale(1); }
+        }
+
+        .nav-btn:hover { 
+            background: var(--accent-orange); 
+            border-color: var(--accent-orange); 
+            transform: translateY(-50%) scale(1.2); 
+            color: #000;
+            animation: none;
+        }
+        
+        .nav-prev { left: 40px; }
+        .nav-next { right: 40px; }
+
+        /* --- BLUEPRINT SECTION --- */
+        .blueprint-section {
+            background-color: #ffffff;
+            color: #000000;
+            padding: 120px 5%;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .blueprint-content {
+            flex: 1;
+            min-width: 350px;
+            max-width: 600px;
+        }
+
+        .bp-tag {
+            color: var(--accent-orange);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .bp-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 30px;
+        }
+
+        .bp-desc {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 50px;
+        }
+
+        .bp-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .bp-feature-item h4 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            border-bottom: 2px solid var(--accent-orange);
+            display: inline-block;
+        }
+
+        .bp-feature-item p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .blueprint-visual {
+            flex: 1;
+            min-width: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .bp-svg {
+            max-width: 100%;
+            height: auto;
+            stroke: #000;
+            stroke-width: 0.5;
+            fill: none;
+            opacity: 0.7;
+        }
+
+        /* --- FEATURE BREAKDOWN SECTION --- */
+        .feature-breakdown {
+            background-color: #050505;
+            color: #ffffff;
+            padding: 100px 5%;
+            text-align: center;
+            position: relative;
+            z-index: 11;
+        }
+
+        .section-header {
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-header span {
+            color: var(--accent-orange);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .feature-box {
+            background: #111;
+            padding: 50px 30px;
+            border: 1px solid #222;
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent-orange);
+            background: #151515;
+        }
+
+        .icon-circle {
+            width: 90px;
+            height: 90px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-box:hover .icon-circle {
+            background: var(--accent-orange);
+            border-color: var(--accent-orange);
+        }
+
+        .icon-circle svg {
+            width: 40px;
+            height: 40px;
+            stroke: #fff;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .feature-box h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .feature-box p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scanRotate {
+            0% { transform: translate(-100px, -100px) rotate(0deg); }
+            25% { transform: translate(420px, -100px) rotate(90deg); }
+            50% { transform: translate(420px, 520px) rotate(180deg); }
+            75% { transform: translate(-100px, 520px) rotate(270deg); }
+            100% { transform: translate(-100px, -100px) rotate(360deg); }
+        }
+
+        @keyframes pulseAura {
+            0% { border-color: var(--accent-orange); }
+            50% { border-color: #fff; }
+            100% { border-color: var(--accent-orange); }
+        }
+
+        @media (max-width: 900px) {
+            .hero-title { font-size: 3.5rem; }
+            .card { width: 280px; height: 350px; margin-left: -140px; margin-top: -175px; }
+            .hud-panel { height: 50%; flex-direction: column; overflow-y: auto; align-items: flex-start; padding: 20px; }
+            .hud-section { width: 100%; border: none; padding: 10px 0; }
+            .hud-left { border-bottom: 1px solid rgba(255,255,255,0.1); }
+            .nav-btn { top: 35%; }
+            .blueprint-section { flex-direction: column; text-align: center; }
+            .blueprint-visual { min-width: 100%; order: -1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-fixed"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <span class="hero-tagline">Pro-Grade Upper Body Support</span>
+        <h2 class="hero-title">STRENGTH AT EVERY<br><span>ANGLE</span></h2>
+        <a href="#series" class="hero-cta">Explore Bench Series</a>
+    </section>
+
+    <!-- CAROUSEL SECTION -->
+    <div class="carousel-container" id="series">
+        <header>
+            <h1>Jaguar <span class="accent">Fitness</span></h1>
+        </header>
+
+        <main>
+            <button class="nav-btn nav-prev" onclick="rotateCarousel(-1)" aria-label="Previous">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button class="nav-btn nav-next" onclick="rotateCarousel(1)" aria-label="Next">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+
+            <div class="carousel-stage">
+                <div class="carousel-track" id="track"></div>
+            </div>
+
+            <div class="hud-panel visible" id="info-panel">
+                <div class="hud-section hud-left">
+                    <h2 class="hud-title" id="p-title">---</h2>
+                    <span class="hud-subtitle" id="p-subtitle">Bench Series</span>
+                </div>
+                
+                <div class="hud-section hud-center">
+                    <p class="hud-desc" id="p-desc">Selecting equipment...</p>
+                </div>
+
+                <div class="hud-section hud-right">
+                    <div class="spec-grid" id="p-specs"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- BLUEPRINT SECTION -->
+    <section class="blueprint-section">
+        <div class="blueprint-content">
+            <span class="bp-tag">Structural Integrity</span>
+            <h3 class="bp-title">ENGINEERED<br>STABILITY</h3>
+            <p class="bp-desc">
+                Jaguar Fitness benches are built with heavy-gauge industrial steel and high-density foam padding. Designed to provide a rock-solid foundation for heavy pressing, our benches feature optimized heights and widths to ensure proper leg drive and scapular retraction.
+            </p>
+            <div class="bp-features">
+                <div class="bp-feature-item">
+                    <h4>Zero-Wobble Base</h4>
+                    <p>Wide-footprint design with rubberized grips ensures the bench stays locked during heavy lifts.</p>
+                </div>
+                <div class="bp-feature-item">
+                    <h4>High-Density Foam</h4>
+                    <p>60mm thick multi-layer padding provides comfort without sacrificing support under load.</p>
+                </div>
+                <div class="bp-feature-item">
+                    <h4>Telescopic Adjust</h4>
+                    <p>Chrome-plated adjustment tubes for smooth, rapid angle changes between sets.</p>
+                </div>
+                <div class="bp-feature-item">
+                    <h4>Bolt-Down Ready</h4>
+                    <p>Pre-drilled holes for permanent floor mounting in high-traffic commercial environments.</p>
+                </div>
+            </div>
+        </div>
+        <div class="blueprint-visual">
+            <svg class="bp-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <rect x="40" y="80" width="120" height="20" rx="2" stroke="var(--accent-orange)" stroke-width="2" />
+                <path d="M50 100 L40 140 M150 100 L160 140" stroke="#000" stroke-width="1.5" />
+                <circle cx="100" cy="100" r="80" stroke-dasharray="10 5" opacity="0.3" />
+                <text x="50" y="160" font-family="Oswald" font-size="8" fill="#000" font-weight="bold">LOAD_CAPACITY: 600KG+</text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- FEATURE BREAKDOWN -->
+    <section class="feature-breakdown">
+        <div class="section-header">
+            <span class="bp-tag">Performance Standards</span>
+            <h2>THE FOUNDATION OF <span>STRENGTH</span></h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6h18M3 12h18M3 18h18"></path>
+                    </svg>
+                </div>
+                <h3>Precision Angles</h3>
+                <p>Laser-cut adjustment notches ensure exact degree placement for target muscle isolation.</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="7" width="20" height="10" rx="2" ry="2"></rect>
+                        <path d="M12 7v10"></path>
+                    </svg>
+                </div>
+                <h3>Industrial Vinyl</h3>
+                <p>Sweat-resistant, anti-microbial double-stitched vinyl designed for 24/7 gym use.</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <h3>Reinforced Steel</h3>
+                <p>11-gauge structural steel frame prevents flexing even under world-class loads.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const baseProducts = [
+            { 
+                id: 1, title: "Olympic Flat Bench", subtitle: "Bench Series", 
+                desc: "The ultimate platform for horizontal pressing. Features integrated plate storage and reinforced J-cups for maximum safety.",
+                specs: [{ label: "Type", val: "Fixed Flat" }, { label: "Steel", val: "11-Gauge" }, { label: "Pad", val: "Wide-Back" }, { label: "Extras", val: "Plate Horns" }],
+                image: "https://ik.imagekit.io/artroobeo/benches/_OLYMPIC+FLAT+BENCH+copy.webp" 
+            },
+            { 
+                id: 2, title: "Utility Bench", subtitle: "Bench Series", 
+                desc: "A compact, heavy-duty flat bench designed for dumbbell work and core movements in tight spaces.",
+                specs: [{ label: "Type", val: "Utility Flat" }, { label: "Mobility", val: "Wheels/Handle" }, { label: "Finish", val: "Powder Coat" }, { label: "Height", val: "Comp Standard" }],
+                image: "https://ik.imagekit.io/artroobeo/benches/UTILITY+BENCH+copy.webp" 
+            },
+            { 
+                id: 3, title: "Super Bench", subtitle: "Bench Series", 
+                desc: "Our most versatile adjustable bench. Transitions from decline to 90-degree upright with a single lever.",
+                specs: [{ label: "Angles", val: "-15 to 90 Deg" }, { label: "Gap", val: "Minimal-Gap" }, { label: "Seat", val: "Adjustable" }, { label: "Logic", val: "Ladder Style" }],
+                image: "https://ik.imagekit.io/artroobeo/benches/SUPER+BENCH+copy.webp" 
+            },
+            { 
+                id: 4, title: "Olympic Incline Bench", subtitle: "Bench Series", 
+                desc: "Target the upper pectorals with precision. Features a fixed 30-degree angle and multi-position bar catches.",
+                specs: [{ label: "Type", val: "Olympic Incline" }, { label: "Catches", val: "Gun Rack" }, { label: "Spotter", val: "Wide Platform" }, { label: "Seat", val: "Pop-Pin" }],
+                image: "https://ik.imagekit.io/artroobeo/benches/OLYMPIC+INCLINE+BENCH+copy%20(1).webp" 
+            },
+            { 
+                id: 5, title: "Work Bench", subtitle: "Bench Series", 
+                desc: "The professional's choice for functional training. Built for heavy impact and extreme longevity.",
+                specs: [{ label: "Type", val: "Fixed Work" }, { label: "Base", val: "Oversized" }, { label: "Vinyl", val: "Double Stitch" }, { label: "Duty", val: "Full Commercial" }],
+                image: "https://ik.imagekit.io/artroobeo/benches/_WORK+BENCH+copy.webp" 
+            }
+        ];
+
+        const products = [...baseProducts];
+        let currentIndex = 0;
+        const track = document.getElementById('track');
+        const infoPanel = document.getElementById('info-panel');
+        const totalItems = products.length;
+        const cardWidth = 420; 
+        const gap = 60; 
+        const radius = Math.round( ((cardWidth + gap) / 2) / Math.tan(Math.PI / totalItems) );
+        const theta = 360 / totalItems; 
+
+        function initCarousel() {
+            if (!track) return;
+            track.innerHTML = '';
+            products.forEach((prod, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.index = index;
+                card.onclick = () => jumpTo(index);
+                const scanLine = document.createElement('div');
+                scanLine.className = 'scan-line';
+                card.appendChild(scanLine);
+                card.style.transform = `rotateY(${theta * index}deg) translateZ(${radius}px)`;
+                const img = document.createElement('img');
+                img.src = prod.image;
+                img.alt = prod.title;
+                img.onerror = () => { img.src = "https://via.placeholder.com/400?text=Bench+Image"; };
+                card.appendChild(img);
+                track.appendChild(card);
+            });
+            updateView();
+            updatePanelContent(); 
+        }
+
+        function updateView() {
+            track.style.transform = `translateZ(-${radius}px) rotateY(${currentIndex * -theta}deg)`;
+            let normalizedIndex = ((currentIndex % totalItems) + totalItems) % totalItems;
+            document.querySelectorAll('.card').forEach(card => {
+                card.classList.toggle('active', parseInt(card.dataset.index) === normalizedIndex);
+            });
+        }
+
+        function rotateCarousel(dir) { currentIndex += dir; updateView(); animatePanelUpdate(); }
+        
+        function jumpTo(idx) { 
+            let cur = ((currentIndex % totalItems) + totalItems) % totalItems;
+            let diff = idx - cur;
+            if (diff > totalItems/2) diff -= totalItems;
+            if (diff < -totalItems/2) diff += totalItems;
+            currentIndex += diff;
+            updateView();
+            animatePanelUpdate();
+        }
+
+        function updatePanelContent() {
+            let idx = ((currentIndex % totalItems) + totalItems) % totalItems;
+            const data = products[idx];
+            document.getElementById('p-title').textContent = data.title;
+            document.getElementById('p-desc').textContent = data.desc;
+            const sc = document.getElementById('p-specs');
+            sc.innerHTML = data.specs.map(s => `<div class="spec-item"><span class="spec-label">${s.label}</span><span class="spec-value">${s.val}</span></div>`).join('');
+        }
+
+        function animatePanelUpdate() {
+            infoPanel.classList.add('hidden');
+            setTimeout(() => { updatePanelContent(); infoPanel.classList.remove('hidden'); }, 400);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') rotateCarousel(-1);
+            if (e.key === 'ArrowRight') rotateCarousel(1);
+        });
+
+        window.onload = initCarousel;
+    </script>
+</body>
+</html>

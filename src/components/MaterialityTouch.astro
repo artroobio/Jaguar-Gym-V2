@@ -1,0 +1,180 @@
+---
+---
+
+<section class="materiality-touch">
+  <div class="container split-layout reverse">
+    <div class="exp-content">
+      <h2 class="exp-title">MATERIALITY & TOUCH</h2>
+      <p class="exp-subtitle">SENSORY DESIGN</p>
+      
+      <div class="exp-feature">
+        <h3 class="feature-name">Hand-Crafted Mastery</h3>
+        <p class="feature-desc">
+          Every touchpoint is considered. From hand-stitched premium leathers to medical-grade upholstery, our materials are selected for their durability and tactile excellence.
+        </p>
+      </div>
+
+      <div class="exp-feature">
+        <h3 class="feature-name">Industrial Elegance</h3>
+        <p class="feature-desc">
+          Brushed aluminum, carbon fiber accents, and matte-finished steel. We use architectural-grade materials that define the modern luxury fitness environment.
+        </p>
+      </div>
+
+      <div class="exp-feature">
+        <h3 class="feature-name">Biomechanical Feedback</h3>
+        <p class="feature-desc">
+          Textures are not just for show. Our grip surfaces and seating contours provide critical tactile feedback, ensuring perfect form and connection with the machine.
+        </p>
+      </div>
+    </div>
+
+    <div class="exp-visual">
+      <div class="visual-wrapper">
+        <img src="/jaguar_recline_detail_1777475697180.png" alt="Sensory Design Detail" class="exp-img" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .materiality-touch {
+    padding: 60px 0;
+    background-color: #000;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .materiality-touch {
+      padding: 100px 0;
+    }
+  }
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .split-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .split-layout {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 80px;
+    }
+    
+    .split-layout.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .exp-visual, .exp-content {
+      flex: 1;
+    }
+  }
+
+  .exp-visual {
+    width: 100%;
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  .visual-wrapper {
+    width: 100%;
+    aspect-ratio: 4/5;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+
+  .exp-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .exp-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .exp-subtitle {
+    font-size: 1rem;
+    color: #f8d748;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  @media (min-width: 1024px) {
+    .exp-title {
+      font-size: 2.5rem;
+    }
+  }
+
+  .exp-feature {
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .feature-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .feature-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.7);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Visual Animation
+  gsap.to('.materiality-touch .exp-visual', {
+    opacity: 1,
+    x: 0,
+    duration: 1.2,
+    scrollTrigger: {
+      trigger: '.materiality-touch',
+      start: 'top 75%',
+    }
+  });
+
+  // Content Staggered Animation
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '.materiality-touch .exp-content',
+      start: 'top 80%',
+    }
+  });
+
+  tl.to('.materiality-touch .exp-title', { opacity: 1, y: 0, duration: 0.8 })
+    .to('.materiality-touch .exp-subtitle', { opacity: 1, y: 0, duration: 0.6 }, '-=0.4')
+    .to('.materiality-touch .exp-feature', { opacity: 1, y: 0, duration: 0.8, stagger: 0.2 }, '-=0.4');
+</script>

@@ -1,0 +1,160 @@
+---
+// Brand Ambassador Section Component
+---
+
+<section id="jaguar-ambassador-section">
+    <div class="j-ambassador-container">
+        <!-- Left Side: Text Content -->
+        <div class="j-ambassador-content">
+            <span class="j-ambassador-label">Brand Ambassador</span>
+            <h2 class="j-ambassador-title">
+                Meet<br>
+                <span class="j-ambassador-name">Kate Austin</span>
+            </h2>
+            <p class="j-ambassador-description">
+                A champion athlete, fitness icon, and the embodiment of excellence. Kate Austin represents the 
+                relentless pursuit of greatness that defines Jaguar Fitness. Her journey from aspiring athlete 
+                to world-class performer mirrors our commitment to empowering human performance.
+            </p>
+            <div class="j-ambassador-stats">
+                <div class="j-stat-item">
+                    <div class="j-stat-number">15+</div>
+                    <div class="j-stat-label">Championships</div>
+                </div>
+                <div class="j-stat-item">
+                    <div class="j-stat-number">20</div>
+                    <div class="j-stat-label">Years Pro</div>
+                </div>
+                <div class="j-stat-item">
+                    <div class="j-stat-number">500K+</div>
+                    <div class="j-stat-label">Community</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Image -->
+        <div class="j-ambassador-image-wrapper">
+            <div class="j-ambassador-image-container">
+                <img src="https://ik.imagekit.io/artroobeo/page_22_3+(2)%20(1).webp" 
+                     alt="Kate Austin - Jaguar Fitness Brand Ambassador" 
+                     class="j-ambassador-image">
+                <div class="j-ambassador-gradient"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Split text into characters for title animation
+        const titleName = document.querySelector(".j-ambassador-name");
+        if (titleName) {
+            const text = titleName.textContent;
+            titleName.innerHTML = text.split('').map(char => 
+                `<span class="char-animate" style="display:inline-block;">${char === ' ' ? '&nbsp;' : char}</span>`
+            ).join('');
+        }
+
+        // Ambassador Section Animations
+        const ambassadorTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: "#jaguar-ambassador-section",
+                start: "top 70%",
+                toggleActions: "play none none reverse"
+            }
+        });
+
+        // Animate elements in sequence
+        ambassadorTl
+            // Badge entrance with scale
+            .from(".j-ambassador-label", {
+                scale: 0.8,
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                ease: "back.out(1.5)"
+            })
+            // "Meet" text
+            .from(".j-ambassador-title", {
+                y: 50,
+                opacity: 0,
+                duration: 0.6,
+                ease: "power3.out"
+            }, "-=0.4")
+            // Character by character for "Kate Austin"
+            .from(".char-animate", {
+                y: 100,
+                opacity: 0,
+                rotationX: -90,
+                transformOrigin: "50% 50%",
+                duration: 0.8,
+                stagger: {
+                    each: 0.03,
+                    from: "start"
+                },
+                ease: "back.out(1.5)"
+            }, "-=0.2")
+            // Glow flash effect on name
+            .to(".j-ambassador-name", {
+                textShadow: "0 0 30px rgba(229, 103, 53, 0.8), 0 0 60px rgba(229, 103, 53, 0.4)",
+                duration: 0.3,
+                yoyo: true,
+                repeat: 1
+            }, "-=0.4")
+            // Description simple fade
+            .from(".j-ambassador-description", {
+                y: 20,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power2.out"
+            }, "-=0.3")
+            // Stats with bounce
+            .from(".j-stat-item", {
+                scale: 0.5,
+                y: 40,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: "back.out(1.7)"
+            }, "-=0.5");
+
+        // Animate image with parallax effect
+        gsap.from(".j-ambassador-image-container", {
+            scrollTrigger: {
+                trigger: "#jaguar-ambassador-section",
+                start: "top 70%"
+            },
+            x: 100,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power3.out"
+        });
+
+        // Image parallax on scroll
+        gsap.to(".j-ambassador-image", {
+            scrollTrigger: {
+                trigger: "#jaguar-ambassador-section",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1
+            },
+            y: -50,
+            ease: "none"
+        });
+
+        // Continuous subtle glow animation on stats numbers
+        gsap.to(".j-stat-number", {
+            textShadow: "0 0 20px rgba(229, 103, 53, 0.6)",
+            duration: 2,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            stagger: 0.3
+        });
+    });
+</script>

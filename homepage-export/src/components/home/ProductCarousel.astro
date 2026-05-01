@@ -1,0 +1,572 @@
+---
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+---
+
+<style>
+    #jaguar-section-3 {
+        padding: 60px 0 40px 0; /* Reduced padding further per user request */
+        background: #ffffff;
+    }
+
+    .j-header {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 60px 60px 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .j-headline {
+        font-size: clamp(32px, 5vw, 36px); /* Reduced from 48px/72px */
+        font-weight: 900;
+        line-height: 1.2;
+        margin: 0;
+        color: #0D0D0D;
+    }
+
+    .j-brand-tagline {
+        font-size: clamp(32px, 5vw, 36px); /* Matched to j-headline */
+        font-weight: 900;
+        color: #e56735;
+        text-transform: uppercase;
+        letter-spacing: 0;
+        text-align: right;
+        line-height: 1.2;
+        max-width: 600px;
+        margin: 0;
+    }
+
+    .j-btn-outline-dark {
+        padding: 16px 40px;
+        border: 2px solid #0D0D0D;
+        background: transparent;
+        color: #0D0D0D;
+        font-weight: 700;
+        font-size: 16px;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .j-btn-outline-dark:hover {
+        background: #0D0D0D;
+        color: #ffffff;
+    }
+
+    .j-scroll-wrapper {
+        position: relative;
+        width: 100%;
+        padding: 0 60px;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        scroll-behavior: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        cursor: grab;
+    }
+
+    .j-scroll-wrapper::-webkit-scrollbar {
+        display: none;
+    }
+
+    .j-scroll-wrapper.is-dragging {
+        cursor: grabbing;
+        scroll-behavior: auto;
+    }
+
+    .j-track {
+        display: flex;
+        gap: 50px; /* Increased from 30px for better spacing */
+        width: max-content;
+    }
+
+    .j-card {
+        flex-shrink: 0;
+        width: 380px; 
+        height: 400px; /* Reduced from 450px */
+        background: #f8f8f8;
+        border-radius: 30px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .j-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .j-img-wrap {
+        width: 100%;
+        height: 220px; /* Reduced from 260px */
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    .j-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: transform 0.5s ease;
+    }
+
+    .j-card:hover .j-img {
+        transform: scale(1.05);
+    }
+
+    .j-card-info {
+        padding: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex: 1;
+    }
+
+    .j-cat {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #e56735;
+        margin-bottom: 10px;
+    }
+
+    .j-title {
+        font-size: 32px; /* Increased from 28px */
+        font-weight: 900;
+        margin: 0;
+        color: #0D0D0D;
+    }
+
+    .j-price {
+        font-size: 16px;
+        color: #666;
+        margin-top: 8px;
+    }
+
+    .j-arrow {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #0D0D0D;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        transition: all 0.3s ease;
+    }
+
+    .j-card:hover .j-arrow {
+        background: #e56735;
+        transform: scale(1.1);
+    }
+
+    .j-scroll-controls {
+        max-width: 1600px;
+        margin: 40px auto 0;
+        padding: 0 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .j-control-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 2px solid #0D0D0D;
+        background: transparent;
+        color: #0D0D0D;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .j-control-btn:hover {
+        background: #0D0D0D;
+        color: #ffffff;
+    }
+
+    .j-identifiers {
+        display: flex;
+        gap: 8px;
+    }
+
+    .j-id-line {
+        width: 40px;
+        height: 3px;
+        background: #d0d0d0;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .j-id-line.active {
+        background: #e56735;
+        width: 60px;
+    }
+
+    /* --- NEW CSS SCROLL SNAP LOGIC --- */
+    .j-scroll-wrapper {
+        scroll-snap-type: x mandatory; /* Force snap */
+        scroll-padding-left: 60px; /* Offset for snap alignment */
+    }
+
+    .j-card {
+        scroll-snap-align: start; /* Snap to start of card */
+    }
+
+    @media (max-width: 768px) {
+        #jaguar-section-3 {
+            padding: 60px 0 80px 0;
+        }
+
+        .j-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 30px;
+            padding: 0 30px 40px 30px;
+        }
+
+        .j-scroll-wrapper,
+        .j-scroll-controls {
+            padding: 0 30px;
+        }
+        
+        /* Mobile Specific Snap */
+        .j-scroll-wrapper {
+            scroll-padding-left: 30px; /* Match container padding */
+        }
+        
+        .j-card {
+            scroll-snap-align: center; /* Center cards on mobile */
+            width: min(350px, 85vw);   /* Responsive width */
+            height: 480px;
+        }
+        
+        /* Layout Fix: Hide large selectors on mobile */
+        .j-identifiers {
+            display: none; 
+        }
+
+        .j-scroll-controls {
+            margin-top: 20px;
+            position: relative; 
+            z-index: 20;
+            justify-content: space-between; /* Spread arrows */
+            width: 100%; 
+        }
+
+        .j-img-wrap {
+            height: 300px;
+        }
+    }
+</style>
+
+<div id="jaguar-section-3">
+
+    <div class="j-header">
+        <div>
+            <h2 class="j-headline">BEAUTIFULLY CRAFTED.<br>PRECISION ENGINEERED.</h2>
+            <p style="margin:0; color:#666;">Experience the cutting edge of workout technology</p>
+        </div>
+        <div class="j-brand-tagline">
+            INDIA'S LEADING GYM EQUIPMENT BRAND
+        </div>
+    </div>
+
+    <div class="j-scroll-wrapper" id="jScrollContainer">
+        <div class="j-track">
+
+            <a href="/treadmill" class="j-card">
+                <div class="j-img-wrap"><img
+                        src="https://ik.imagekit.io/artroobeo/Trendmill/js+986+x.png"
+                        class="j-img" loading="lazy" decoding="async" width="500" height="300"></div>
+                <div class="j-card-info">
+                    <div><span class="j-cat">Cardio</span>
+                        <h3 class="j-title">Treadmills</h3>
+                        <div class="j-price">Explore Range</div>
+                    </div>
+                    <div class="j-arrow">→</div>
+                </div>
+            </a>
+
+            <a href="/pin-loaded/chest" class="j-card">
+                <div class="j-img-wrap"><img
+                        src="https://ik.imagekit.io/artroobeo/Pin%20loaded/Chest/VERTICAL+CHEST+PRESS+copy.webp"
+                        class="j-img" loading="lazy" decoding="async" width="500" height="300"></div>
+                <div class="j-card-info">
+                    <div><span class="j-cat">Strength</span>
+                        <h3 class="j-title">Pin Loaded</h3>
+                        <div class="j-price">View Equipment</div>
+                    </div>
+                    <div class="j-arrow">→</div>
+                </div>
+            </a>
+
+            <a href="/plate-loaded/chest" class="j-card">
+                <div class="j-img-wrap"><img
+                        src="https://ik.imagekit.io/artroobeo/Plate%20loaded/Chest/Isolater+chest+press.webp"
+                        class="j-img" loading="lazy" decoding="async" width="500" height="300"></div>
+                <div class="j-card-info">
+                    <div><span class="j-cat">Strength</span>
+                        <h3 class="j-title">Plate Loaded</h3>
+                        <div class="j-price">View Equipment</div>
+                    </div>
+                    <div class="j-arrow">→</div>
+                </div>
+            </a>
+
+            <a href="/bikes" class="j-card">
+                <div class="j-img-wrap"><img
+                        src="https://ik.imagekit.io/artroobeo/Cycles/s%2088.png"
+                        class="j-img" loading="lazy" decoding="async" width="500" height="300"></div>
+                <div class="j-card-info">
+                    <div><span class="j-cat">Cardio</span>
+                        <h3 class="j-title">Bikes</h3>
+                        <div class="j-price">Explore Series</div>
+                    </div>
+                    <div class="j-arrow">→</div>
+                </div>
+            </a>
+
+            <a href="/benches" class="j-card">
+                <div class="j-img-wrap"><img
+                        src="https://ik.imagekit.io/artroobeo/benches/_WORK+BENCH+copy.webp"
+                        class="j-img" loading="lazy" decoding="async" width="500" height="300"></div>
+                <div class="j-card-info">
+                    <div><span class="j-cat">Strength</span>
+                        <h3 class="j-title">Benches</h3>
+                        <div class="j-price">View Collection</div>
+                    </div>
+                    <div class="j-arrow">→</div>
+                </div>
+            </a>
+
+            <a href="/accessories" class="j-card">
+                <div class="j-img-wrap"><img
+                        src="https://ik.imagekit.io/artroobeo/Accessories/073.png"
+                        class="j-img" loading="lazy" decoding="async" width="500" height="300"></div>
+                <div class="j-card-info">
+                    <div><span class="j-cat">Accessories</span>
+                        <h3 class="j-title">Pro Accessories</h3>
+                        <div class="j-price">Shop Now</div>
+                    </div>
+                    <div class="j-arrow">→</div>
+                </div>
+            </a>
+
+            <a href="/ellipticals" class="j-card">
+                <div class="j-img-wrap"><img
+                        src="https://ik.imagekit.io/artroobeo/Epileptical/e%20707.png"
+                        class="j-img" loading="lazy" decoding="async" width="500" height="300"></div>
+                <div class="j-card-info">
+                    <div><span class="j-cat">Cardio</span>
+                        <h3 class="j-title">Ellipticals</h3>
+                        <div class="j-price">Discover More</div>
+                    </div>
+                    <div class="j-arrow">→</div>
+                </div>
+            </a>
+
+            <a href="/rower" class="j-card">
+                <div class="j-img-wrap"><img
+                        src="https://ik.imagekit.io/artroobeo/rower/r%20500.png"
+                        class="j-img" loading="lazy" decoding="async" width="500" height="300"></div>
+                <div class="j-card-info">
+                    <div><span class="j-cat">Cardio</span>
+                        <h3 class="j-title">Rowers</h3>
+                        <div class="j-price">View Models</div>
+                    </div>
+                    <div class="j-arrow">→</div>
+                </div>
+            </a>
+
+        </div>
+        </div>
+
+
+    <div class="j-scroll-controls">
+        <button class="j-control-btn j-prev" id="jPrev" aria-label="Previous">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" style="width:24px;height:24px;"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+        </button>
+        
+        <div class="j-identifiers" id="jIdentifiers">
+            <!-- Injected via JS -->
+        </div>
+
+        <button class="j-control-btn j-next" id="jNext" aria-label="Next">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" style="width:24px;height:24px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+        </button>
+    </div>
+</div>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const slider = document.getElementById("jScrollContainer");
+        const prevBtn = document.getElementById("jPrev");
+        const nextBtn = document.getElementById("jNext");
+        const dotsContainer = document.getElementById("jIdentifiers");
+
+        // Initialize Indicators
+        function initIndicators() {
+            if (!slider || !dotsContainer) return;
+            
+            const totalCards = document.querySelectorAll('.j-card').length;
+            dotsContainer.innerHTML = '';
+            
+            for(let i = 0; i < totalCards; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'j-id-line';
+                dot.addEventListener('click', () => {
+                   const targetCard = document.querySelectorAll('.j-card')[i];
+                   if(targetCard) {
+                        // GSAP ScrollTo for smooth "Jump"
+                        gsap.to(slider, {
+                            scrollTo: { x: targetCard, autoKill: true },
+                            duration: 0.8,
+                            ease: "power2.out"
+                        });
+                   }
+                });
+                dotsContainer.appendChild(dot);
+            }
+            updateIndicators();
+        }
+        
+        // Active Indicator Logic (run on scroll)
+        function updateIndicators() {
+            if(!dotsContainer || !slider) return;
+            const dots = dotsContainer.children;
+            
+            const scrollCenter = slider.scrollLeft + (slider.clientWidth / 2);
+            let activeIndex = 0;
+            let minDistance = Infinity;
+            
+            const cards = document.querySelectorAll('.j-card');
+            cards.forEach((card, i) => {
+                const cardCenter = card.offsetLeft + (card.offsetWidth / 2); // Relative to offsetParent (track), not viewport
+                // We need relative calculation because track is inside scroll wrapper
+                // Actually easier: just measure distance from scrollLeft
+                const relativeCardCenter = (card.offsetLeft - slider.scrollLeft) + (card.offsetWidth / 2); // Center relative to viewport left
+                const viewportCenter = slider.clientWidth / 2;
+                
+                const distance = Math.abs(viewportCenter - relativeCardCenter);
+                
+                if(distance < minDistance) {
+                    minDistance = distance;
+                    activeIndex = i;
+                }
+            });
+            
+            for(let i=0; i<dots.length; i++) {
+                if(i === activeIndex) dots[i].classList.add('active');
+                else dots[i].classList.remove('active');
+            }
+        }
+
+        // --- BUTTON LISTENERS (GSAP ScrollTo) ---
+        if(prevBtn && slider) {
+            prevBtn.addEventListener('click', () => {
+                const currentScroll = slider.scrollLeft;
+                const cardWidth = document.querySelector('.j-card')?.offsetWidth || 380;
+                const gap = 50; 
+                const stride = cardWidth + gap;
+                
+                gsap.to(slider, {
+                    scrollTo: { x: currentScroll - stride, autoKill: true },
+                    duration: 0.6,
+                    ease: "power2.out"
+                });
+            });
+        }
+
+        if(nextBtn && slider) {
+            nextBtn.addEventListener('click', () => {
+                const currentScroll = slider.scrollLeft;
+                const maxScroll = slider.scrollWidth - slider.clientWidth;
+                const cardWidth = document.querySelector('.j-card')?.offsetWidth || 380;
+                const gap = 50; 
+                const stride = cardWidth + gap;
+
+                gsap.to(slider, {
+                    scrollTo: { x: currentScroll + stride, autoKill: true },
+                    duration: 0.6,
+                    ease: "power2.out"
+                });
+            });
+        }
+
+        // Sync Indicators on Native Scroll
+        if(slider) {
+            slider.addEventListener('scroll', updateIndicators, { passive: true });
+            
+            // Remove "Grab" cursor logic since we are using native scroll
+            slider.style.cursor = "default";
+        }
+        
+        initIndicators();
+        window.addEventListener('resize', initIndicators);
+
+
+        // --- GSAP ANIMATIONS (Entrance) ---
+        // 1. Header Elements Animation
+        const headerTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: ".j-header",
+                start: "top 80%"
+            }
+        });
+
+        headerTl.from(".j-headline", {
+            y: 60,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power3.out"
+        })
+            .from(".j-header p", {
+                y: 30,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            }, "-=1")
+            .from(".j-btn-outline-dark", {
+                x: -20,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            }, "-=0.8");
+
+        // 2. Product Cards Staggered Entrance
+        gsap.from(".j-card", {
+            scrollTrigger: {
+                trigger: ".j-scroll-wrapper",
+                start: "top 75%",
+                once: true 
+            },
+            y: 100,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.15, 
+            ease: "back.out(1.7)", 
+            clearProps: "transform" 
+        });
+    });
+</script>

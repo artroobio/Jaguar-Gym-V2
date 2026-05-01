@@ -1,0 +1,150 @@
+{
+  "Group cardio experiences": {
+    "texts": [
+      "Tailored to your client's goals and passions",
+      "Group Cycle Class",
+      "Skillrun Class",
+      "SkillX",
+      "Skillrun Bootcamp",
+      "Skillrow Class"
+    ],
+    "images": [
+      "https://images.ctfassets.net/ipjoepkmtnha/7oKLCWipaiOzEqVOJtcrBh/143e016c70b63ca80f286a0b5cca5e8b/group-cyclecard.jpg",
+      "https://images.ctfassets.net/ipjoepkmtnha/3EMKBJaYl7l2kGH49pX07R/c1933467903e539d1540999f9f4ce6cb/skillrun-bootcamp-card.jpg",
+      "https://images.ctfassets.net/ipjoepkmtnha/2CLxaJwSrU5HplPKZbXBqb/eae1a8275b035374c36a03c466c0c383/skillx-card.jpg",
+      "https://images.ctfassets.net/ipjoepkmtnha/q7WFn12xriodmPl895FGY/3ad924d9e1cebae5cbb603628f82ba3f/skillrun_bootcamp_high-intensity_class.jpg",
+      "https://images.ctfassets.net/ipjoepkmtnha/2f05URfx7JPlsV9l55BRIT/d0922b25cda562a933442882e3ffd3fc/rowing-2-2["
+    ],
+    "links": [
+      {
+        "label": ".css-1ufx7xc { width: var(--chakra-sizes-full); height: var(--chakra-sizes-full); object-fit: cover; position: absolute; top: 0px; left: 0px; z-index: 0; object-position: center; } .css-1ufx7xc fixedHeight { height: 756px; } @media screen and (min-width: 64.0625rem) { .css-1ufx7xc fixedHeight { height: 900px; } } .css-zpfg4h { color: var(--chakra-colors-yellow-accent); text-transform: uppercase; font-family: var(--chakra-fonts-Acumin-Pro-Wide); font-size: 0.75rem; line-height: 0.875rem; font-weight: var(--chakra-fontWeights-medium); } @media screen and (min-width: 80rem) { .css-zpfg4h { font-family: var(--chakra-fonts-Acumin-Pro-Wide); font-size: 1.5rem; line-height: 1.813rem; font-weight: var(--chakra-fontWeights-normal); text-wrap: balance; } } Group Cycle Class",
+        "href": "/en-IN/group-cycle-class/"
+      },
+      {
+        "label": "Skillrun Class",
+        "href": "/en-IN/skillrun-class/"
+      },
+      {
+        "label": "SkillX",
+        "href": "/en-IN/skillx-performance-training-class/"
+      },
+      {
+        "label": "Skillrun Bootcamp",
+        "href": "/en-IN/skillrun-bootcamp/"
+      },
+      {
+        "label": ".css-1hc5xm7 { width: var(--chakra-sizes-full); height: var(--chakra-sizes-full); object-fit: cover; id: 6bBhUzXZZjkwM4A6wIH8di; } .css-1hc5xm7 fixedHeight { height: 756px; } @media screen and (min-width: 64.0625rem) { .css-1hc5xm7 fixedHeight { height: 900px; } } Skillrow Class",
+        "href": "/en-IN/skillrow-class/"
+      }
+    ]
+  },
+  "Your industry, our solutions": {
+    "texts": [
+      "Fitness Clubs",
+      "Develop a next-gen fitness club offering a holistic, 360-degree experience",
+      "Learn more",
+      "Hotels",
+      "Enhance your guests’ experience with premium wellness amenities and personalized services",
+      "Cruise Ships",
+      "Provide your guests with top-quality training amenities to ensure their wellness is always a priority",
+      "Medical centres",
+      "Support patient rehabilitation, therapy, and prevention with specific equipment",
+      "Apartment complexes",
+      "Attract residents with cutting-edge fitness facilities that increase your property’s value",
+      "Corporate Wellness",
+      "Engage employees in a new dimension of well-being and help them succeed at work and beyond",
+      "Schools and Universities",
+      "Engage students on campus by offering a dynamic and diverse mix of training experiences",
+      "Sports Performance Centers",
+      "Performance and rehab technology for elite athletes and sports teams",
+      "Uniformed Services",
+      "Ensure emergency and military personnel are always prepared with our top-tier equipment and comprehensive training programs"
+    ],
+    "images": [],
+    "links": [
+      {
+        "label": "Learn more",
+        "href": "/en-IN/fitness-clubs/"
+      },
+      {
+        "label": "Learn more",
+        "href": "/en-IN/hotels/"
+      },
+      {
+        "label": "Learn more",
+        "href": "/en-IN/cruise-wellness/"
+      },
+      {
+        "label": "Learn more",
+        "href": "/en-IN/medical-centers/"
+      },
+      {
+        "label": "Learn more",
+        "href": "/en-IN/residential-multi-family/"
+      },
+      {
+        "label": "Learn more",
+        "href": "/en-IN/corporate-club/"
+      },
+      {
+        "label": "Learn more",
+        "href": "/en-IN/schools-and-universities/"
+      },
+      {
+        "label": "Learn more",
+        "href": "/en-IN/sports-associations/"
+      },
+      {
+        "label": "Learn more",
+        "href": "/en-IN/uniformed-services/"
+      }
+    ]
+  },
+  "Join the fitness elite": {
+    "texts": [
+      "Our partners"
+    ],
+    "images": [],
+    "links": []
+  },
+  "More equipment for your gym": {
+    "texts": [
+      "Strength",
+      "Elevate training with reliable equipment that seamlessly connects to a whole ecosystem for a personalized experience.",
+      "Browse equipment",
+      "Functional",
+      "Equipment designed around the needs of those who aim at excellence in functional performance and metabolic conditioning.",
+      "Medical",
+      "Superior results for patients and athletes alike, with objective evaluation and seamless tracking of results.",
+      "Browse all equipment",
+      "Pilates",
+      "Sleek aesthetics, fine craftsmanship and top performance honor the Pilates tradition while embracing the future",
+      "Browse Equipment"
+    ],
+    "images": [
+      "https://images.ctfassets.net/ipjoepkmtnha/1sW9E6wEx9PnW3UWnDz97c/bf41ee6257994b35affe131ab1b253fa/69f96bc75611dfa310be5b55a0962112.png",
+      "https://images.ctfassets.net/ipjoepkmtnha/595OCv4b48tMZUlvMbglhT/e1f418d87fe92263ca4a0e53e5332d5d/universe-gallery-08__1_.jpg",
+      "https://images.ctfassets.net/ipjoepkmtnha/12pNYZpsAMMHLPURFqzzKw/805f6a28e63af693a64f5bc30ec0d8b2/health-rehab-equipment-commercial-banner.jpg",
+      "https://images.ctfassets.net/ipjoepkmtnha/1y7FS9TEyc1xeSOVSOH7TY/692584cceb3305517699bf14f36279cb/card-reform-sandstone.jpg",
+      "https://images.ctfassets.net/ipjoepkmtnha/1p8EhY2RzHTwucvnxnHtx4/b2431a1d97e6be4e9ca09751665ae1b5/contact-us-media-card_m.jpg"
+    ],
+    "links": [
+      {
+        "label": "Browse equipment",
+        "href": "/en-IN/business-equipment-strength/"
+      },
+      {
+        "label": "Browse equipment",
+        "href": "/en-IN/business-equipment-functional/"
+      },
+      {
+        "label": "Browse all equipment",
+        "href": "/en-IN/business-equipment-medical/"
+      },
+      {
+        "label": "Browse Equipment",
+        "href": "/en-IN/product/technogym-reform_MSAA-SLS.html"
+      }
+    ]
+  }
+}
